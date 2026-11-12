@@ -1,0 +1,70 @@
+pwsid,violation_id,violation_type,category,begin,end,status,rule_code,contaminant_code
+093534001,353400152500012022,Monitoring & reporting,MR,2022-01-01,2023-09-29,Resolved,350,5000
+093534001,353400171700072023,"Other (public notice, etc.)",Other,2023-07-01,2023-12-04,Resolved,420,7000
+093534001,3534001034006102024,Monitoring & reporting,MR,2024-10-01,2024-12-31,Archived,340,4006
+093534001,3534001034000102024,Monitoring & reporting,MR,2024-10-01,2024-12-31,Archived,340,4000
+093534001,35340012E5200102024,Health-based,TT,2024-10-17,2025-09-17,Resolved,351,5200
+093534001,353400103400612025,Monitoring & reporting,MR,2025-01-01,2025-03-31,Archived,340,4006
+093534001,353400103400012025,Monitoring & reporting,MR,2025-01-01,2025-03-31,Archived,340,4000
+093534001,353400103400042025,Monitoring & reporting,MR,2025-04-01,2025-06-30,Archived,340,4000
+093534001,353400103400642025,Monitoring & reporting,MR,2025-04-01,2025-06-30,Archived,340,4006
+093534003,353400371700072023,"Other (public notice, etc.)",Other,2023-07-01,2023-12-04,Resolved,420,7000
+093534003,353400334301492024,Monitoring & reporting,MR,2024-09-01,,Unaddressed,140,3014
+093534003,35340032A800092024,Health-based,TT,2024-09-05,,Unaddressed,111,8000
+093534006,353400652500012022,Monitoring & reporting,MR,2022-01-01,2023-09-28,Resolved,350,5000
+093534006,353400652500072022,Monitoring & reporting,MR,2022-07-01,2023-09-28,Resolved,350,5000
+093534006,353400671700072023,"Other (public notice, etc.)",Other,2023-07-01,2023-12-04,Resolved,420,7000
+093534006,3534006272950102023,Monitoring & reporting,MR,2023-10-01,2023-12-31,Archived,220,2950
+093534006,3534006272456102023,Monitoring & reporting,MR,2023-10-01,2023-12-31,Archived,220,2456
+093534006,353400627245642024,Monitoring & reporting,MR,2024-04-01,2024-06-30,Archived,220,2456
+093534006,353400627295042024,Monitoring & reporting,MR,2024-04-01,2024-06-30,Archived,220,2950
+093534006,35340064H5200112024,Monitoring & reporting,RPT,2024-11-16,,Unaddressed,351,5200
+093534006,353400627295012025,Monitoring & reporting,MR,2025-01-01,2025-03-31,Archived,220,2950
+093534006,353400627245612025,Monitoring & reporting,MR,2025-01-01,2025-03-31,Archived,220,2456
+093534020,353402052500062021,Monitoring & reporting,MR,2021-06-01,2022-06-16,Resolved,350,5000
+093534020,35340202E5200102024,Health-based,TT,2024-10-17,,Unaddressed,351,5200
+093534020,35340204H5200112024,Monitoring & reporting,RPT,2024-11-16,2025-02-11,Resolved,351,5200
+093534022,353402203104012024,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,331,1040
+104101132,30,Monitoring & reporting,RPT,2021-07-01,2021-08-30,Resolved,111,8000
+104101132,38,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,331,1040
+104101132,32,Monitoring & reporting,MON,2022-07-01,2022-07-31,Resolved,111,8000
+104101132,34,Monitoring & reporting,RPT,2022-08-01,2022-09-20,Resolved,111,8000
+104101132,41,"Other (public notice, etc.)",Other,2024-07-01,2024-07-03,Resolved,420,7000
+DC0000002,32,Monitoring & reporting,MR,2022-12-01,2022-12-31,Resolved,121,0200
+DC0000002,30,Monitoring & reporting,MON,2022-12-01,2022-12-31,Resolved,111,8000
+DC0000002,31,Monitoring & reporting,MON,2023-01-01,2023-01-31,Resolved,111,8000
+DC0000002,33,Monitoring & reporting,MR,2023-01-01,2023-01-31,Resolved,121,0200
+DC0000003,27,Monitoring & reporting,RPT,2023-01-01,2023-03-03,Resolved,111,8000
+DC0000003,26,Health-based,TT,2023-01-01,2023-03-03,Resolved,111,8000
+DC0000003,28,Monitoring & reporting,MON,2023-04-01,2023-04-10,Resolved,111,8000
+DC0000003,29,"Other (public notice, etc.)",Other,2023-07-01,2023-07-05,Resolved,420,7000
+DC0000003,30,Monitoring & reporting,RPT,2025-02-11,2025-02-11,Resolved,111,8000
+DC0000003,31,Health-based,MCL,2025-04-01,2025-06-30,Resolved,220,2950
+DC0000003,33,Health-based,MCL,2025-07-01,2025-09-30,Resolved,220,2950
+DC0000003,32,"Other (public notice, etc.)",Other,2025-07-01,2025-08-01,Resolved,420,7000
+DC0000003,34,"Other (public notice, etc.)",Other,2025-09-18,2025-09-19,Resolved,410,7500
+DC0000003,35,Monitoring & reporting,MR,2025-11-17,2025-11-18,Resolved,220,2950
+DC0000004,22,Health-based,TT,2021-01-01,2021-02-28,Resolved,121,0200
+DC0000004,26,Monitoring & reporting,MR,2021-01-01,2021-12-31,Archived,331,1040
+DC0000004,24,Monitoring & reporting,MR,2021-10-01,2022-01-21,Resolved,350,5000
+DC0000004,29,Monitoring & reporting,RPT,2022-06-01,2022-07-13,Resolved,111,8000
+DC0000004,30,"Other (public notice, etc.)",Other,2022-06-01,2022-07-13,Resolved,122,0300
+DC0000004,28,"Other (public notice, etc.)",Other,2022-07-01,2022-07-25,Resolved,420,7000
+DC0000004,27,"Other (public notice, etc.)",Other,2022-07-01,2022-07-19,Resolved,420,7000
+DC0000004,31,Health-based,TT,2022-10-01,2022-10-31,Resolved,121,0200
+DC0000004,36,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,331,1040
+DC0000004,32,Monitoring & reporting,MR,2023-04-01,2023-04-30,Resolved,121,0200
+DC0000004,33,Monitoring & reporting,MON,2023-04-01,2023-04-30,Resolved,111,8000
+DC0000004,37,Monitoring & reporting,MR,2023-10-01,2023-12-31,Resolved,331,1041
+DC0000004,34,Monitoring & reporting,MON,2023-11-01,2023-11-30,Resolved,111,8000
+DC0000004,35,Monitoring & reporting,MR,2023-11-01,2023-11-30,Resolved,121,0200
+DC0000004,39,Monitoring & reporting,MR,2024-04-01,2024-06-30,Resolved,220,2950
+DC0000004,38,Monitoring & reporting,MR,2024-04-01,2024-06-30,Resolved,220,2456
+DC0000004,43,"Other (public notice, etc.)",Other,2024-04-15,2025-12-12,Resolved,410,7500
+DC0000004,42,Monitoring & reporting,MR,2024-07-31,2024-10-16,Resolved,350,5000
+DC0000004,40,"Other (public notice, etc.)",Other,2024-08-19,2024-09-19,Resolved,410,7500
+DC0000004,44,"Other (public notice, etc.)",Other,2024-09-23,2025-12-12,Resolved,410,7500
+DC0000004,50,Monitoring & reporting,MR,2025-01-01,2025-12-31,Resolved,331,1040
+DC0000004,45,Health-based,TT,2025-09-01,2025-09-30,Resolved,121,0200
+DC0000004,48,Monitoring & reporting,MR,2025-12-01,2025-12-31,Archived,121,0200
+DC0000004,46,Monitoring & reporting,MON,2025-12-01,2025-12-31,Archived,111,8000

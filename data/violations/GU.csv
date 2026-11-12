@@ -1,0 +1,4 @@
+pwsid,violation_id,violation_type,category,begin,end,status,rule_code,contaminant_code
+GU0000003,132,Health-based,MCL,2022-04-01,2022-04-28,Resolved,111,8000
+GU0000010,7,Health-based,MCL,2023-05-01,2023-05-31,Resolved,111,8000
+GU0000010,8,Health-based,MCL,2023-07-01,2023-09-30,Resolved,220,2950

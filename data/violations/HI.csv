@@ -1,0 +1,30 @@
+pwsid,violation_id,violation_type,category,begin,end,status,rule_code,contaminant_code
+CA4700627,9601004,Health-based,TT,2024-10-17,,Unaddressed,351,5200
+CA4700627,9601005,Monitoring & reporting,RPT,2024-10-17,,Unaddressed,351,5200
+HI0000130,9901410,Monitoring & reporting,MR,2024-08-01,2024-08-15,Resolved,122,0300
+HI0000131,591,Monitoring & reporting,MR,2022-10-01,,Unaddressed,350,5000
+HI0000168,1,Health-based,TT,2024-10-17,2024-10-20,Resolved,351,5200
+HI0000213,9907139,Monitoring & reporting,MR,2023-01-01,2023-01-31,Resolved,320,2946
+HI0000213,9907138,Monitoring & reporting,MR,2023-01-01,2023-01-31,Resolved,320,2931
+HI0000229,7294891,Monitoring & reporting,MR,2022-10-01,,Unaddressed,350,5000
+HI0000231,2314294,Monitoring & reporting,MR,2022-10-01,,Unaddressed,350,5000
+HI0000237,20147,Monitoring & reporting,MR,2022-01-01,,Unaddressed,350,5000
+HI0000237,20149,Monitoring & reporting,MR,2023-01-01,2025-12-31,Resolved,333,1010
+HI0000237,20150,Monitoring & reporting,MR,2023-01-01,2025-12-31,Resolved,333,1015
+HI0000237,20151,Monitoring & reporting,MR,2023-01-01,2025-12-31,Resolved,333,1020
+HI0000237,20155,Monitoring & reporting,MR,2023-01-01,2025-12-31,Resolved,333,1036
+HI0000237,20158,Monitoring & reporting,MR,2023-01-01,2025-12-31,Resolved,333,1075
+HI0000237,20154,Monitoring & reporting,MR,2023-01-01,2025-12-31,Resolved,333,1035
+HI0000237,20159,Monitoring & reporting,MR,2023-01-01,2025-12-31,Resolved,333,1085
+HI0000237,20148,Monitoring & reporting,MR,2023-01-01,2025-12-31,Resolved,332,1005
+HI0000237,20160,Monitoring & reporting,MR,2023-01-01,2025-12-31,Resolved,333,1045
+HI0000237,20157,Monitoring & reporting,MR,2023-01-01,2025-12-31,Resolved,333,1074
+HI0000239,8695511,Monitoring & reporting,MR,2022-10-01,,Unaddressed,350,5000
+HI0000245,600,Monitoring & reporting,MR,2022-01-01,,Unaddressed,350,5000
+HI0000245,599,Monitoring & reporting,MR,2022-10-01,,Unaddressed,350,5000
+HI0000337,10203,"Other (public notice, etc.)",Other,2021-11-29,,Unaddressed,410,7500
+HI0000356,10109,"Other (public notice, etc.)",Other,2021-07-01,2022-09-14,Resolved,420,7000
+HI0000356,10111,Monitoring & reporting,MR,2022-01-01,2025-01-12,Resolved,350,5000
+HI0000356,10110,Monitoring & reporting,MR,2022-10-01,2025-08-20,Resolved,350,5000
+HI0000360,1096,"Other (public notice, etc.)",Other,2021-11-29,,Unaddressed,410,7500
+HI0000374,1,Health-based,TT,2024-10-17,2024-10-18,Resolved,351,5200
