@@ -40,12 +40,12 @@
 
     <p>In 2026, attackers reached the control systems of several U.S. drinking-water utilities. Most people do not know which water system serves them, whether it has had problems, or how attacks relate to the everyday safety record of their water. <em>Behind the Tap</em> lets residents, local reporters, and students find their community water system, review its EPA violation history, and see where violations and reported attacks are concentrated across the country.</p>
 
-    <p><em>(Draft — to be expanded in the final writeup.)</em></p>
+    <p>The dashboard describes recorded compliance history. Violations do not establish a cyberattack or current drinking-water safety; state-level attack reports from 2026 are separate from the 2021–2025 violation window.</p>
 
 
     <h1>Visualization</h1>
 
-    <p>Click a state to zoom in to its counties and filter every view (shift-click to compare several states). Scroll or drag to zoom and pan. Hover or tab to a state for details. Press Esc, click empty space, or use the button to go back to the U.S. view.</p>
+    <p>Click a state to compare its system sizes and quarterly violation counts; Shift-click selects multiple states. Click a size bar to filter the quarterly chart and system search. Search by system name or PWSID to load recorded violations. The map and size percentages always describe the full 2021–2025 period; choosing a system opens its records without changing the state-level chart totals. Reset all filters restores the overview.</p>
 
   </div>
 
@@ -57,18 +57,18 @@
         <div id="state-map"></div>
         <div class="map-footer">
           <p id="selection-status" class="status" aria-live="polite">Showing all states. Click a state to zoom in and filter.</p>
-          <button id="map-reset" type="button" disabled>Back to U.S. view</button>
+          <button id="map-reset" type="button" disabled>Reset all filters</button>
         </div>
       </section>
 
-      <section class="panel panel-search">
+      <section class="panel panel-search panel-wide">
         <h2>Find your water system</h2>
-        <div id="system-search" class="placeholder">System search box — Sprint 2 (Adam)</div>
+        <div id="system-search"></div><p class="status">Name and ID search does not identify the utility serving a street address. ZIP and service-area lookup are future work.</p>
       </section>
 
-      <section class="panel">
+      <section class="panel panel-wide">
         <h2>Do small systems have more violations?</h2>
-        <div id="size-chart" class="placeholder">System-size bar chart — Sprint 2 (Saviah)</div>
+        <div id="size-chart"></div><p class="status">Full 2021–2025 history for the selected states. Same blue thresholds as the map. Unknown includes zero or missing population.</p>
       </section>
 
       <section class="panel">
@@ -78,12 +78,12 @@
 
       <section class="panel panel-wide">
         <h2>When did violations begin?</h2>
-        <div id="quarter-chart" class="placeholder">Quarterly stacked bars with time brush — Sprint 2 (Chris)</div>
+        <div id="quarter-chart"></div><p id="quarter-summary" class="status" aria-live="polite"></p><p class="status">Counts use the quarter a violation began. Time brushing is scheduled for Sprint 2.</p>
       </section>
 
       <section class="panel panel-wide">
         <h2>One system's violation history</h2>
-        <div id="system-timeline" class="placeholder">System violation timeline — Sprint 2 (Adam)</div>
+        <div id="system-records" aria-live="polite">Choose a system to view its recorded violations.</div><p class="status">Sprint 1 provides a records table; a Gantt timeline is planned for Sprint 2.</p>
       </section>
     </div>
   </div>
@@ -93,17 +93,13 @@
 
     <h1>Demo Video</h1>
 
-    <p><em>Embedded MP4 demo video using the HTML5 &lt;video&gt; tag. Put your video file in the <code>files</code> folder and update the file name below.</em></p>
+    <p>The final project demo will be recorded after the remaining interactions and usability review are complete.</p>
 
-    <video controls width="100%">
-      <source src="files/demo.mp4" type="video/mp4">
-      <p>Your browser doesn't support HTML5 video. Here is
-       a <a href="files/demo.mp4">link to the video</a> instead.</p>
-    </video>
+
 
     <h1>Visualization explanation</h1>
 
-    <p><em>Final visualization screenshots (PNG images), design justifications, UI walk-through, and linked presentation slides.</em></p>
+    <p>The map encodes the share of systems with a health-based violation using ordered blues, while the size chart uses bar length for the same measure. Quarterly stacked bars encode counts and violation type using purple, teal, and gray. Tooltips and a searchable records table provide exact values. Map selections update the other implemented views; orange triangles mark states with an attack in the compiled reports, without implying that an individual system was attacked.</p>
 
     <h1>Data Analysis</h1>
 
@@ -113,16 +109,29 @@
 
     <h1>Task Analysis</h1>
 
-    <p><em>Summary of task table.</em></p>
+    <p>Our highest-priority tasks are finding a water system, reviewing its violation history, comparing the geographic context of reported attacks, and getting a national overview. Sprint 1 supports name and PWSID lookup, violation-record inspection, and state and size comparisons. Identifying the provider for an address remains a separate service-area task.</p>
 
     <h1>Design Process</h1>
 
-    <p><em>Sketches and design choices to justify final visualization.</em></p>
+    <p>Assignment 4 used a Tableau tile-map sketch to make small states easy to select. Sprint 1 moved to a geographic D3 map with county zoom so users can recognize their region. We retained the ordered blue violation scale and separate orange attack markers, and added real-data size and quarterly charts plus system search. The final design review will revisit small-state access and mobile usability.</p>
 
     <h1>Conclusion</h1>
 
-    <p><em>Short summary of work completed and areas for improvement/future-work.</em></p>
+    <p>Sprint 1 connects the geographic map, population-size comparison, quarterly counts, and system lookup using the supplied EPA data. Remaining work includes the type chart, time brush, Gantt timeline, attack-source audit, usability testing, and final presentation. National charts include all jurisdictions in the extract, while the map displays the 50 states and Washington, DC; county counts can include one system in multiple counties.</p>
 
+
+<h1>Sprint 1 reflections</h1>
+<p>At the November 12 team meeting, the team agreed that Miles would complete the remaining implementation with Codex assistance. Feature owners remain responsible for reviewing and maintaining their modules.</p>
+<h2>Miles Laker — Data preprocessing and geographic map (W2, V1, V2, V11, I2)</h2>
+<p>Miles converted the cleaned EPA records into small summary CSVs and per-state violation files, then built and pushed the D3 geographic map with county zoom and state selection. Matching county identifiers required preserving leading zeros and handling unmatched codes; the map now supplies shared state selections to the size chart, quarterly chart and search. The next step is to evaluate service-area coverage after the required chart interactions are complete.</p>
+<h2>Chris Chun — Repository setup (W1)</h2>
+<p>Chris created the public repository from the course template, and all four teammates now have collaborator access. Keeping the template structure provides a shared starting point for separate chart modules. The next step is to review the integrated changes and coordinate additions to shared files.</p>
+<h2>Chris Chun ownership — Quarterly chart (V5), implemented by Miles with Codex</h2>
+<p>The quarterly chart now displays all 20 quarters as stacked violation counts, with consistent type colors, axes and exact-value tooltips. The implementation handles quarters with zero counts and sums underlying counts for state and size selections; the national total reconciles to 348,448. Chris’s next task is to review the module and add time brushing through the documented filter contract.</p>
+<h2>Adam Gould ownership — System search (I5), implemented by Miles with Codex</h2>
+<p>Search now matches system names or PWSIDs, selects the system’s state and loads its recorded violations from a cached per-state file. The implementation handles empty results, zero-violation systems and stale asynchronous responses, and labels missing or inconsistent dates rather than guessing. Adam’s next task is to review the search and develop the Gantt view, while ZIP/address lookup remains optional.</p>
+<h2>Saviah Shabazz ownership — Size chart (V3), implemented by Miles with Codex</h2>
+<p>The size chart now shows six population groups, including Unknown, with bar lengths based on the percentage of systems with a health-based violation. It uses summed numerators and denominators rather than averaging state percentages, and a size selection filters quarterly counts and search without changing the comparison denominator. Saviah’s next task is to review the labels and accessibility, then add the violation-type chart.</p>
 
     <h1>Acknowledgments</h1>
 
@@ -133,6 +142,7 @@
       <li>Drinking-water data: <a href="https://echo.epa.gov/tools/data-downloads/sdwa-download-summary">U.S. EPA ECHO SDWA data downloads</a>.</li>
       <li>Python preprocessing uses <a href="https://pandas.pydata.org/">pandas</a>.</li>
       <li>We used Claude (Anthropic) to help write the data preprocessing script and the first version of the map code; team members reviewed and tested the code.</li>
+      <li>OpenAI Codex assisted Miles Laker with Sprint 1 chart, search, integration, documentation, and test work under the team’s November 12 agreement. Ownership labels identify future maintainers, not independent authorship.</li>
     </ul>
 
   </div>
@@ -141,6 +151,10 @@
   <script src="lib/d3.v7/d3.v7.min.js"></script>
   <script src="lib/topojson-client/topojson-client.min.js"></script>
   <script src="js/stateMap.js"></script>
+  <script src="js/dashboardCore.js"></script>
+  <script src="js/sizeChart.js"></script>
+  <script src="js/quarterChart.js"></script>
+  <script src="js/systemSearch.js"></script>
   <script src="js/visualization.js"></script>
 </body>
 </html>

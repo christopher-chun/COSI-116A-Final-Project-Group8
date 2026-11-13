@@ -124,3 +124,32 @@ h1, h2, h3 {
 .vis-tooltip .tt-swatch { display: inline-block; width: 10px; height: 10px; background: #eb6834; border-radius: 2px; margin-right: 5px; }
 .vis-tooltip .tt-note { margin-top: 6px; color: #6b6b6b; }
 .vis-tooltip .tt-hint { margin-top: 6px; color: #6b6b6b; font-style: italic; }
+
+/* Sprint 1 linked charts and search. Fixed view areas prevent interaction reflow. */
+.chart-svg { width:100%; height:auto; display:block; font:13px Arial,sans-serif; }
+.axis-title { font-size:13px; }
+.size-mark { cursor:pointer; }
+.size-mark:focus-visible { outline:2px solid #111; }
+#size-chart { max-width:850px; margin:auto; }
+#system-search { min-height:275px; position:relative; }
+#system-search label { display:block; font-size:15px; font-weight:600; }
+#system-query { box-sizing:border-box; width:100%; padding:10px; font:inherit; font-size:16px; border:1px solid #777; border-radius:4px; }
+.search-results { list-style:none; padding:0; margin:6px 0; height:165px; overflow:auto; }
+.search-results button { display:block; width:100%; text-align:left; background:white; border:0; border-bottom:1px solid #ddd; padding:8px; font:14px Arial,sans-serif; cursor:pointer; }
+.search-results button:hover,.search-results button:focus { background:#eaf2fb; }
+#search-message { min-height:42px; }
+#system-records { height:390px; overflow:auto; font-size:14px; }
+#system-records h3 { font-size:17px; }
+.records-table { width:100%; border-collapse:collapse; font-size:13px; }
+.records-table th,.records-table td { padding:6px; text-align:left; border:1px solid #ddd; }
+.records-table th { background:#f2f2f2; }
+.records-table caption { text-align:left; margin-bottom:8px; }
+.record-controls { display:flex; gap:12px; margin:10px 0; }
+.record-controls button { padding:6px 12px; }
+#selection-status { min-height:42px; }
+#quarter-summary { min-height:42px; }
+button:focus-visible,input:focus-visible { outline:2px solid #164e86; outline-offset:2px; }
+
+#size-chart, #quarter-chart { overflow-x:auto; }
+#size-chart .chart-svg { min-width:600px; }
+#quarter-chart .chart-svg { min-width:800px; }

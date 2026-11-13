@@ -47,7 +47,7 @@ Each folder has an explanatory `README.md` file
 * `js` will contain all JavaScript files you write.
 
   * `visualization.js` is the main code that builds all your visualizations. Each visualization should be built following the [Reusable Chart model](https://bost.ocks.org/mike/chart/)
-  
+
 * `lib` will contain any JavaScript library you use. It currently includes D3.
 
 ## Workflow
@@ -70,4 +70,14 @@ Make sure to check these aspects of your work, which are important for every sub
 * Your visualization works as required:
     * Styles are consistent across views.
     * None of the visualizations change size or move on the screen as you interact with them.
-    
+
+
+## Sprint 1 — November 13, 2026
+
+Implemented views: geographic state/county map, health-based violation share by system size, quarterly stacked violation counts, name/PWSID search and a paginated system-record table. Click a state to filter the chart summaries and search; click a size bar to filter quarterly counts and search. Reset restores the overview. See `js/README.md` for the filter contract and scope of each view.
+
+New modules are `js/dashboardCore.js`, `js/sizeChart.js`, `js/quarterChart.js` and `js/systemSearch.js`. No build step or new library is required.
+
+Validation: checked JavaScript syntax, national totals (49,342 systems; 348,448 distinct violations), size percentages against system-level records, MN and MN+WI selections, zero-denominator behavior, search selection, no matches, a zero-violation system, and linked reset behavior in a browser. Final cross-browser and usability testing remain planned tasks.
+
+Sprint 1 implementation assistance was provided by Miles with Codex under the November 12 team agreement. Feature ownership is recorded separately in the To-Do List and reflections in `index.html`.

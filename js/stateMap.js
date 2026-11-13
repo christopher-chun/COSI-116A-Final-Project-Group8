@@ -209,7 +209,7 @@ function stateMap() {
         (d.attack_reported === "Yes"
           ? `<div class="tt-attack"><span class="tt-swatch"></span>2026 attack reported: ${d.attack_note}</div>`
           : `<div class="tt-note">No 2026 attack in the news reports we compiled</div>`) +
-        `<div class="tt-hint">Click to zoom in and filter all views. Shift-click to compare states.</div>`;
+        `<div class="tt-hint">Click to zoom in and filter the charts and search. Shift-click to compare states.</div>`;
     }
 
     function countyTooltip(f) {
