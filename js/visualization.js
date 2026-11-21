@@ -9,13 +9,22 @@
     const map=stateMap().selectionDispatcher(mapEvents).countyData(new Map(counties.map(d=>[String(d.fips).padStart(5,'0'),d])))('#state-map',states,us);
     const size=sizeChart().selectionDispatcher(dispatcher)('#size-chart',sizes);
     const quarter=quarterChart().selectionDispatcher(dispatcher)('#quarter-chart',quarters);
+    typeChart(quarters,dispatcher);
     const search=systemSearch().selectionDispatcher(dispatcher)('#system-search');
     function update(patch){
       filters={...filters,...patch};
-      map.updateSelection(filters.states.filter(s=>states.some(d=>d.state===s)));
+      if ('states' in patch) map.updateSelection(filters.states.filter(s=>states.some(d=>d.state===s)));
       dispatcher.call('selectionUpdated',null,{...filters,states:[...filters.states],sizes:[...filters.sizes]});
       d3.select('#selection-status').text(`States: ${filters.states.join(', ')||'all available jurisdictions'} · Sizes: ${filters.sizes.join(', ')||'all'}${filters.pwsid?' · System: '+filters.pwsid:''}`);
-      d3.select('#map-reset').property('disabled',!filters.states.length&&!filters.sizes.length&&!filters.pwsid);
+      const chips=[];
+      for(const key of ['states','sizes','types']){
+        for(const value of filters[key]) chips.push({label:value,remove:()=>update({[key]:filters[key].filter(x=>x!==value),pwsid:null})});
+      }
+      if(filters.quarters) chips.push({label:filters.quarters.join(' through '),remove:()=>update({quarters:null})});
+      if(filters.pwsid) chips.push({label:filters.pwsid,remove:()=>update({pwsid:null})});
+      d3.select('#filter-chips').selectAll('button').data(chips,d=>d.label).join('button')
+        .attr('type','button').text(d=>'Remove '+d.label).on('click',(e,d)=>d.remove());
+      d3.select('#map-reset').property('disabled',!chips.length);
     }
     dispatcher.on('filterChanged.controller',update);
     mapEvents.on('selectionUpdated.controller',states=>update({states,pwsid:null}));

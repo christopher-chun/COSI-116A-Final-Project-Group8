@@ -153,3 +153,14 @@ button:focus-visible,input:focus-visible { outline:2px solid #164e86; outline-of
 #size-chart, #quarter-chart { overflow-x:auto; }
 #size-chart .chart-svg { min-width:600px; }
 #quarter-chart .chart-svg { min-width:800px; }
+
+#type-chart {max-width:850px;margin:auto;overflow-x:auto}
+#type-chart svg,.timeline svg {min-width:580px}
+.timeline {overflow-x:auto}
+.category {cursor:pointer}
+.category:focus-visible {outline:2px solid #164e86}
+#filter-chips,#quarter-controls {display:flex;flex-wrap:wrap;gap:.5em}
+#quarter-controls select,#filter-chips button {padding:.3em}
+
+.timeline svg {max-width:780px}
+#system-records:has(.timeline) {height:auto;max-height:760px}

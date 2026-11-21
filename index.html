@@ -36,6 +36,7 @@
     <p>Project-long Course Project as part of COSI 116A: Information Visualization, taught by <a href="https://cs.brandeis.edu/~dylan/">Prof. Dylan Cashman</a>, <a href="https://cs.brandeis.edu/">Brandeis University</a>.</p>
 
 
+    <a href="https://github.com/christopher-chun/COSI-116A-Final-Project-Group8">Fork me on GitHub</a>
     <h1>Motivation</h1>
 
     <p>In 2026, attackers reached the control systems of several U.S. drinking-water utilities. Most people do not know which water system serves them, whether it has had problems, or how attacks relate to the everyday safety record of their water. <em>Behind the Tap</em> lets residents, local reporters, and students find their community water system, review its EPA violation history, and see where violations and reported attacks are concentrated across the country.</p>
@@ -57,7 +58,7 @@
         <div id="state-map"></div>
         <div class="map-footer">
           <p id="selection-status" class="status" aria-live="polite">Showing all states. Click a state to zoom in and filter.</p>
-          <button id="map-reset" type="button" disabled>Reset all filters</button>
+          <div id="filter-chips"></div><button id="map-reset" type="button" disabled>Reset all filters</button>
         </div>
       </section>
 
@@ -71,19 +72,19 @@
         <div id="size-chart"></div><p class="status">Full 2021–2025 history for the selected states. Same blue thresholds as the map. Unknown includes zero or missing population.</p>
       </section>
 
-      <section class="panel">
+      <section class="panel panel-wide">
         <h2>What kinds of violations?</h2>
-        <div id="type-chart" class="placeholder">Violation-type bar chart — Sprint 2 (Saviah)</div>
+        <div id="type-chart"></div><p class="status">Counts reflect the selected states, sizes and quarters. Select a category to filter quarterly counts and system records. Shift-click adds a category.</p>
       </section>
 
       <section class="panel panel-wide">
         <h2>When did violations begin?</h2>
-        <div id="quarter-chart"></div><p id="quarter-summary" class="status" aria-live="polite"></p><p class="status">Counts use the quarter a violation began. Time brushing is scheduled for Sprint 2.</p>
+        <div id="quarter-controls"></div><div id="quarter-chart"></div><p id="quarter-summary" class="status" aria-live="polite"></p><p class="status">Drag across the blue strip or choose first and last quarters to filter by when violations began.</p>
       </section>
 
       <section class="panel panel-wide">
         <h2>One system's violation history</h2>
-        <div id="system-records" aria-live="polite">Choose a system to view its recorded violations.</div><p class="status">Sprint 1 provides a records table; a Gantt timeline is planned for Sprint 2.</p>
+        <div id="system-records" aria-live="polite">Choose a system to view its recorded violations.</div><p class="status">The timeline and table share type and quarter filters. Use the page buttons for systems with more than 25 matching records.</p>
       </section>
     </div>
   </div>
@@ -93,13 +94,13 @@
 
     <h1>Demo Video</h1>
 
-    <p>The final project demo will be recorded after the remaining interactions and usability review are complete.</p>
+    <p>The final project demo is scheduled after usability review.</p>
 
 
 
     <h1>Visualization explanation</h1>
 
-    <p>The map encodes the share of systems with a health-based violation using ordered blues, while the size chart uses bar length for the same measure. Quarterly stacked bars encode counts and violation type using purple, teal, and gray. Tooltips and a searchable records table provide exact values. Map selections update the other implemented views; orange triangles mark states with an attack in the compiled reports, without implying that an individual system was attacked.</p>
+    <p>Selecting a category narrows the stacked bars and system history. The quarter brush filters both the category totals and records by their start dates. In the timeline, the horizontal position of each endpoint gives its date and the line length gives its duration. The map encodes the share of systems with a health-based violation using ordered blues, while the size chart uses bar length for the same measure. Quarterly stacked bars encode counts and violation type using purple, teal, and gray. Tooltips and a searchable records table provide exact values. Map selections update the other implemented views; orange triangles mark states with an attack in the compiled reports, without implying that an individual system was attacked.</p>
 
     <h1>Data Analysis</h1>
 
@@ -117,7 +118,7 @@
 
     <h1>Conclusion</h1>
 
-    <p>Sprint 1 connects the geographic map, population-size comparison, quarterly counts, and system lookup using the supplied EPA data. Remaining work includes the type chart, time brush, Gantt timeline, attack-source audit, usability testing, and final presentation. National charts include all jurisdictions in the extract, while the map displays the 50 states and Washington, DC; county counts can include one system in multiple counties.</p>
+    <p>Sprint 1 connects the geographic map, population-size comparison, quarterly counts, and system lookup using the supplied EPA data. Sprint 2 adds a category breakdown, a quarter brush and a timeline for each selected system. Readers can compare counts across quarters, then inspect the records behind a system’s history. Final presentation and external usability testing remain. National charts include all jurisdictions in the extract, while the map displays the 50 states and Washington, DC; county counts can include one system in multiple counties.</p>
 
 
 <h1>Sprint 1 reflections</h1>
@@ -142,6 +143,7 @@
       <li>Drinking-water data: <a href="https://echo.epa.gov/tools/data-downloads/sdwa-download-summary">U.S. EPA ECHO SDWA data downloads</a>.</li>
       <li>Python preprocessing uses <a href="https://pandas.pydata.org/">pandas</a>.</li>
       <li>We used Claude (Anthropic) to help write the data preprocessing script and the first version of the map code; team members reviewed and tested the code.</li>
+      <li>OpenAI Codex assisted with the Sprint 2 implementation, validation and documentation. The timeline, category chart and brush use the bundled D3 library.</li>
       <li>OpenAI Codex assisted Miles Laker with Sprint 1 chart, search, integration, documentation, and test work under the team’s November 12 agreement. Ownership labels identify future maintainers, not independent authorship.</li>
     </ul>
 
@@ -153,6 +155,7 @@
   <script src="js/stateMap.js"></script>
   <script src="js/dashboardCore.js"></script>
   <script src="js/sizeChart.js"></script>
+  <script src="js/sprintViews.js"></script>
   <script src="js/quarterChart.js"></script>
   <script src="js/systemSearch.js"></script>
   <script src="js/visualization.js"></script>

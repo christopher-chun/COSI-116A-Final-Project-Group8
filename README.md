@@ -1,4 +1,8 @@
-# COSI 116A Final Project Template
+# Behind the Tap
+
+[Open the interactive dashboard](https://raw.githack.com/christopher-chun/COSI-116A-Final-Project-Group8/main/index.html) · [Team repository](https://github.com/christopher-chun/COSI-116A-Final-Project-Group8)
+
+Sprint 2 links violation type and beginning quarter to both aggregate counts and a selected system’s dated records. The map and system-size percentages use the full five-year window.
 
 This template will help you get started with your project. Please look through all these materials so you know how to organize your project.
 
