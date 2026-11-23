@@ -220,6 +220,22 @@ function stateMap() {
       area.transition().duration(850).call(zoom.transform, transform);
     }
 
+    function zoomToMuni(muniFeature) {
+      const bounds = path.bounds(muniFeature);
+      if (!bounds || isNaN(bounds[0][0])) return;
+      const [[x0, y0], [x1, y1]] = bounds;
+      const dx = Math.max(x1 - x0, 8);
+      const dy = Math.max(y1 - y0, 8);
+      const cx = (x0 + x1) / 2;
+      const cy = (y0 + y1) / 2;
+      const k = Math.min(60, Math.max(16, 0.45 / Math.max(dx / width, dy / mapHeight)));
+      // Center municipality in visible area to the right of the 330px left sidebar
+      const targetX = width * 0.62;
+      const targetY = mapHeight * 0.50;
+      const transform = d3.zoomIdentity.translate(targetX, targetY).scale(k).translate(-cx, -cy);
+      area.transition().duration(850).ease(d3.easeCubicInOut).call(zoom.transform, transform);
+    }
+
     // Keyboard navigation: Escape key backs up one level (Muni -> County -> State -> US)
     d3.select("body").on("keydown.statemap", event => {
       if (event.key === "Escape") {
@@ -298,10 +314,14 @@ function stateMap() {
     }
 
     function clearMunicipality() {
+      hideTooltip();
       selectedMuni = null;
       hideSidebar();
-      muniGroup.selectAll(".muni-path").classed("selected-muni", false);
+      muniGroup.selectAll(".muni-path").classed("selected-muni", false).attr("fill-opacity", 0.55);
       updateBreadcrumbs();
+      if (selectedCounty) {
+        zoomToCounty(selectedCounty);
+      }
     }
 
     async function loadMunicipalities(fips, countyFeature) {
@@ -415,22 +435,26 @@ function stateMap() {
         })
         .on("click", (event, d) => {
           event.stopPropagation();
+          hideTooltip();
           selectMunicipality(d, countyFeature);
         })
         .on("keydown", (event, d) => {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
+            hideTooltip();
             selectMunicipality(d, countyFeature);
           }
         });
     }
 
     function selectMunicipality(muniFeature, countyFeature) {
+      hideTooltip();
       selectedMuni = muniFeature;
       muniGroup.selectAll(".muni-path")
         .classed("selected-muni", d => d === muniFeature)
         .attr("fill-opacity", d => d === muniFeature ? 0.95 : 0.45);
 
+      zoomToMuni(muniFeature);
       updateBreadcrumbs();
       showMunicipalitySidebar(muniFeature, countyFeature);
 
@@ -650,27 +674,20 @@ function stateMap() {
 
     function muniTooltip(d, countyFeature) {
       const muniName = d.properties.NAME || "Municipality";
-      const fips = String(countyFeature.id).padStart(5, "0");
       const st = byFips.get(countyFeature.state);
-      const systems = getSystemsForMuni(d, fips);
-      const health = d3.sum(systems, s => +s.health_based_violations);
-      const total = d3.sum(systems, s => +s.violations);
-      const pop = d3.sum(systems, s => +s.population_served);
-
-      return `<div class="tt-title">${muniName}</div>` +
-        `<div class="tt-note">${countyFeature.properties.name} County, ${st ? st.state : ""}</div>` +
-        `<div class="tt-row"><span>Water systems</span><b>${fmtInt(systems.length)}</b></div>` +
-        `<div class="tt-row"><span>Health-based violations</span><b>${fmtInt(health)}</b></div>` +
-        `<div class="tt-row"><span>Total violations</span><b>${fmtInt(total)}</b></div>` +
-        `<div class="tt-row"><span>Population served</span><b>${fmtInt(pop)}</b></div>` +
-        `<div class="tt-hint">Click to open Google Maps / Yelp details sidebar.</div>`;
+      return `<div class="tt-title" style="margin-bottom:2px;">${muniName}</div>` +
+        `<div class="tt-note" style="margin-top:0;">${countyFeature.properties.name} County${st ? ", " + st.state : ""}</div>` +
+        `<div class="tt-hint" style="margin-top:4px;">Click to zoom in and view drinking water details on the side</div>`;
     }
 
     function showTooltip(event, html) {
-      tooltip.html(html).transition().duration(100).style("opacity", 1);
+      if (selectedMuni) return;
+      tooltip.interrupt().html(html).transition().duration(100).style("opacity", 1);
       moveTooltip(event);
     }
-    function hideTooltip() { tooltip.transition().duration(150).style("opacity", 0); }
+    function hideTooltip() {
+      tooltip.interrupt().style("opacity", 0);
+    }
     function moveTooltip(event) {
       let x = event.pageX, y = event.pageY;
       if (x === undefined) {
