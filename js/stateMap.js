@@ -39,6 +39,7 @@ function stateMap() {
   let selectedCounty = null; // county feature currently zoomed into
   let selectedMuni = null; // municipality feature currently selected
   const muniCache = new Map(); // county FIPS -> GeoJSON FeatureCollection
+  let cachedPlacesSet = new Set(); // county FIPS set of pre-cached place boundary GeoJSONs
 
   // Five ordered steps of one hue (light -> dark) for the share of systems with a violation.
   const thresholds = [10, 20, 30, 40];
@@ -147,6 +148,7 @@ function stateMap() {
       .selectAll("path")
       .data(counties)
       .join("path")
+      .attr("data-fips", d => d.id)
       .attr("d", path)
       .attr("fill", d => d.data ? color(d.data.pct_health_based) : noData)
       .on("mouseenter", (event, d) => {
@@ -175,6 +177,8 @@ function stateMap() {
       .data(states)
       .join("path")
       .attr("class", "state")
+      .attr("data-state", d => d.data.state)
+      .attr("data-fips", d => d.id)
       .attr("d", path)
       .attr("fill", d => color(d.data.pct_health_based))
       .attr("tabindex", 0)
@@ -228,6 +232,9 @@ function stateMap() {
         // Update zoom badge
         d3.select(".map-zoom-level-badge .zoom-val").text(`${k.toFixed(1)}x`);
 
+        // Scale pins dynamically so they stay sharp and never blow up
+        updatePinScale(k);
+
         // Semantic zoom on scroll:
         // When zooming in without an explicit state click (k >= 2.5), reveal counties!
         if (selected.size === 0) {
@@ -235,6 +242,17 @@ function stateMap() {
           statePaths.classed("dimmed", k >= 2.5);
         }
       });
+
+    function updatePinScale(k) {
+      const pinScale = Math.max(0.35, Math.min(1.1, 1.6 / Math.sqrt(k)));
+      muniGroup.selectAll(".muni-pin-marker")
+        .attr("transform", function(d) {
+          if (!d || !d.geometry || !d.geometry.coordinates) return "translate(-999, -999)";
+          const coords = projection(d.geometry.coordinates);
+          if (!coords) return "translate(-999, -999)";
+          return `translate(${coords[0]}, ${coords[1]}) scale(${pinScale})`;
+        });
+    }
 
     area.call(zoom);
 
@@ -283,14 +301,23 @@ function stateMap() {
     }
 
     function zoomToMuni(muniFeature) {
-      const bounds = path.bounds(muniFeature);
-      if (!bounds || isNaN(bounds[0][0])) return;
-      const [[x0, y0], [x1, y1]] = bounds;
-      const dx = Math.max(x1 - x0, 8);
-      const dy = Math.max(y1 - y0, 8);
-      const cx = (x0 + x1) / 2;
-      const cy = (y0 + y1) / 2;
-      const k = Math.min(60, Math.max(16, 0.45 / Math.max(dx / width, dy / mapHeight)));
+      let cx, cy, k;
+      if (muniFeature.geometry && muniFeature.geometry.type === "Point") {
+        const coords = projection(muniFeature.geometry.coordinates);
+        if (!coords) return;
+        cx = coords[0];
+        cy = coords[1];
+        k = 30;
+      } else {
+        const bounds = path.bounds(muniFeature);
+        if (!bounds || isNaN(bounds[0][0])) return;
+        const [[x0, y0], [x1, y1]] = bounds;
+        const dx = Math.max(x1 - x0, 8);
+        const dy = Math.max(y1 - y0, 8);
+        cx = (x0 + x1) / 2;
+        cy = (y0 + y1) / 2;
+        k = Math.min(60, Math.max(16, 0.45 / Math.max(dx / width, dy / mapHeight)));
+      }
       // Center municipality in visible area to the right of the 330px left sidebar
       const targetX = width * 0.62;
       const targetY = mapHeight * 0.50;
@@ -379,7 +406,8 @@ function stateMap() {
       hideTooltip();
       selectedMuni = null;
       hideSidebar();
-      muniGroup.selectAll(".muni-path").classed("selected-muni", false).attr("fill-opacity", 0.55);
+      muniGroup.selectAll(".muni-poly").classed("selected-muni", false).attr("fill-opacity", 0.55);
+      muniGroup.selectAll(".muni-pin-marker").classed("selected-muni", false);
       updateBreadcrumbs();
       if (selectedCounty) {
         zoomToCounty(selectedCounty);
@@ -390,17 +418,19 @@ function stateMap() {
       if (muniCache.has(fips)) return muniCache.get(fips);
 
       // 1. Check local pre-cached places GeoJSON polygons
-      try {
-        const res = await fetch(`data/geo/places/${fips}.json`);
-        if (res.ok) {
-          const data = await res.json();
-          const feats = filterFeaturesForCounty(data.features || [], fips);
-          if (feats && feats.length) {
-            muniCache.set(fips, feats);
-            return feats;
+      if (cachedPlacesSet.has(fips)) {
+        try {
+          const res = await fetch(`data/geo/places/${fips}.json`);
+          if (res.ok) {
+            const data = await res.json();
+            const feats = filterFeaturesForCounty(data.features || [], fips);
+            if (feats && feats.length) {
+              muniCache.set(fips, feats);
+              return feats;
+            }
           }
-        }
-      } catch (e) {}
+        } catch (e) {}
+      }
 
       // 2. Comprehensive fallback: 33,300 municipalities dataset for all 50 states!
       const st = byFips.get(countyFeature.state);
@@ -489,62 +519,142 @@ function stateMap() {
 
       const fips = String(countyFeature.id).padStart(5, "0");
 
-      muniGroup.selectAll("path")
-        .data(features, d => d.properties.GEOID || d.id || d.properties.NAME)
-        .join("path")
-        .attr("class", d => `muni-path ${d.properties.isPointFeature ? "muni-point" : "muni-poly"}`)
-        .attr("d", path)
-        .attr("fill", d => {
-          const mSystems = getSystemsForMuni(d, fips);
-          const healthViolations = d3.sum(mSystems, s => +s.health_based_violations);
-          if (mSystems.length > 0 && healthViolations > 0) return "#f43f5e"; // red/rose for violations
-          if (mSystems.length > 0) return "#0284c7"; // blue for clean/compliant systems
-          return "#38bdf8"; // bright cyan
-        })
-        .attr("fill-opacity", d => d.properties.isPointFeature ? 0.85 : 0.55)
-        .attr("stroke", d => d.properties.isPointFeature ? "#ffffff" : "#0369a1")
-        .attr("stroke-width", d => d.properties.isPointFeature ? 2 : 1.2)
-        .attr("vector-effect", "non-scaling-stroke")
-        .attr("tabindex", 0)
-        .attr("role", "button")
-        .attr("aria-label", d => d.properties.NAME)
-        .on("mouseenter focus", (event, d) => {
-          d3.select(event.currentTarget)
-            .attr("fill-opacity", 0.95)
-            .attr("stroke", "#0284c7")
-            .attr("stroke-width", 3);
-          showTooltip(event, muniTooltip(d, countyFeature));
-        })
-        .on("mousemove", event => moveTooltip(event))
-        .on("mouseleave blur", (event, d) => {
-          if (selectedMuni !== d) {
+      const polyFeatures = features.filter(f => !f.properties || !f.properties.isPointFeature);
+      const pointFeatures = features.filter(f => f.properties && f.properties.isPointFeature);
+
+      // 1. Render true geographic boundary OUTLINES (like state and county layers!)
+      if (polyFeatures.length > 0) {
+        const polyGroup = muniGroup.append("g").attr("class", "muni-polygons");
+        polyGroup.selectAll("path")
+          .data(polyFeatures, d => d.properties.GEOID || d.properties.NAME)
+          .join("path")
+          .attr("class", "muni-path muni-poly")
+          .attr("d", path)
+          .attr("fill", d => {
+            const mSystems = getSystemsForMuni(d, fips);
+            const healthViolations = d3.sum(mSystems, s => +s.health_based_violations);
+            if (mSystems.length > 0 && healthViolations > 0) return "#f43f5e"; // red/rose for violations
+            if (mSystems.length > 0) return "#0284c7"; // clean blue
+            return "#94a3b8"; // neutral light slate
+          })
+          .attr("fill-opacity", 0.55)
+          .attr("stroke", "#0369a1")
+          .attr("stroke-width", 1.2)
+          .attr("vector-effect", "non-scaling-stroke")
+          .attr("tabindex", 0)
+          .attr("role", "button")
+          .attr("aria-label", d => d.properties.NAME)
+          .on("mouseenter focus", (event, d) => {
             d3.select(event.currentTarget)
-              .attr("fill-opacity", d.properties.isPointFeature ? 0.85 : 0.55)
-              .attr("stroke", d.properties.isPointFeature ? "#ffffff" : "#0369a1")
-              .attr("stroke-width", d.properties.isPointFeature ? 2 : 1.2);
-          }
-          hideTooltip();
-        })
-        .on("click", (event, d) => {
-          event.stopPropagation();
-          hideTooltip();
-          selectMunicipality(d, countyFeature);
-        })
-        .on("keydown", (event, d) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
+              .attr("fill-opacity", 0.85)
+              .attr("stroke", "#0284c7")
+              .attr("stroke-width", 2.5);
+            showTooltip(event, muniTooltip(d, countyFeature));
+          })
+          .on("mousemove", event => moveTooltip(event))
+          .on("mouseleave blur", (event, d) => {
+            if (selectedMuni !== d) {
+              d3.select(event.currentTarget)
+                .attr("fill-opacity", 0.55)
+                .attr("stroke", "#0369a1")
+                .attr("stroke-width", 1.2);
+            }
+            hideTooltip();
+          })
+          .on("click", (event, d) => {
+            event.stopPropagation();
             hideTooltip();
             selectMunicipality(d, countyFeature);
-          }
-        });
+          })
+          .on("keydown", (event, d) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              hideTooltip();
+              selectMunicipality(d, countyFeature);
+            }
+          });
+      }
+
+      // 2. Render sleek MAP PINS when only point data is available (NO BUBBLES!)
+      if (pointFeatures.length > 0 && polyFeatures.length === 0) {
+        const pinGroup = muniGroup.append("g").attr("class", "muni-pins");
+        const currentK = d3.zoomTransform(area.node()).k;
+        const pinScale = Math.max(0.35, Math.min(1.1, 1.6 / Math.sqrt(currentK)));
+
+        const pinMarkers = pinGroup.selectAll("g.muni-pin-marker")
+          .data(pointFeatures, d => d.id || d.properties.NAME)
+          .join("g")
+          .attr("class", "muni-pin-marker")
+          .attr("transform", d => {
+            const coords = projection(d.geometry.coordinates);
+            if (!coords) return "translate(-999, -999)";
+            return `translate(${coords[0]}, ${coords[1]}) scale(${pinScale})`;
+          })
+          .attr("tabindex", 0)
+          .attr("role", "button")
+          .attr("aria-label", d => d.properties.NAME)
+          .on("mouseenter focus", (event, d) => {
+            d3.select(event.currentTarget).select(".pin-body").attr("stroke", "#fbbf24").attr("stroke-width", 2.2);
+            showTooltip(event, muniTooltip(d, countyFeature));
+          })
+          .on("mousemove", event => moveTooltip(event))
+          .on("mouseleave blur", (event, d) => {
+            if (selectedMuni !== d) {
+              d3.select(event.currentTarget).select(".pin-body").attr("stroke", "#ffffff").attr("stroke-width", 1.2);
+            }
+            hideTooltip();
+          })
+          .on("click", (event, d) => {
+            event.stopPropagation();
+            hideTooltip();
+            selectMunicipality(d, countyFeature);
+          })
+          .on("keydown", (event, d) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              hideTooltip();
+              selectMunicipality(d, countyFeature);
+            }
+          });
+
+        // Drop shadow on ground
+        pinMarkers.append("ellipse")
+          .attr("cx", 0).attr("cy", 1)
+          .attr("rx", 3.5).attr("ry", 1.5)
+          .attr("fill", "rgba(0, 0, 0, 0.4)");
+
+        // Teardrop map pin icon pointing down at (0, 0)
+        pinMarkers.append("path")
+          .attr("class", "pin-body")
+          .attr("d", "M 0 0 C -3 -3 -5 -6 -5 -9 A 5 5 0 1 1 5 -9 C 5 -6 3 -3 0 0 Z")
+          .attr("fill", d => {
+            const mSystems = getSystemsForMuni(d, fips);
+            const healthViolations = d3.sum(mSystems, s => +s.health_based_violations);
+            if (mSystems.length > 0 && healthViolations > 0) return "#f43f5e"; // red/rose for violations
+            if (mSystems.length > 0) return "#0284c7"; // clean blue
+            return "#38bdf8"; // bright cyan
+          })
+          .attr("stroke", "#ffffff")
+          .attr("stroke-width", 1.2);
+
+        // White inner circle dot
+        pinMarkers.append("circle")
+          .attr("cx", 0).attr("cy", -9)
+          .attr("r", 1.8)
+          .attr("fill", "#ffffff");
+      }
     }
 
     function selectMunicipality(muniFeature, countyFeature) {
       hideTooltip();
       selectedMuni = muniFeature;
-      muniGroup.selectAll(".muni-path")
+
+      muniGroup.selectAll(".muni-poly")
         .classed("selected-muni", d => d === muniFeature)
         .attr("fill-opacity", d => d === muniFeature ? 0.95 : 0.45);
+
+      muniGroup.selectAll(".muni-pin-marker")
+        .classed("selected-muni", d => d === muniFeature);
 
       zoomToMuni(muniFeature);
       updateBreadcrumbs();
@@ -831,6 +941,7 @@ function stateMap() {
   chart.systemsData = function (_) { if (!arguments.length) return systemsData; systemsData = _; indexSystems(); return chart; };
   chart.countyBounds = function (_) { if (!arguments.length) return countyBounds; countyBounds = _; return chart; };
   chart.municipalitiesData = function (_) { if (!arguments.length) return munisData; munisData = _; indexMunicipalities(); return chart; };
+  chart.cachedPlaces = function (_) { if (!arguments.length) return cachedPlacesSet; cachedPlacesSet = new Set(_ || []); return chart; };
   chart.colorScale = function () { return color; };
 
   return chart;
