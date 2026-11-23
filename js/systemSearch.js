@@ -62,7 +62,28 @@ function systemSearch(){
     message=root.append('p').attr('id','search-message').attr('role','status').attr('class','status').text('Enter at least two characters. Search by system name or PWSID.');
     results=root.append('ul').attr('class','search-results').attr('aria-label','Matching water systems');
     input.on('focus',()=>loadSystems().catch(()=>{})).on('input',()=>{clearTimeout(timer);timer=setTimeout(()=>loadSystems().then(render).catch(()=>{}),120);});
-    dispatcher.on('selectionUpdated.search',f=>{filters=f; if(f.pwsid && selectedSystem){showDetails(selectedSystem);}else if(!f.pwsid){selectedSystem=null;detailVersion++;d3.select('#system-records').text('Choose a system to view its recorded violations.');}if(rows.length)render();});return chart;
+    dispatcher.on('selectionUpdated.search', f => {
+      filters = f;
+      if (f.pwsid) {
+        if (!selectedSystem || selectedSystem.pwsid !== f.pwsid) {
+          loadSystems().then(() => {
+            selectedSystem = rows.find(r => r.pwsid === f.pwsid);
+            if (selectedSystem) {
+              input.property('value', selectedSystem.name);
+              showDetails(selectedSystem);
+            }
+          }).catch(() => {});
+        } else {
+          showDetails(selectedSystem);
+        }
+      } else {
+        selectedSystem = null;
+        detailVersion++;
+        d3.select('#system-records').text('Choose a system to view its recorded violations.');
+      }
+      if (rows.length) render();
+    });
+    return chart;
   }
   chart.selectionDispatcher=function(v){if(!arguments.length)return dispatcher;dispatcher=v;return chart;};
   return chart;

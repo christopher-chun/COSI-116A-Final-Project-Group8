@@ -55,9 +55,81 @@
     <div class="dashboard">
       <section class="panel panel-map">
         <h2>Where are drinking-water violations concentrated?</h2>
-        <div id="state-map"></div>
+
+        <!-- Breadcrumb Navigation for 3-Tier Drilldown -->
+        <div id="map-breadcrumbs" class="map-breadcrumbs">
+          <span class="crumb crumb-us active" role="button" tabindex="0">United States</span>
+          <span class="crumb-sep" style="display: none;">›</span>
+          <span class="crumb crumb-state" role="button" tabindex="0" style="display: none;">State</span>
+          <span class="crumb-sep" style="display: none;">›</span>
+          <span class="crumb crumb-county" role="button" tabindex="0" style="display: none;">County</span>
+          <span class="crumb-sep" style="display: none;">›</span>
+          <span class="crumb crumb-muni" style="display: none;">Municipality</span>
+        </div>
+
+        <div class="map-container-relative">
+          <div id="state-map"></div>
+
+          <!-- Google Maps / Yelp Style Left Sidebar for Municipality Details -->
+          <aside id="municipality-sidebar" class="muni-sidebar" aria-hidden="true">
+            <div class="muni-sidebar-inner">
+              <div class="muni-sidebar-header">
+                <div class="muni-sidebar-title-wrap">
+                  <h3 class="muni-name">Municipality Name</h3>
+                  <p class="muni-geo">County, State</p>
+                </div>
+                <button class="muni-sidebar-close" title="Close Panel" aria-label="Close details">&times;</button>
+              </div>
+
+              <!-- Quick Action Bar -->
+              <div class="muni-action-bar">
+                <button class="muni-btn val-zoom-county" type="button" title="Back to County view">
+                  <span>⤺ County</span>
+                </button>
+                <button class="muni-btn val-zoom-state" type="button" title="Back to State view">
+                  <span>⤺ State</span>
+                </button>
+                <button class="muni-btn val-copy" type="button" title="Copy location info">
+                  <span class="copy-label">Copy Info</span>
+                </button>
+              </div>
+
+              <!-- Metrics Grid -->
+              <div class="muni-metrics-grid">
+                <div class="muni-metric-card">
+                  <div class="metric-label">Water Systems</div>
+                  <div class="metric-value val-systems">0</div>
+                  <div class="metric-sub val-pop">0 residents</div>
+                </div>
+                <div class="muni-metric-card">
+                  <div class="metric-label">Health Violations</div>
+                  <div class="metric-value val-health-violations">0</div>
+                  <div class="metric-sub val-total-violations">0 total</div>
+                </div>
+              </div>
+
+              <!-- Drinking Water Compliance Gauge -->
+              <div class="muni-compliance-gauge">
+                <div class="gauge-header">
+                  <span>Drinking Water Quality</span>
+                  <span class="gauge-label-text">Good</span>
+                </div>
+                <div class="gauge-bar-bg">
+                  <div class="gauge-bar-fill" style="width: 100%;"></div>
+                </div>
+              </div>
+
+              <!-- Systems List in Municipality -->
+              <div class="muni-systems-list">
+                <h4>Water Systems in this Municipality</h4>
+                <div class="muni-systems-container"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
         <div class="map-footer">
-          <p id="selection-status" class="status" aria-live="polite">Showing all states. Click a state to zoom in and filter.</p>
+          <p id="selection-status" class="status" aria-live="polite">Showing all states. Click a state to zoom in and view counties, then click a county for municipalities.</p>
           <div id="filter-chips"></div><button id="map-reset" type="button" disabled>Reset all filters</button>
         </div>
       </section>

@@ -77,20 +77,321 @@ h1, h2, h3 {
 	user-select: none;
 }
 .state-map .map-area { cursor: grab; }
+/* ---------- State Map, Counties & 3-Tier Municipal Layer ---------- */
 .state-map .state { cursor: pointer; stroke: #ffffff; stroke-width: 0.75; vector-effect: non-scaling-stroke; outline: none; }
 .state-map .state:hover, .state-map .state:focus-visible { stroke: #3d3d3d; stroke-width: 1.5; }
 .state-map .state.dimmed { fill-opacity: 0.3; }
 /* A selected state turns see-through so its counties show; the counties then get the pointer */
 .state-map .state.selected { fill-opacity: 0; pointer-events: none; }
-.state-map .counties path { display: none; stroke: #ffffff; stroke-width: 0.5; vector-effect: non-scaling-stroke; }
+
+.state-map .counties path { display: none; stroke: #ffffff; stroke-width: 0.5; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill-opacity 0.2s, stroke 0.2s; }
 .state-map .counties path.visible { display: inline; }
-.state-map .counties path:hover { stroke: #0b0b0b; stroke-width: 1.5; }
+.state-map .counties path:hover { stroke: #0284c7; stroke-width: 2; }
+.state-map .counties path.dimmed { fill-opacity: 0.15; stroke-opacity: 0.3; }
+.state-map .counties path.selected-county { stroke: #0284c7; stroke-width: 2.5; fill-opacity: 0.2; }
+
+/* Municipalities Polygon Layer */
+.state-map .municipalities path {
+  cursor: pointer;
+  stroke: #0369a1;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  transition: fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s;
+}
+.state-map .municipalities path:hover {
+  stroke: #0284c7;
+  stroke-width: 2.5;
+  fill-opacity: 0.85;
+}
+.state-map .municipalities path.selected-muni {
+  stroke: #0284c7;
+  stroke-width: 3.5;
+  fill-opacity: 0.95;
+  filter: drop-shadow(0 0 5px rgba(2, 132, 199, 0.6));
+}
+
 .state-map .state-borders { fill: none; stroke: #ffffff; stroke-width: 1; vector-effect: non-scaling-stroke; pointer-events: none; }
 .state-map .state-labels text { font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
 .state-map .attack-markers path { stroke: #ffffff; stroke-width: 1; pointer-events: none; }
 .state-map .hidden { display: none; }
 .state-map .legend-title { font-size: 14px; font-weight: 600; fill: #0b0b0b; }
 .state-map .legend-label { font-size: 12px; fill: #3d3d3d; }
+
+/* 3-Tier Drilldown Breadcrumbs */
+.map-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: #64748b;
+  flex-wrap: wrap;
+}
+
+.map-breadcrumbs .crumb {
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+  font-weight: 500;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.map-breadcrumbs .crumb:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.map-breadcrumbs .crumb.active {
+  font-weight: 700;
+  color: #0284c7;
+  background: rgba(2, 132, 199, 0.1);
+  border-color: rgba(2, 132, 199, 0.3);
+  cursor: default;
+}
+
+.map-breadcrumbs .crumb-sep {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* Map Relative Container */
+.map-container-relative {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* Google Maps / Yelp Style Left Sidebar for Municipal Details */
+.muni-sidebar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  bottom: 10px;
+  width: 330px;
+  max-width: calc(100% - 20px);
+  z-index: 25;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-360px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, visibility 0.25s;
+  display: flex;
+  flex-direction: column;
+}
+
+.muni-sidebar.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.muni-sidebar-inner {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08);
+  padding: 14px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.muni-sidebar-inner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  border-radius: 12px 12px 0 0;
+}
+
+.muni-sidebar-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.muni-sidebar-title-wrap h3.muni-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 2px 0;
+}
+
+.muni-sidebar-title-wrap p.muni-geo {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.muni-sidebar-close {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.muni-sidebar-close:hover {
+  background: #fee2e2;
+  color: #ef4444;
+  border-color: #fca5a5;
+}
+
+/* Action Bar */
+.muni-action-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.muni-btn {
+  flex: 1;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  padding: 5px 6px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.muni-btn:hover {
+  background: #e0f2fe;
+  border-color: #0284c7;
+  color: #0284c7;
+}
+
+/* Metrics Grid */
+.muni-metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.muni-metric-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+.muni-metric-card .metric-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.muni-metric-card .metric-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.muni-metric-card .metric-sub {
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
+/* Gauge */
+.muni-compliance-gauge {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 6px 8px;
+  margin-bottom: 10px;
+}
+
+.muni-compliance-gauge .gauge-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.muni-compliance-gauge .gauge-bar-bg {
+  height: 5px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.muni-compliance-gauge .gauge-bar-fill {
+  height: 100%;
+  background: #0284c7;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* Systems List */
+.muni-systems-list h4 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #334155;
+  margin: 6px 0 6px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.muni-system-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.muni-system-item:hover {
+  border-color: #0284c7;
+  background: #f0f9ff;
+}
+
+.muni-system-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0f172a;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.muni-system-meta {
+  font-size: 0.7rem;
+  color: #64748b;
+  margin-top: 2px;
+}
 .map-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 #map-reset {
 	font: inherit;
