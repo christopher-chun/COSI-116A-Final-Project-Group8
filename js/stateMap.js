@@ -268,15 +268,18 @@ function stateMap() {
       .attr("fill", d => textColor(d.data.pct_health_based))
       .text(d => d.data.state);
 
-    // Orange triangle for states with a reported 2026 attack, next to the label
+    // Keep the anchor in map coordinates. Only the icon size is compensated for zoom.
     const triangle = d3.symbol(d3.symbolTriangle, 70);
+    const markerStates = statePaths.filter(d => d.data.attack_reported === "Yes");
+    const anchors = new Map();
+    markerStates.each(function(feature) {
+      anchors.set(feature, stateMarkerAnchor(this, feature));
+    });
     const attacks = g.append("g").attr("class", "attack-markers")
-      .selectAll("path")
-      .data(states.filter(d => d.data.attack_reported === "Yes"))
-      .join("path")
-      .attr("d", triangle)
-      .attr("fill", attackColor)
-      .attr("transform", d => `translate(${attackPoint(d, 1)})`);
+      .selectAll("g").data(markerStates.data()).join("g")
+      .attr("transform", d => `translate(${anchors.get(d)})`)
+      .append("path").attr("d", triangle).attr("fill", attackColor)
+      .attr("aria-label", d => `2026 state-level report: ${d.data.state_name}`);
 
     // ---- Zoom with Semantic Levels (States -> Counties -> Municipalities) -------------------
     const zoom = d3.zoom()
@@ -287,7 +290,7 @@ function stateMap() {
         g.attr("transform", transform);
         const k = transform.k;
         labels.style("font-size", `${12 / k}px`).attr("transform", d => `translate(${labelPoint(d)})`);
-        attacks.attr("transform", d => `translate(${attackPoint(d, k)}) scale(${1 / k})`);
+        attacks.attr("transform", `scale(${1 / k})`);
 
         // Update zoom badge
         d3.select(".map-zoom-level-badge .zoom-val").text(`${k.toFixed(1)}x`);
@@ -1052,9 +1055,23 @@ function stateMap() {
       const [dx, dy] = nudges[d.data.state] || [0, 0];
       return [x + dx, y + dy];
     }
-    function attackPoint(d, k) {
-      const [x, y] = labelPoint(d);
-      return [x + 18 / k, y - 4 / k];
+    function stateMarkerAnchor(shape, feature) {
+      const [labelX, labelY] = labelPoint(feature);
+      const preferred = [labelX + 18, labelY - 4];
+      // Avoid the state label and keep the symbol on land, including in narrow states.
+      const fits = (x, y) => [[0, 0], [0, -8], [-7, 5], [7, 5]].every(
+        ([dx, dy]) => shape.isPointInFill(new DOMPoint(x + dx, y + dy)));
+      if (fits(...preferred)) return preferred;
+      const box = shape.getBBox();
+      let best = null;
+      let distance = Infinity;
+      for (let y = box.y; y <= box.y + box.height; y += 2) {
+        for (let x = box.x; x <= box.x + box.width; x += 2) {
+          const d = (x - preferred[0]) ** 2 + (y - preferred[1]) ** 2;
+          if (d < distance && fits(x, y)) { best = [x, y]; distance = d; }
+        }
+      }
+      return best || path.centroid(feature);
     }
 
     render();
@@ -1075,7 +1092,7 @@ function stateMap() {
     const a = g.append("g").attr("transform", "translate(492,22)");
     a.append("path").attr("d", d3.symbol(d3.symbolTriangle, 90)).attr("transform", "translate(7,7)").attr("fill", attackColor);
     a.append("text").attr("class", "legend-label").attr("x", 20).attr("y", 11)
-      .text("Cyberattack reported in 2026");
+      .text("2026 report (state level)");
 
     g.append("text").attr("class", "legend-label legend-county-note hidden").attr("x", 492).attr("y", 50)
       .text("Zoomed in: counties use the same colors. Gray = no systems listed.");
