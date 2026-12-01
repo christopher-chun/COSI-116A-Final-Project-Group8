@@ -22,6 +22,7 @@ function stateMap() {
   const height = mapHeight + top;
   let dispatcher;
   let countyData = new Map(); // county FIPS -> row of data/counties.csv
+  let systemsByCounty = new Map(); 
   let selected = new Set();
 
   // Five ordered steps of one hue (light -> dark) for the share of systems with a violation.
@@ -37,6 +38,28 @@ function stateMap() {
 
   const fmtInt = d3.format(",");
   const fmtPeople = d3.format(".2~s");
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function pwsidList(countyFips, full = false, maxShown = 8) {
+    const systems = systemsByCounty.get(countyFips);
+    if (!systems || !systems.length) return "";
+    // Health-based violators first, then by population served
+    const sorted = systems.slice().sort((a, b) =>
+      (b.healthBased > 0) - (a.healthBased > 0) || b.pop - a.pop);
+    const shown = full ? sorted : sorted.slice(0, maxShown);
+    const rest = sorted.length - shown.length;
+    return `<div class="tt-pwsids">` +
+      `<div class="tt-subhead">Water systems (PWSID) · ${fmtInt(sorted.length)}</div>` +
+      `<div class="${full ? "tt-scroll" : ""}">` +
+      shown.map(s =>
+        `<div class="tt-pws${s.healthBased ? " hb" : ""}">` +
+        `<code>${esc(s.pwsid)}</code><span>${esc(s.name)}</span>` +
+        `<b>${s.healthBased ? s.healthBased + " health-based" : ""}</b></div>`
+      ).join("") +
+      `</div>` +
+      (rest > 0 ? `<div class="tt-note">+ ${fmtInt(rest)} more. Click the county to see all.</div>` : "") +
+      `</div>`;
+}
 
   function chart(selector, data, us) {
     const byFips = new Map(data.map(d => [String(d.state_fips).padStart(2, "0"), d]));
@@ -64,6 +87,21 @@ function stateMap() {
     const tooltip = d3.select("body").selectAll("div.vis-tooltip").data([null])
       .join("div").attr("class", "vis-tooltip").style("opacity", 0);
 
+    let pinned = null; // FIPS of the county whose tooltip is pinned open
+
+    function pinCounty(event, d) {
+      pinned = d.id;
+      tooltip.classed("pinned", true).html(countyTooltip(d, true))
+        .transition().duration(0).style("opacity", 1);
+      moveTooltip(event);
+    }
+    function unpin() {
+      if (!pinned) return;
+      pinned = null;
+      tooltip.classed("pinned", false);
+      hideTooltip();
+    }
+
     // The zoom behavior lives on this group, so pointer positions are in map coordinates.
     const area = svg.append("g").attr("class", "map-area").attr("transform", `translate(0,${top})`);
     area.append("rect")
@@ -85,12 +123,12 @@ function stateMap() {
       .join("path")
       .attr("d", path)
       .attr("fill", d => d.data ? color(d.data.pct_health_based) : noData)
-      .on("mouseenter", (event, d) => showTooltip(event, countyTooltip(d)))
-      .on("mousemove", event => moveTooltip(event))
-      .on("mouseleave", hideTooltip)
+      .on("mouseenter", (event, d) => { if (!pinned) showTooltip(event, countyTooltip(d)); })
+      .on("mousemove", event => { if (!pinned) moveTooltip(event); })
+      .on("mouseleave", () => { if (!pinned) hideTooltip(); })
       .on("click", (event, d) => {
-        // Clicking inside a selected state keeps it selected; shift-click still toggles states
-        if (event.shiftKey || event.metaKey) toggle(byFips.get(d.state).state, true);
+        if (event.shiftKey || event.metaKey) { toggle(byFips.get(d.state).state, true); return; }
+        pinCounty(event, d);
       });
 
     const statePaths = g.append("g").attr("class", "states")
@@ -165,7 +203,10 @@ function stateMap() {
     }
 
     d3.select("body").on("keydown.statemap", event => {
-      if (event.key === "Escape") setSelection(new Set());
+      if (event.key === "Escape") { if (pinned) unpin(); else setSelection(new Set()); }
+    });
+    d3.select("body").on("click.unpin", event => {
+      if (!event.target.closest(".vis-tooltip, .counties")) unpin();
     });
 
     // ---- Selection --------------------------------------------------------------------------
@@ -177,6 +218,7 @@ function stateMap() {
     }
 
     function setSelection(next, { broadcast = true } = {}) {
+      unpin();
       selected = new Set(next);
       render();
       zoomToSelection();
@@ -212,7 +254,7 @@ function stateMap() {
         `<div class="tt-hint">Click to zoom in and filter the charts and search. Shift-click to compare states.</div>`;
     }
 
-    function countyTooltip(f) {
+    function countyTooltip(f, full = false) {
       const st = byFips.get(f.state);
       const name = `${f.properties.name}${st ? ", " + st.state : ""}`;
       if (!f.data) {
@@ -223,6 +265,7 @@ function stateMap() {
         `<div class="tt-row"><span>Systems serving this county</span><b>${fmtInt(d.systems)}</b></div>` +
         `<div class="tt-row"><span>With a health-based violation</span><b>${d.pct_health_based}%</b></div>` +
         `<div class="tt-row"><span>With any violation</span><b>${d.pct_any_violation}%</b></div>` +
+        pwsidList(f.id, full) + 
         (d.systems < 5 ? `<div class="tt-note">Few systems here, so one violation changes the percent a lot.</div>` : "");
     }
 
@@ -279,6 +322,7 @@ function stateMap() {
   chart.selectionDispatcher = function (_) { if (!arguments.length) return dispatcher; dispatcher = _; return chart; };
   chart.countyData = function (_) { if (!arguments.length) return countyData; countyData = _; return chart; };
   chart.colorScale = function () { return color; };
+  chart.systemsByCounty = function (_) { if (!arguments.length) return systemsByCounty; systemsByCounty = _; return chart; };
 
   return chart;
 }

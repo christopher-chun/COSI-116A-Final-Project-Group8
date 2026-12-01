@@ -2,11 +2,21 @@
 (() => {
   const dispatcher=d3.dispatch('selectionUpdated','filterChanged');
   let filters={states:[],sizes:[],types:[],quarters:null,pwsid:null};
-  Promise.all([d3.csv('data/states.csv',d3.autoType),d3.csv('data/counties.csv',d3.autoType),d3.json('data/geo/counties-10m.json'),d3.csv('data/state_size.csv',d3.autoType),d3.csv('data/state_quarter_type.csv',d3.autoType)])
-  .then(([states,counties,us,sizes,quarters])=>{
+  Promise.all([d3.csv('data/states.csv',d3.autoType),d3.csv('data/counties.csv',d3.autoType),d3.json('data/geo/counties-10m.json'),d3.csv('data/state_size.csv',d3.autoType),d3.csv('data/state_quarter_type.csv',d3.autoType),d3.csv('data/systems.csv')])
+  .then(([states,counties,us,sizes,quarters,systems])=>{
     // The map's state-array API is adapted here to the full shared filter object.
+    const systemsByCounty=d3.group(
+      systems.map(r=>({
+        pwsid:r.pwsid,
+        name:r.name,
+        pop:+r.population_served||0,
+        healthBased:+r.health_based_violations||0,
+        county:String(r.county_fips).padStart(5,'0')
+      })),
+      d=>d.county
+    );
     const mapEvents=d3.dispatch('selectionUpdated');
-    const map=stateMap().selectionDispatcher(mapEvents).countyData(new Map(counties.map(d=>[String(d.fips).padStart(5,'0'),d])))('#state-map',states,us);
+    const map=stateMap().selectionDispatcher(mapEvents).countyData(new Map(counties.map(d=>[String(d.fips).padStart(5,'0'),d]))).systemsByCounty(systemsByCounty)('#state-map',states,us);
     const size=sizeChart().selectionDispatcher(dispatcher)('#size-chart',sizes);
     const quarter=quarterChart().selectionDispatcher(dispatcher)('#quarter-chart',quarters);
     typeChart(quarters,dispatcher);

@@ -108,7 +108,7 @@ h1, h2, h3 {
 .vis-tooltip {
 	position: absolute;
 	pointer-events: none;
-	max-width: 280px;
+	max-width: 340px;
 	background: #ffffff;
 	border: 1px solid #c9c9c9;
 	border-radius: 6px;
@@ -124,6 +124,15 @@ h1, h2, h3 {
 .vis-tooltip .tt-swatch { display: inline-block; width: 10px; height: 10px; background: #eb6834; border-radius: 2px; margin-right: 5px; }
 .vis-tooltip .tt-note { margin-top: 6px; color: #6b6b6b; }
 .vis-tooltip .tt-hint { margin-top: 6px; color: #6b6b6b; font-style: italic; }
+.vis-tooltip .tt-pwsids { margin-top: 6px; padding-top: 6px; border-top: 1px solid #e3e3e3; }
+.vis-tooltip .tt-subhead { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #6b6b6b; margin-bottom: 3px; }
+.vis-tooltip .tt-pws { display: flex; gap: 8px; font-size: 12px; line-height: 1.5; }
+.vis-tooltip .tt-pws code { font-family: ui-monospace, monospace; flex: none; }
+.vis-tooltip .tt-pws span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vis-tooltip .tt-pws b { flex: none; font-weight: 600; color: #8a3410; }
+.vis-tooltip.pinned { pointer-events: auto; user-select: text; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+.vis-tooltip .tt-scroll { max-height: 240px; overflow-y: auto; padding-right: 4px; }
+.state-map .counties path.visible { cursor: pointer; }
 
 /* Sprint 1 linked charts and search. Fixed view areas prevent interaction reflow. */
 .chart-svg { width:100%; height:auto; display:block; font:13px Arial,sans-serif; }
