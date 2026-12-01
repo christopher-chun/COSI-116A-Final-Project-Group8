@@ -159,7 +159,19 @@
   </div>
 
   <!-- Writeup -->
-  <article class="content-column" id="report"><div class="report-byline">Adam Gould · Chris Chun · Miles Laker · Saviah Shabazz<br>COSI 116A, Fall 2026 · Prof. Dylan Cashman · Brandeis University</div><h1>Motivation</h1>
+  <article class="content-column" id="report">
+    <nav class="report-nav" aria-label="Report sections">
+      <a href="#motivation">Motivation</a>
+      <a href="#demo-video">Demo</a>
+      <a href="#walkthrough">Explanation</a>
+      <a href="#data-analysis">Data</a>
+      <a href="#task-analysis">Tasks</a>
+      <a href="#design">Design</a>
+      <a href="#conclusion">Conclusion</a>
+      <a href="#acknowledgments">Acknowledgments</a>
+    </nav>
+    <div class="report-byline">Adam Gould · Chris Chun · Miles Laker · Saviah Shabazz<br>COSI 116A, Fall 2026 · Prof. Dylan Cashman · Brandeis University</div>
+    <h1 id="motivation">Motivation</h1>
 <p>The resident we interviewed remembered the day a water line broke. The water looked yellow and smelled of iron. Service returned within a day, but he could not find an explanation afterward. He also did not know which system supplied his home. That experience shaped our starting question. If someone has a concern about their water, what can they learn from the public record, and what information would they need to ask a utility a more specific question?</p>
 <p>Behind the Tap gives residents and local reporters a way to read five years of federal compliance records. A resident with a utility name from a bill can search for that system and inspect dated entries. A reporter can start with a broader question, such as whether a larger share of small systems had a health-based violation, and check the counts behind the comparison. Both readers can follow a record back to a system ID and violation ID.</p>
 <p>The interview also exposed a mismatch between what people want and what historical data can deliver. The participant wanted immediate notifications. Our records describe violations beginning between 2021 and 2025. A current advisory has to come from the relevant utility or public authority. The state-level reports marked in orange belong to a separate 2026 collection. We keep those reports visible as context and use the dated EPA records for comparisons that the underlying data can support.</p>
@@ -167,7 +179,7 @@
 
     <h1 id="demo-video">Demo video</h1>
 
-    <video controls playsinline preload="metadata" poster="images/map-final.png" style="width:100%"><source src="files/behind-the-tap.mp4" type="video/mp4"></video><p><a href="files/behind-the-tap.mp4">Download the captioned demo</a> · <a href="files/behind-the-tap-clean.mp4">Download the clean video for voiceover</a> · <a href="https://docs.google.com/document/d/1_y8QSY5-SbhmKNgYKhOSMEGCjihOPTto4LFZ8JUR-CM/edit">Four-person recording script (Brandeis)</a></p>
+    <video controls playsinline preload="metadata" poster="images/map-final.png" style="width:100%"><source src="files/behind-the-tap.mp4" type="video/mp4"></video>
 
 
 
@@ -181,7 +193,8 @@
 <p>Our unit of analysis changes with the question. In the size chart, each active community water system is one observation. In the time chart, each distinct violation is one observation. The EPA’s 2026 third-quarter SDWA snapshot contains 49,342 active community systems in the inventory used here. Their records include 348,448 distinct violations beginning from January 2021 through December 2025. Filtering on the snapshot’s active systems makes this a look back at that group. Systems that closed before the snapshot can be absent.</p>
 <p>The inventory supplies a text identifier, a system name, a water-source category and the reported population served. Text identifiers preserve leading zeros. We used the system ID to attach inventory attributes to each violation. Enforcement actions can repeat a violation across several source rows. We counted each combination of snapshot quarter, system ID and violation ID once, removing 582,576 repeated enforcement rows from the filtered records. Systems with no matching violation stay in the inventory so the percentage denominators remain meaningful.</p>
 <p>The site loads precomputed state, size and quarter totals first. It fetches an individual state’s detailed records when a reader selects a system. Positive population estimates define five size bands, and a separate group retains missing or zero estimates. The national summaries include all jurisdictions in the supplied extract. The map has geographic boundaries for the fifty states and Washington, DC. The repository’s data instructions describe how to regenerate the summaries and compare their totals with the published files.</p>
-<h1>Task Analysis</h1>
+<div class="report-callout"><strong>Key data scope:</strong> 49,342 active community water systems · 348,448 distinct violations (2021–2025) · 582,576 repeated enforcement rows deduplicated.</div>
+<h1 id="task-analysis">Task Analysis</h1>
 <p>Our interview suggested two different starting points. A resident may have a name on a bill and want to look up a particular provider. A reporter may have only a place or a question about smaller systems. The dashboard supports both paths. For the first, a name or public water system ID retrieves candidate systems, and choosing a result opens that system’s records. The ID helps distinguish similarly named utilities. A county lists systems reporting service there, which leaves the precise provider for an individual street address uncertain.</p>
 <p>For the second path, the reader explores or compares groups. Selecting a state restricts the comparison to systems in that state. Selecting a size group narrows the quarterly counts to that population band. Looking up the total after selecting a quarter range is a different task from spotting a peak on the chart. Exact counts, dates and identifiers stay available so the reader can check what first caught their eye.</p>
 <p>Our original task table also asked whether reported cyber incidents overlapped with drinking-water violations. The available incident flags identify states, while the EPA records identify individual systems in an earlier period. Joining them on state alone would assign a state report to many unrelated utilities. We therefore support a geographic overview of the compiled reports and reserve detailed system lookup for the EPA history. A third question, whether a current incident is affecting a household, requires current local information beyond this dataset.</p>
@@ -193,7 +206,8 @@
 <p>The same public records tell different stories depending on what a chart counts. In the national overview, 22.6 percent of systems serving up to 500 people had at least one health-based violation beginning in the five-year window. Among systems serving more than 100,000 people, the corresponding share was 15.0 percent. The difference describes two groups in this inventory. Population size alone cannot explain it, and a percentage of utilities cannot tell us how many residents experienced a particular condition.</p>
 <p>Following a comparison through to a record changes what a reader can say. For example, selecting health-based records and all four quarters of 2021 gives 6,738 starts. Looking up Brook Park opens a different kind of evidence: a short history with individual dates and record IDs. Together those views let a reporter describe a national pattern and ask a precise local question. For the resident we interviewed, the most useful outcome might simply be knowing the name on the bill and the record to mention in a conversation with the utility.</p>
 <p>A next version could test whether residents can complete that lookup unaided, especially when a utility’s public name differs from its name in the federal inventory. Verified service-area boundaries could help people who know only their address. That change would require checking coverage, overlapping territories and the age of the boundary files. More complete sourcing and dates for the incident layer would also support a clearer historical account. Neither extension changes the role of the underlying compliance records as a starting point for further inquiry.</p>
-<h1>Acknowledgments</h1>
+<div class="report-callout"><strong>Key finding:</strong> 22.6% of systems serving ≤500 people had a health-based violation vs. 15.0% of systems serving &gt;100,000 people; 6,738 health-based violations began in 2021.</div>
+<h1 id="acknowledgments">Acknowledgments</h1>
 
     <ul>
       <li><a href="https://d3js.org/">D3: Data-Driven Documents</a> by Mike Bostock (v7, included in <code>lib/</code>).</li>

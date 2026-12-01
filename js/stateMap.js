@@ -635,10 +635,18 @@ function stateMap() {
           .join("path")
           .attr("class", "muni-path muni-poly")
           .attr("d", path)
-          .attr("fill", "#69aaa7")
-          .attr("fill-opacity", 0.55)
-          .attr("stroke", "#0369a1")
-          .attr("stroke-width", 1.2)
+          .attr("fill", d => {
+            const mSystems = getSystemsForMuni(d, fips);
+            const healthViolations = d3.sum(mSystems, s => +s.health_based_violations);
+            const totalViolations = d3.sum(mSystems, s => +s.violations);
+            if (mSystems.length > 0 && healthViolations > 0) return "#e11d48"; // coral for health violations
+            if (mSystems.length > 0 && totalViolations > 0) return "#d97706"; // amber for monitoring-only notices
+            if (mSystems.length > 0) return "#2563eb"; // civic blue for compliant
+            return "#cbd5e1"; // neutral slate for unrecorded areas
+          })
+          .attr("fill-opacity", 0.52)
+          .attr("stroke", "#1e3a8a")
+          .attr("stroke-width", 1.1)
           .attr("vector-effect", "non-scaling-stroke")
           .attr("tabindex", 0)
           .attr("role", "button")
@@ -902,11 +910,13 @@ function stateMap() {
       }
 
       sidebar.classed("visible", true).attr("aria-hidden", "false");
+      svg.classed("sidebar-open", true);
     }
 
     function hideSidebar() {
       const sidebar = d3.select("#municipality-sidebar");
       sidebar.classed("visible", false).attr("aria-hidden", "true");
+      svg.classed("sidebar-open", false);
     }
 
     // Wire sidebar action buttons
