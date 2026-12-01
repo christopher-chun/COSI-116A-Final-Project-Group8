@@ -49,6 +49,7 @@
     dispatcher.on('filterChanged.controller', update);
     mapEvents.on('selectionUpdated.controller', states => update({ states, pwsid: null }));
     d3.select('#map-reset').on('click', () => {
+      d3.select('#system-query').property('value', '');
       map.clearSelection();
       update({ states: [], sizes: [], types: [], quarters: null, pwsid: null });
     });

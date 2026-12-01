@@ -1,87 +1,15 @@
 # Behind the Tap
 
-[Open the interactive dashboard](https://raw.githack.com/christopher-chun/COSI-116A-Final-Project-Group8/main/index.html) · [Team repository](https://github.com/christopher-chun/COSI-116A-Final-Project-Group8)
+[Open the interactive dashboard](https://raw.githack.com/christopher-chun/COSI-116A-Final-Project-Group8/main/index.html) · [Presentation slides](https://docs.google.com/presentation/d/116qOVKztpT0jfErWBtoGb0DlU5cZTUAiktDJlYn84zE/edit) · [Captioned demo](files/behind-the-tap.mp4) · [Clean voiceover master](files/behind-the-tap-clean.mp4)
 
-Sprint 2 links violation type and beginning quarter to both aggregate counts and a selected system’s dated records. The map and system-size percentages use the full five-year window.
+Behind the Tap explores five years of federal drinking-water compliance records. Choose a state and county, explore municipal boundaries and county system IDs, compare sizes of community water systems, filter violation counts by type or quarter, or search for a utility by name or public water system ID. The published extract contains 49,342 active community water systems and 348,448 distinct violations that began in 2021–2025. The map shows 50 states and DC. National counts include all jurisdictions in the extract.
 
-This template will help you get started with your project. Please look through all these materials so you know how to organize your project.
+## Run locally
 
-## Hosting Your Project
+From the repository root, run `python3 -m http.server 8000` and open [localhost:8000](http://localhost:8000). The published CSVs, boundary file, and chart libraries are included. Building the data again is optional. See the [data dictionary and reproduction steps](data/README.md).
 
-Your project is a static website: `index.html` plus the files it loads. At the end of the semester, if you would like your project hosted publicly, let the instructor know and we will upload it to a Brandeis COSI web address.
+## Read the views
 
-## Setup
+The map and size chart measure the share of systems with at least one health-based violation over the full five years. The category and quarter charts count individual records. Select Health-based and set Through to 2021-Q4 to see 6,738 national starts in 2021. Reset and search for Brook Park (MN1580017) to examine seven individual records. The site includes a walkthrough, design sketches, limitations, credits and the embedded demo.
 
-**Under no circumstances should you be editing files via the GitHub user interface.** Do all your edits locally after cloning the repository.
-
-1. Clone this repository to your local machine. E.g., in your terminal / command prompt `CD` to where you want this the folder for this activity to be. Then run `git clone <YOUR_REPO_URL>`
-
-1. `CD` or open a terminal / command prompt window into the cloned folder.
-
-1. Start a simple python webserver. E.g., one of these commands:
-    * `python -m http.server 8000`
-    * `python3 -m http.server 8000`
-    * `py -m http.server 8000`
-    If you are using Python 2 you will need to use `python -m SimpleHTTPServer 8000` instead, but please switch to Python 3 as [Python 2 was sunset on 2020.01.01](https://www.python.org/doc/sunset-python-2/).
-
-1. Wait for the output: `Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/)`
-
-1. Now open your web browser (Firefox or Chrome) and navigate to the URL: http://localhost:8000
-
-## Root Files
-* `README.md` is this explanatory file for the repo.
-
-* `index.html` contains the main website content. It includes comments surrounded by `<!--` and `-->` to help guide you through making your edits.
-
-* `style.css` contains the CSS.
-
-* `LICENCE` is your source code license.
-
-## Folders
-Each folder has an explanatory `README.md` file
-
-* `data` is where you will put your data files.
-
-* `favicons` contains the favicons for the course projects. You shouldn't change anything here.
-
-* `files` will contain your slides (PDF) and video (MP4).
-
-* `images` will contain your screenshots, diagrams, and photos.
-
-* `js` will contain all JavaScript files you write.
-
-  * `visualization.js` is the main code that builds all your visualizations. Each visualization should be built following the [Reusable Chart model](https://bost.ocks.org/mike/chart/)
-
-* `lib` will contain any JavaScript library you use. It currently includes D3.
-
-## Workflow
-
-As you work with your team, you may have issues merging your changes. We recommend you pick one member of the team to be the project manager and deal with merging any pull requests.
-
-Instead of all working directly out of the main branch, you can try adopting a Git branching model for development. See, e.g., [this article by Vincent Driessen](https://nvie.com/posts/a-successful-git-branching-model/).
-
-
-## Grading
-
-Make sure to check these aspects of your work, which are important for every submission:
-
-* Coding was done properly:
-    * Your code was regularly committed and not edited via the GitHub user interface online.
-    * You have clear, commented, and validated code.
-    * Your web page loads properly and looks as expected in the latest Firefox and Chrome browsers.
-    * Any code from other sources (modified or copied straight) is acknowledged.
-
-* Your visualization works as required:
-    * Styles are consistent across views.
-    * None of the visualizations change size or move on the screen as you interact with them.
-
-
-## Sprint 1 — November 13, 2026
-
-Implemented views: geographic state/county map, health-based violation share by system size, quarterly stacked violation counts, name/PWSID search and a paginated system-record table. Click a state to filter the chart summaries and search; click a size bar to filter quarterly counts and search. Reset restores the overview. See `js/README.md` for the filter contract and scope of each view.
-
-New modules are `js/dashboardCore.js`, `js/sizeChart.js`, `js/quarterChart.js` and `js/systemSearch.js`. No build step or new library is required.
-
-Validation: checked JavaScript syntax, national totals (49,342 systems; 348,448 distinct violations), size percentages against system-level records, MN and MN+WI selections, zero-denominator behavior, search selection, no matches, a zero-violation system, and linked reset behavior in a browser. Final cross-browser and usability testing remain planned tasks.
-
-Sprint 1 implementation assistance was provided by Miles with Codex under the November 12 team agreement. Feature ownership is recorded separately in the To-Do List and reflections in `index.html`.
+COSI 116A, Fall 2026, Brandeis University. Project Team 8: Adam Gould, Chris Chun, Miles Laker and Saviah Shabazz. Source and AI assistance credits appear in the website acknowledgments.

@@ -27,34 +27,20 @@
 <body>
 
   <!-- Writeup -->
-  <div class="content-column">
-
-    <h1>Project Team 8: Behind the Tap, COSI 116A F26</h1>
-
-    <p><strong>Adam Gould</strong>, <strong>Chris Chun</strong>, <strong>Miles Laker</strong>, <strong>Saviah Shabazz</strong></p>
-
-    <p>Project-long Course Project as part of COSI 116A: Information Visualization, taught by <a href="https://cs.brandeis.edu/~dylan/">Prof. Dylan Cashman</a>, <a href="https://cs.brandeis.edu/">Brandeis University</a>.</p>
-
-
-    <a href="https://github.com/christopher-chun/COSI-116A-Final-Project-Group8">Fork me on GitHub</a>
-    <h1>Motivation</h1>
-
-    <p>In 2026, attackers reached the control systems of several U.S. drinking-water utilities. Most people do not know which water system serves them, whether it has had problems, or how attacks relate to the everyday safety record of their water. <em>Behind the Tap</em> lets residents, local reporters, and students find their community water system, review its EPA violation history, and see where violations and reported attacks are concentrated across the country.</p>
-
-    <p>The dashboard describes recorded compliance history. Violations do not establish a cyberattack or current drinking-water safety; state-level attack reports from 2026 are separate from the 2021–2025 violation window.</p>
-
-
-    <h1>Visualization</h1>
-
-    <p>Click a state to compare its system sizes and quarterly violation counts; Shift-click selects multiple states. Click a size bar to filter the quarterly chart and system search. Search by system name or PWSID to load recorded violations. The map and size percentages always describe the full 2021–2025 period; choosing a system opens its records without changing the state-level chart totals. Reset all filters restores the overview.</p>
-
-  </div>
-
-  <!-- Visualization: each view draws into its own container -->
+  <a class="skip" href="#explore">Skip to the map</a>
+<header class="mast"><a class="brand" href="#top">Behind the Tap</a><nav aria-label="Primary"><a href="#explore">Map</a><a href="#find">System search</a><a href="#compare">Charts</a><a href="#report">About the data</a></nav></header>
+<main id="top">
+<section class="cover" aria-labelledby="project-title"><div class="cover-inner"><div>
+<p class="overline">Project Team 8 · COSI 116A F26</p>
+<h1 id="project-title">Behind the Tap</h1>
+<p class="deck">Explore the drinking-water compliance records behind your community’s water system.</p>
+<div class="actions"><a href="#explore">Explore the map <span aria-hidden="true">↓</span></a><a href="#find">Find a water system</a></div>
+</div><dl class="inventory"><div><dt>Community water systems</dt><dd>49,342</dd></div><div><dt>Recorded violations</dt><dd>348,448</dd></div><div><dt>Violation start years</dt><dd>2021–2025</dd></div></dl></div></section>
+<!-- Visualization: each view draws into its own container -->
   <div class="vis-holder">
     <div class="dashboard">
-      <section class="panel panel-map">
-        <h2>Where are drinking-water violations concentrated?</h2>
+      <section id="explore" class="panel panel-map">
+        <h2>Explore by location</h2><p class="guide">Choose a state to see its counties. Hover over a county for system IDs, or select it to explore municipalities.</p>
 
         <!-- Breadcrumb Navigation for 3-Tier Drilldown -->
         <div id="map-breadcrumbs" class="map-breadcrumbs">
@@ -113,7 +99,7 @@
                   <div class="metric-sub val-pop">0 residents</div>
                 </div>
                 <div class="muni-metric-card">
-                  <div class="metric-label">Health Violations</div>
+                  <div class="metric-label">Health-based records</div>
                   <div class="metric-value val-health-violations">0</div>
                   <div class="metric-sub val-total-violations">0 total</div>
                 </div>
@@ -129,44 +115,34 @@
                 </div>
               </div>
 
-              <!-- Drinking Water Compliance Gauge -->
-              <div class="muni-compliance-gauge">
-                <div class="gauge-header">
-                  <span>Drinking Water Quality</span>
-                  <span class="gauge-label-text">Good</span>
-                </div>
-                <div class="gauge-bar-bg">
-                  <div class="gauge-bar-fill" style="width: 100%;"></div>
-                </div>
-              </div>
-
+              <p class="lookup-note status"></p>
               <!-- Systems List in Municipality -->
               <div class="muni-systems-list">
-                <h4>Water Systems in this Municipality</h4>
+                <h4>Water systems in this lookup</h4>
                 <div class="muni-systems-container"></div>
               </div>
             </div>
           </aside>
         </div>
 
-        <div class="map-footer">
+        <details id="county-directory" hidden><summary></summary><div class="county-systems"></div></details><div class="map-footer">
           <p id="selection-status" class="status" aria-live="polite">Showing all states. Click a state to zoom in and view counties, then click a county for municipalities.</p>
           <div id="filter-chips"></div><button id="map-reset" type="button" disabled>Reset all filters</button>
         </div>
       </section>
 
-      <section class="panel panel-search panel-wide">
-        <h2>Find your water system</h2>
-        <div id="system-search"></div><p class="status">Name and ID search does not identify the utility serving a street address. ZIP and service-area lookup are future work.</p>
+      <section id="find" class="panel panel-search panel-wide">
+        <h2>Find a water system</h2>
+        <p class="guide">Enter the utility name or public water system ID from your bill or annual water quality report.</p><div id="system-search"></div><p class="search-tip"><a href="#history">Go to the selected system’s history ↓</a></p>
       </section>
 
-      <section class="panel panel-wide">
-        <h2>Do small systems have more violations?</h2>
+      <section id="compare" class="panel metric-panel">
+        <h2>Health-based violations by system size</h2>
         <div id="size-chart"></div><p class="status">Full 2021–2025 history for the selected states. Same blue thresholds as the map. Unknown includes zero or missing population.</p>
       </section>
 
-      <section class="panel panel-wide">
-        <h2>What kinds of violations?</h2>
+      <section class="panel metric-panel">
+        <h2>Violations by category</h2>
         <div id="type-chart"></div><p class="status">Counts reflect the selected states, sizes and quarters. Select a category to filter quarterly counts and system records. Shift-click adds a category.</p>
       </section>
 
@@ -175,7 +151,7 @@
         <div id="quarter-controls"></div><div id="quarter-chart"></div><p id="quarter-summary" class="status" aria-live="polite"></p><p class="status">Drag across the blue strip or choose first and last quarters to filter by when violations began.</p>
       </section>
 
-      <section class="panel panel-wide">
+      <section id="history" class="panel panel-wide">
         <h2>One system's violation history</h2>
         <div id="system-records" aria-live="polite">Choose a system to view its recorded violations.</div><p class="status">The timeline and table share type and quarter filters. Use the page buttons for systems with more than 25 matching records.</p>
       </section>
@@ -183,64 +159,53 @@
   </div>
 
   <!-- Writeup -->
-  <div class="content-column">
-
-    <h1>Demo Video</h1>
-
-    <p>The final project demo is scheduled after usability review.</p>
-
+  <article class="content-column" id="report"><div class="report-byline">Adam Gould · Chris Chun · Miles Laker · Saviah Shabazz<br>COSI 116A, Fall 2026 · Prof. Dylan Cashman · Brandeis University</div><h1>Motivation</h1>
+<p>The resident we interviewed remembered the day a water line broke. The water looked yellow and smelled of iron. Service returned within a day, but he could not find an explanation afterward. He also did not know which system supplied his home. That experience shaped our starting question. If someone has a concern about their water, what can they learn from the public record, and what information would they need to ask a utility a more specific question?</p>
+<p>Behind the Tap gives residents and local reporters a way to read five years of federal compliance records. A resident with a utility name from a bill can search for that system and inspect dated entries. A reporter can start with a broader question, such as whether a larger share of small systems had a health-based violation, and check the counts behind the comparison. Both readers can follow a record back to a system ID and violation ID.</p>
+<p>The interview also exposed a mismatch between what people want and what historical data can deliver. The participant wanted immediate notifications. Our records describe violations beginning between 2021 and 2025. A current advisory has to come from the relevant utility or public authority. The state-level reports marked in orange belong to a separate 2026 collection. We keep those reports visible as context and use the dated EPA records for comparisons that the underlying data can support.</p>
 
 
-    <h1>Visualization explanation</h1>
+    <h1 id="demo-video">Demo video</h1>
 
-    <p>Selecting a category narrows the stacked bars and system history. The quarter brush filters both the category totals and records by their start dates. In the timeline, the horizontal position of each endpoint gives its date and the line length gives its duration. The map encodes the share of systems with a health-based violation using ordered blues, while the size chart uses bar length for the same measure. Quarterly stacked bars encode counts and violation type using purple, teal, and gray. Tooltips and a searchable records table provide exact values. Map selections update the other implemented views; orange triangles mark states with an attack in the compiled reports, without implying that an individual system was attacked.</p>
-
-    <h1>Data Analysis</h1>
-
-    <p>We use the U.S. EPA's Safe Drinking Water Act data (SDWIS, downloaded through ECHO, 2026 Q3 snapshot): 49,342 active community water systems and the 348,448 violations that began between 2021 and 2025. We add a small table, compiled by our team from news coverage, of the states where water-system cyberattacks were reported in 2026.</p>
-
-    <p>The script <code>data/prepare_data.py</code> turns the cleaned files into small CSVs the page can load quickly: one row per state for the map, counts by state and system size, counts by state, quarter, and violation type, a search index of systems, and one violation file per state that is loaded only when a system is selected. See <code>data/README.md</code> for every column.</p>
-
-    <h1>Task Analysis</h1>
-
-    <p>Our highest-priority tasks are finding a water system, reviewing its violation history, comparing the geographic context of reported attacks, and getting a national overview. Sprint 1 supports name and PWSID lookup, violation-record inspection, and state and size comparisons. Identifying the provider for an address remains a separate service-area task.</p>
-
-    <h1>Design Process</h1>
-
-    <p>Assignment 4 used a Tableau tile-map sketch to make small states easy to select. Sprint 1 moved to a geographic D3 map with county zoom so users can recognize their region. We retained the ordered blue violation scale and separate orange attack markers, and added real-data size and quarterly charts plus system search. The final design review will revisit small-state access and mobile usability.</p>
-
-    <h1>Conclusion</h1>
-
-    <p>Sprint 1 connects the geographic map, population-size comparison, quarterly counts, and system lookup using the supplied EPA data. Sprint 2 adds a category breakdown, a quarter brush and a timeline for each selected system. Readers can compare counts across quarters, then inspect the records behind a system’s history. Final presentation and external usability testing remain. National charts include all jurisdictions in the extract, while the map displays the 50 states and Washington, DC; county counts can include one system in multiple counties.</p>
+    <video controls playsinline preload="metadata" poster="images/map-final.png" style="width:100%"><source src="files/behind-the-tap.mp4" type="video/mp4"></video><p><a href="files/behind-the-tap.mp4">Download the captioned demo</a> · <a href="files/behind-the-tap-clean.mp4">Download the clean video for voiceover</a> · <a href="https://docs.google.com/document/d/1_y8QSY5-SbhmKNgYKhOSMEGCjihOPTto4LFZ8JUR-CM/edit">Four-person recording script (Brandeis)</a></p>
 
 
-<h1>Sprint 1 reflections</h1>
-<p>At the November 12 team meeting, the team agreed that Miles would complete the remaining implementation with Codex assistance. Feature owners remain responsible for reviewing and maintaining their modules.</p>
-<h2>Miles Laker — Data preprocessing and geographic map (W2, V1, V2, V11, I2)</h2>
-<p>Miles converted the cleaned EPA records into small summary CSVs and per-state violation files, then built and pushed the D3 geographic map with county zoom and state selection. Matching county identifiers required preserving leading zeros and handling unmatched codes; the map now supplies shared state selections to the size chart, quarterly chart and search. The next step is to evaluate service-area coverage after the required chart interactions are complete.</p>
-<h2>Chris Chun — Repository setup (W1)</h2>
-<p>Chris created the public repository from the course template, and all four teammates now have collaborator access. Keeping the template structure provides a shared starting point for separate chart modules. The next step is to review the integrated changes and coordinate additions to shared files.</p>
-<h2>Chris Chun ownership — Quarterly chart (V5), implemented by Miles with Codex</h2>
-<p>The quarterly chart now displays all 20 quarters as stacked violation counts, with consistent type colors, axes and exact-value tooltips. The implementation handles quarters with zero counts and sums underlying counts for state and size selections; the national total reconciles to 348,448. Chris’s next task is to review the module and add time brushing through the documented filter contract.</p>
-<h2>Adam Gould ownership — System search (I5), implemented by Miles with Codex</h2>
-<p>Search now matches system names or PWSIDs, selects the system’s state and loads its recorded violations from a cached per-state file. The implementation handles empty results, zero-violation systems and stale asynchronous responses, and labels missing or inconsistent dates rather than guessing. Adam’s next task is to review the search and develop the Gantt view, while ZIP/address lookup remains optional.</p>
-<h2>Saviah Shabazz ownership — Size chart (V3), implemented by Miles with Codex</h2>
-<p>The size chart now shows six population groups, including Unknown, with bar lengths based on the percentage of systems with a health-based violation. It uses summed numerators and denominators rather than averaging state percentages, and a size selection filters quarterly counts and search without changing the comparison denominator. Saviah’s next task is to review the labels and accessibility, then add the violation-type chart.</p>
 
-    <h1>Acknowledgments</h1>
+    <h1 id="walkthrough">Visualization explanation</h1>
+<p>Start with the national map. Blue shading gives the percentage of community water systems in a state with at least one health-based violation beginning during the study period. Hover or focus a state to see the counts behind its color. Select Minnesota to zoom to counties and update the other views. Hover over a county to preview public water system IDs. Click a county to open its directory and draw municipal boundaries, then select a place to inspect the sidebar. The sidebar identifies name matches and county-level fallback records. Use the breadcrumbs to return to a wider view. Counties use the same color thresholds. A utility can serve more than one county, so adding the county labels together can count a system twice.</p>
+<p>Clear the state selection to compare population groups nationwide. A size bar measures a percentage of systems. Selecting the bar filters the other counts and the search results. Category bars and quarterly stacks count individual violations, so a utility with several records can appear several times. Purple identifies health-based records, teal identifies monitoring and reporting, and gray collects other categories. Select Health-based and use the quarter menus to choose 2021-Q1 through 2021-Q4. The corresponding total is 6,738. Dragging across the strip beneath the time chart selects the same interval. Using the start quarter gives every violation exactly one place on the time axis.</p>
+<p>Reset the controls and search for Brook Park, Minnesota, using MN1580017. The seven matching records appear below the charts. Lines show intervals with usable endpoints. Dots preserve known start dates when the duration is indeterminate or the recorded interval is a single day. The table underneath lets the reader check which explanation applies.</p>
+<div class="walkthrough-figures"><figure><img loading="lazy" src="images/municipality-final.png" alt="Brook Park city boundary and municipality panel inside Pine County, Minnesota."><figcaption>The municipal view inside Pine County. Choose a system ID in the side panel to open its record history.</figcaption></figure>
+<figure><img src="images/history-final.png" alt="Brook Park timeline with seven dated EPA records."><figcaption>Brook Park’s system history. Compare the endpoints with the dates in the table when a record shows only a dot.</figcaption></figure>
+<figure><img loading="lazy" style="width:100%;height:auto" src="images/quarter-final.png" alt="National health-based violation starts. The highlight selects all four quarters of 2021."><figcaption>National health-based violation starts. The highlight selects all four quarters of 2021.</figcaption></figure></div><p><a href="https://docs.google.com/presentation/d/116qOVKztpT0jfErWBtoGb0DlU5cZTUAiktDJlYn84zE/edit">View the in-class presentation</a></p><h1 id="data-analysis">Data Analysis</h1>
+<p>Our unit of analysis changes with the question. In the size chart, each active community water system is one observation. In the time chart, each distinct violation is one observation. The EPA’s 2026 third-quarter SDWA snapshot contains 49,342 active community systems in the inventory used here. Their records include 348,448 distinct violations beginning from January 2021 through December 2025. Filtering on the snapshot’s active systems makes this a look back at that group. Systems that closed before the snapshot can be absent.</p>
+<p>The inventory supplies a text identifier, a system name, a water-source category and the reported population served. Text identifiers preserve leading zeros. We used the system ID to attach inventory attributes to each violation. Enforcement actions can repeat a violation across several source rows. We counted each combination of snapshot quarter, system ID and violation ID once, removing 582,576 repeated enforcement rows from the filtered records. Systems with no matching violation stay in the inventory so the percentage denominators remain meaningful.</p>
+<p>The site loads precomputed state, size and quarter totals first. It fetches an individual state’s detailed records when a reader selects a system. Positive population estimates define five size bands, and a separate group retains missing or zero estimates. The national summaries include all jurisdictions in the supplied extract. The map has geographic boundaries for the fifty states and Washington, DC. The repository’s data instructions describe how to regenerate the summaries and compare their totals with the published files.</p>
+<h1>Task Analysis</h1>
+<p>Our interview suggested two different starting points. A resident may have a name on a bill and want to look up a particular provider. A reporter may have only a place or a question about smaller systems. The dashboard supports both paths. For the first, a name or public water system ID retrieves candidate systems, and choosing a result opens that system’s records. The ID helps distinguish similarly named utilities. A county lists systems reporting service there, which leaves the precise provider for an individual street address uncertain.</p>
+<p>For the second path, the reader explores or compares groups. Selecting a state restricts the comparison to systems in that state. Selecting a size group narrows the quarterly counts to that population band. Looking up the total after selecting a quarter range is a different task from spotting a peak on the chart. Exact counts, dates and identifiers stay available so the reader can check what first caught their eye.</p>
+<p>Our original task table also asked whether reported cyber incidents overlapped with drinking-water violations. The available incident flags identify states, while the EPA records identify individual systems in an earlier period. Joining them on state alone would assign a state report to many unrelated utilities. We therefore support a geographic overview of the compiled reports and reserve detailed system lookup for the EPA history. A third question, whether a current incident is affecting a household, requires current local information beyond this dataset.</p>
+<h1 id="design">Design Process</h1>
+<p>Our early Tableau sketch arranged the states as equal tiles. That gave a small state roughly as much space as a large one and made it easy to lay out labels. The tradeoff appeared when we tried to show counties. A tile has no natural place for the boundary of a county inside it. The D3 implementation uses recognizable state outlines and zooms into the selected state, where counties take over the same blue scale. This change made the map more useful for regional exploration while leaving small states harder to select with a pointer. Keyboard focus gives a second way to reach them.</p>
+<p>We also changed how a time selection works. Dragging directly over the stacked bars would compete with reading a bar’s tooltip. A separate strip below the plot gives dragging its own space. Readers can use two menus to make exactly the same selection, and the rest of the time series stays visible in lighter colors. That context helps explain why a selected total can fall even when the tallest bar remains on screen.</p>
+<p>The system detail view began as a table. Building the timeline exposed records with missing end dates and one Brook Park record with a reversed interval. A fabricated end date would produce a persuasive but inaccurate line. We kept the table beside the visual history so readers can inspect the evidence for each mark. Our browser checks exercised empty results, keyboard selection, reset and narrow screens. The initial resident interview informed the design; testing the completed tool with additional residents remains future work.</p>
+<figure><img loading="lazy" style="width:100%;height:auto" src="images/tile-sketch.jpg" alt="Early Tableau sketch. Equal state tiles preceded the geographic map and county zoom."><figcaption>Early Tableau sketch. Equal state tiles preceded the geographic map and county zoom.</figcaption></figure><h1 id="conclusion">Conclusion</h1>
+<p>The same public records tell different stories depending on what a chart counts. In the national overview, 22.6 percent of systems serving up to 500 people had at least one health-based violation beginning in the five-year window. Among systems serving more than 100,000 people, the corresponding share was 15.0 percent. The difference describes two groups in this inventory. Population size alone cannot explain it, and a percentage of utilities cannot tell us how many residents experienced a particular condition.</p>
+<p>Following a comparison through to a record changes what a reader can say. For example, selecting health-based records and all four quarters of 2021 gives 6,738 starts. Looking up Brook Park opens a different kind of evidence: a short history with individual dates and record IDs. Together those views let a reporter describe a national pattern and ask a precise local question. For the resident we interviewed, the most useful outcome might simply be knowing the name on the bill and the record to mention in a conversation with the utility.</p>
+<p>A next version could test whether residents can complete that lookup unaided, especially when a utility’s public name differs from its name in the federal inventory. Verified service-area boundaries could help people who know only their address. That change would require checking coverage, overlapping territories and the age of the boundary files. More complete sourcing and dates for the incident layer would also support a clearer historical account. Neither extension changes the role of the underlying compliance records as a starting point for further inquiry.</p>
+<h1>Acknowledgments</h1>
 
     <ul>
       <li><a href="https://d3js.org/">D3: Data-Driven Documents</a> by Mike Bostock (v7, included in <code>lib/</code>).</li>
       <li><a href="https://github.com/topojson/us-atlas">us-atlas</a> (U.S. Census Bureau cartographic boundaries as TopoJSON) and <a href="https://github.com/topojson/topojson-client">topojson-client</a> by Mike Bostock, ISC license.</li>
+      <li>Municipal boundaries and demographic attributes use the geography files maintained in the team repository. Place names help match water systems within a county. These boundaries identify municipalities and do not establish a utility’s service territory.</li>
       <li>Reusable chart pattern and brushing-and-linking structure based on the COSI 116A course examples.</li>
       <li>Drinking-water data: <a href="https://echo.epa.gov/tools/data-downloads/sdwa-download-summary">U.S. EPA ECHO SDWA data downloads</a>.</li>
       <li>Python preprocessing uses <a href="https://pandas.pydata.org/">pandas</a>.</li>
       <li>We used Claude (Anthropic) to help write the data preprocessing script and the first version of the map code; team members reviewed and tested the code.</li>
-      <li>OpenAI Codex assisted with the Sprint 2 implementation, validation and documentation. The timeline, category chart and brush use the bundled D3 library.</li>
-      <li>OpenAI Codex assisted Miles Laker with Sprint 1 chart, search, integration, documentation, and test work under the team’s November 12 agreement. Ownership labels identify future maintainers, not independent authorship.</li>
-    </ul>
+      <li>OpenAI Codex assisted with code, data preparation, testing, writing, presentation materials, and demo production.</li></ul>
 
-  </div>
+  <footer><a href="https://github.com/christopher-chun/COSI-116A-Final-Project-Group8">Project on GitHub</a> · <a href="#top">Back to top ↑</a></footer></article></main>
 
   <!-- Scripts at the end avoid need for dealing with async, defer, or onload event handlers -->
   <script src="lib/d3.v7/d3.v7.min.js"></script>

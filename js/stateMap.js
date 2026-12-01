@@ -202,6 +202,9 @@ function stateMap() {
       .data(counties)
       .join("path")
       .attr("data-fips", d => d.id)
+      .attr("role", "button")
+      .attr("aria-label", d => d.properties.name + " County")
+      .on("keydown", (event, d) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectCounty(d); } })
       .attr("d", path)
       .attr("fill", d => d.data ? color(d.data.pct_health_based) : noData)
       .on("mouseenter", (event, d) => {
@@ -233,6 +236,9 @@ function stateMap() {
       .attr("class", "state")
       .attr("data-state", d => d.data.state)
       .attr("data-fips", d => d.id)
+      .attr("role", "button")
+      .attr("aria-label", d => d.properties.name + " County")
+      .on("keydown", (event, d) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectCounty(d); } })
       .attr("d", path)
       .attr("fill", d => color(d.data.pct_health_based))
       .attr("tabindex", 0)
@@ -292,6 +298,7 @@ function stateMap() {
 
         // Semantic zoom on scroll:
         // When zooming in without an explicit state click (k >= 2.5), reveal counties!
+        g.classed("semantic-counties", selected.size === 0 && k >= 2.5);
         if (selected.size === 0) {
           countyPaths.classed("visible", k >= 2.5);
           statePaths.classed("dimmed", k >= 2.5);
@@ -433,12 +440,27 @@ function stateMap() {
     }
 
     function render() {
+      const directory = d3.select("#county-directory");
+      directory.property("hidden", !selectedCounty);
+      if (selectedCounty) {
+        const rows = systemsByCounty.get(String(selectedCounty.id).padStart(5, "0")) || [];
+        directory.select("summary").text(selectedCounty.properties.name + " County · " + fmtInt(rows.length) + " indexed systems");
+        directory.select(".county-systems").selectAll("button").data(rows, row => row.pwsid).join("button")
+          .attr("type", "button").text(row => row.name + " · " + row.pwsid)
+          .on("click", (event, row) => {
+            filterDispatcher.call("filterChanged", chart, { states: [row.state], pwsid: row.pwsid });
+            document.querySelector("#history").scrollIntoView();
+          });
+      } else {
+        directory.property("open", false);
+      }
       const any = selected.size > 0;
       statePaths
         .classed("selected", d => selected.has(d.data.state))
         .classed("dimmed", d => any && !selected.has(d.data.state));
       // Counties replace the state fill for the selected states
       countyPaths
+        .attr("tabindex", d => selected.has(byFips.get(d.state)?.state) ? 0 : -1)
         .classed("visible", d => selected.has(byFips.get(d.state)?.state))
         .classed("selected-county", d => selectedCounty && d.id === selectedCounty.id)
         .classed("dimmed", d => selectedCounty && d.id !== selectedCounty.id);
@@ -448,6 +470,9 @@ function stateMap() {
 
     // ---- 3-Tier Drilldown Logic: County & Municipality --------------------------------------
     function selectCounty(countyFeature) {
+      // A county can also be reached by wheel or button zoom before a state click.
+      const state = byFips.get(countyFeature.state);
+      if (state && !selected.has(state.state)) setSelection(new Set([state.state]));
       selectedCounty = countyFeature;
       selectedMuni = null;
       hideSidebar();
@@ -607,13 +632,7 @@ function stateMap() {
           .join("path")
           .attr("class", "muni-path muni-poly")
           .attr("d", path)
-          .attr("fill", d => {
-            const mSystems = getSystemsForMuni(d, fips);
-            const healthViolations = d3.sum(mSystems, s => +s.health_based_violations);
-            if (mSystems.length > 0 && healthViolations > 0) return "#f43f5e"; // red/rose for violations
-            if (mSystems.length > 0) return "#0284c7"; // clean blue
-            return "#94a3b8"; // neutral light slate
-          })
+          .attr("fill", "#69aaa7")
           .attr("fill-opacity", 0.55)
           .attr("stroke", "#0369a1")
           .attr("stroke-width", 1.2)
@@ -828,37 +847,21 @@ function stateMap() {
         sidebar.select(".val-census-area").text("—");
       }
 
-      // Compliance gauge calculation
-      const gaugeFill = sidebar.select(".gauge-bar-fill");
-      const gaugeText = sidebar.select(".gauge-label-text");
-      if (systems.length === 0) {
-        gaugeFill.style("width", "0%").style("background", "#94a3b8");
-        gaugeText.text("No registered systems");
-      } else if (healthViolations === 0 && totalViolations === 0) {
-        gaugeFill.style("width", "100%").style("background", "#10b981");
-        gaugeText.text("100% Compliant (Excellent)");
-      } else if (healthViolations > 0) {
-        const score = Math.max(15, Math.round(100 - healthViolations * 18 - totalViolations * 2));
-        gaugeFill.style("width", `${score}%`).style("background", "#f43f5e");
-        gaugeText.text(`${score}% Quality (${healthViolations} health violation${healthViolations > 1 ? "s" : ""})`);
-      } else {
-        const score = Math.max(45, Math.round(100 - totalViolations * 5));
-        gaugeFill.style("width", `${score}%`).style("background", "#f59e0b");
-        gaugeText.text(`${score}% Quality (Monitoring notices only)`);
-      }
-
+      sidebar.select(".lookup-note").text(isDirectMatch
+        ? "These systems match the place name within this county. Verify service at a specific address with the utility."
+        : "County-level results. A municipal service-area match is unavailable. Counts cover violations beginning in 2021–2025.");
       // Systems list items
       const container = sidebar.select(".muni-systems-container");
       container.selectAll("*").remove();
 
       if (systems.length === 0) {
         container.append("p").attr("class", "status")
-          .text("No community drinking water systems specifically registered for this municipality. Served by regional or county systems.");
+          .text("No matching system appears in the county index. Check the utility listed on your water bill.");
       } else {
         if (!isDirectMatch) {
           container.append("p").attr("class", "status")
             .style("font-size", "0.72rem").style("margin-bottom", "6px").style("color", "#64748b")
-            .text("Showing systems serving this county area:");
+            .text("Systems indexed to this county");
         }
 
         const items = container.selectAll(".muni-system-item")
@@ -867,6 +870,7 @@ function stateMap() {
           .attr("class", "muni-system-item")
           .attr("tabindex", 0)
           .attr("role", "button")
+          .on("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); event.currentTarget.click(); } })
           .on("click", (event, s) => {
             container.selectAll(".muni-system-item").style("border-color", "#e2e8f0").style("background", "#ffffff");
             d3.select(event.currentTarget).style("border-color", "#0284c7").style("background", "#f0f9ff");
@@ -887,7 +891,7 @@ function stateMap() {
           } else {
             topRow.append("span")
               .style("background", "#dcfce7").style("color", "#16a34a").style("font-size", "0.68rem").style("padding", "1px 4px").style("border-radius", "3px")
-              .text("Compliant");
+              .text("0 health-based");
           }
           item.append("div").attr("class", "muni-system-meta")
             .text(`${s.pwsid} · ${fmtInt(s.population_served)} people · ${s.primary_source}`);
@@ -976,6 +980,9 @@ function stateMap() {
     }
 
     // Breadcrumb clicks
+    d3.selectAll("#map-breadcrumbs [role=button]").on("keydown", function(event) {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); this.click(); }
+    });
     d3.select("#map-breadcrumbs .crumb-us").on("click", () => chart.clearSelection());
     d3.select("#map-breadcrumbs .crumb-state").on("click", () => clearCounty());
     d3.select("#map-breadcrumbs .crumb-county").on("click", () => clearMunicipality());
