@@ -212,7 +212,7 @@ h1, h2, h3 {
 .map-container-relative {
   position: relative;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 3px;
 }
 
 /* Floating Map Zoom Buttons */
@@ -231,7 +231,7 @@ h1, h2, h3 {
   height: 32px;
   background: #ffffff;
   border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border-radius: 3px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
   color: #334155;
   font-size: 16px;
@@ -257,7 +257,7 @@ h1, h2, h3 {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(4px);
   border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border-radius: 3px;
   padding: 4px 10px;
   font-size: 11px;
   font-weight: 600;
@@ -645,76 +645,73 @@ figcaption { font-size: .86em; color: #44545b; margin-top: .4rem; }
   #dashboard-intro, #demo-video, #data-analysis, #design, #conclusion { break-before: page; }
 }
 
-/* Warm Paper / NYT-style Editorial Theme */
+/* Civic atlas: original colorscheme with crisp corners & 2-col layout */
 :root {
-  --ink: #1a1a1a;
-  --sea: #1c5cab;
-  --accent: #1c5cab;
-  --accent-soft: #eef4fb;
-  --line: #e5e2dc;
-  --paper: #fafaf8;
-  --muted: #5a5a5a;
+  --ink: #143a3a;
+  --sea: #095e61;
+  --line: #cbdbd7;
+  --paper: #f3f6f2;
 }
-body { margin:0; padding:0; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color:var(--ink); background:var(--paper); }
+body { margin:0; padding:0; font: 16px/1.52 "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif; color:var(--ink); background:var(--paper); }
 a { color:var(--sea); text-underline-offset:3px; }
 .skip { position:absolute; top:-5rem; left:1rem; background:white; padding:.7rem; z-index:100; }
 .skip:focus { top:0; }
 .mast,.cover-inner,.dashboard { width:min(1320px,calc(100% - 64px)); margin-inline:auto; }
-.mast { display:flex; align-items:center; justify-content:space-between; min-height:58px; gap:22px; border-bottom:1px solid var(--line); }
-.brand { font: 700 22px Georgia, "Iowan Old Style", "Times New Roman", serif; color:#121212; text-decoration:none; letter-spacing:-.02em; }
+.mast { display:flex; align-items:center; justify-content:space-between; min-height:60px; gap:22px; }
+.brand { font: bold 22px Georgia,serif; color:var(--ink); text-decoration:none; }
 .mast nav,.actions { display:flex; gap:24px; flex-wrap:wrap; align-items:center; }
-.mast nav a { font-weight:600; font-size:14px; color:#3d3d3d; text-decoration:none; }
-.mast nav a:hover { color:var(--accent); text-decoration:underline; }
+.mast nav a { font-weight:600; font-size:14px; text-decoration:none; }
 .mast a:hover,.actions a:hover { text-decoration:underline; }
-.cover { color:#121212; background:#f4f1ea; border-bottom:2px solid #121212; }
-.cover-inner { display:grid; grid-template-columns:1.8fr 1fr; align-items:center; gap:8%; padding:36px 0 38px; }
-.overline { letter-spacing:.14em; font-size:11px; text-transform:uppercase; font-weight:700; color:var(--accent); margin:0; }
-.cover h1 { font:600 clamp(44px,5.6vw,78px)/1.03 Georgia, "Iowan Old Style", "Times New Roman", serif; letter-spacing:-.035em; margin:8px 0 12px; color:#121212; }
-.deck { max-width:600px; font-size:clamp(16px,1.45vw,20px); color:#383838; margin:0 0 20px; }
-.actions a { font-size:14px; color:var(--accent); font-weight:650; }
-.actions a:first-child { color:#ffffff; background:var(--accent); padding:9px 16px; border-radius:6px; text-decoration:none; }
-.actions a:first-child:hover { background:#154685; text-decoration:none; }
-.inventory { margin:0; border-left:1px solid #d5d0c5; padding-left:24px; }
-.inventory div { display:flex; align-items:baseline; justify-content:space-between; gap:15px; padding:10px 0; border-bottom:1px solid #e2ddd3; }
-.inventory div:last-child { border-bottom:none; }
-.inventory dt { color:#555555; font-size:13px; }
-.inventory dd { margin:0; font: 26px Georgia, "Iowan Old Style", serif; color:#121212; }
-.dashboard { padding:26px 0 34px; grid-template-columns:repeat(12,minmax(0,1fr)); align-items:start; gap:18px; }
-.panel { background:#ffffff; border:1px solid var(--line); border-radius:8px; padding:20px; box-shadow:0 1px 3px rgba(0,0,0,0.03); scroll-margin:16px; }
-.panel h2 { color:#121212; font:600 clamp(19px,1.65vw,25px)/1.2 Georgia, "Iowan Old Style", serif; margin:0 0 6px; }
+.cover { color:#f5fbf6; background:linear-gradient(105deg,#113c43,#135256 68%,#164747); border-bottom:5px solid #81ba9e; }
+.cover-inner { display:grid; grid-template-columns:1.8fr 1fr; align-items:center; gap:8%; padding:34px 0 35px; }
+.overline { letter-spacing:.14em; font-size:12px; text-transform:uppercase; font-weight:700; color:#c3e6d5; margin:0; }
+.cover h1 { font:500 clamp(48px,6vw,88px)/1.04 Georgia,serif; letter-spacing:-.055em; margin:8px 0 11px; }
+.deck { max-width:600px; font-size:clamp(16px,1.5vw,21px); margin:0 0 19px; }
+.actions a { font-size:14px; color:#fff; font-weight:650; }
+.actions a:first-child { color:#133b3a; background:#c3e6d5; padding:8px 14px; border-radius:3px; text-decoration:none; }
+.inventory { margin:0; border-left:1px solid #6f9897; padding-left:23px; }
+.inventory div { display:flex; align-items:baseline; justify-content:space-between; gap:15px; padding:9px 0; border-bottom:1px solid #477577; }
+.inventory dt { color:#d5e7df; font-size:13px; }
+.inventory dd { margin:0; font: 26px Georgia,serif; }
+.dashboard { padding:24px 0 30px; grid-template-columns:repeat(12,minmax(0,1fr)); align-items:start; gap:16px; }
+.panel { background:white; border:1px solid var(--line); border-radius:3px; padding:19px; box-shadow:0 2px 8px #163c3507; scroll-margin:16px; }
+.panel h2 { color:var(--ink); font:600 clamp(19px,1.7vw,26px)/1.19 Georgia,serif; margin:0 0 6px; }
 .panel-map { grid-column:1 / -1; }
 .metric-panel { grid-column:span 6; }
-#find { grid-column:span 5; border-top:3px solid var(--accent); }
+#find { grid-column:span 5; border-top:4px solid #2e8078; }
 #history { grid-column:span 7; }
-.guide,.status { color:var(--muted); font-size:14px; line-height:1.45; }
-.guide { margin:.3rem 0 1rem; }
-.panel .map-breadcrumbs { margin:4px 0 10px; background:#f7f5f0; border-color:var(--line); }
-.map-container-relative { overflow:hidden; border-radius:8px; border:1px solid var(--line); background:#ffffff; }
-.map-footer { flex-wrap:wrap; border-top:1px solid var(--line); margin-top:12px; padding-top:10px; }
+.guide,.status { color:#425854; font-size:14px; line-height:1.45; }
+.guide { margin:.35rem 0 1rem; }
+.panel .map-breadcrumbs { margin:4px 0 9px; background:#f1f6f3; border-radius:3px; }
+.map-container-relative { overflow:hidden; border-radius:3px; border:1px solid var(--line); background:#ffffff; }
+.map-footer { flex-wrap:wrap; border-top:1px solid #dee7e3; margin-top:10px; padding-top:8px; }
 #selection-status,#quarter-summary { min-height:0; }
-#system-query { border-color:#cbc6bc; border-radius:6px; background:#fafaf8; margin-top:4px; }
+#system-query { border-color:#91b2aa; border-radius:3px; background:#fcfdfb; margin-top:4px; }
 #system-search { min-height:115px; }
-.search-results { height:auto; max-height:240px; }
+.search-results { height:auto; max-height:220px; }
 #search-message { min-height:0; }
 .search-tip { margin:12px 0 0; font-size:14px; }
 #size-chart .chart-svg,#type-chart svg { min-width:0; }
 .muni-sidebar { max-width:calc(100% - 14px); }
+.muni-sidebar-inner { border-radius:4px; }
+.muni-sidebar-inner::before { border-radius:4px 4px 0 0; }
+.muni-btn,.muni-metric-card,.muni-system-item,.muni-type-tag { border-radius:3px; }
 .state-map .legend { transition: opacity 0.2s ease; }
 .state-map.sidebar-open .legend { opacity: 0; pointer-events: none; }
-#county-directory { margin:8px 0; border:1px solid var(--line); border-radius:6px; padding:8px; font-size:14px; }
+#county-directory { margin:8px 0; border:1px solid var(--line); border-radius:3px; padding:8px; font-size:14px; }
 #county-directory summary { cursor:pointer; font-weight:650; }
 .county-systems { display:grid; max-height:160px; overflow:auto; }
 .county-systems button { background:white; font:inherit; border:0; border-bottom:1px solid var(--line); padding:6px; text-align:left; cursor:pointer; }
-.lookup-note { padding:9px; background:#f7f5f0; border-radius:6px; }
-article.content-column { max-width:800px; padding:24px 36px 40px; margin:0 auto 48px; background:#ffffff; border:1px solid var(--line); border-top:3px solid #121212; border-radius:8px; }
-.report-nav { position:sticky; top:0; z-index:15; display:flex; flex-wrap:wrap; gap:6px; padding:10px 0; margin:-8px 0 18px; background:rgba(255,255,255,0.95); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
-.report-nav a { font-size:12px; font-weight:600; color:#444; text-decoration:none; padding:4px 10px; border-radius:999px; background:#f4f1ea; border:1px solid #e2ddd3; transition:all 0.15s ease; }
-.report-nav a:hover { background:var(--accent-soft); border-color:#b8d0ee; color:var(--accent); text-decoration:none; }
-.report-callout { margin:18px 0; padding:12px 16px; background:#f7f5f0; border-left:3px solid var(--accent); border-radius:0 6px 6px 0; font-size:14px; color:#2b2b2b; }
-article figure { background:#fafaf8; border:1px solid var(--line); border-radius:8px; padding:12px; margin:1.4rem 0; }
-article h1 { font:600 30px/1.15 Georgia, "Iowan Old Style", serif; margin:1.5em 0 .5em; color:#121212; scroll-margin-top:54px; }
-article p { line-height:1.72; color:#222222; }
-.report-byline, figcaption, footer { color:var(--muted); font-size:14px; }
+.lookup-note { padding:9px; background:#f4f7f3; border-radius:3px; }
+article.content-column { max-width:780px; padding:24px 30px 36px; margin:0 auto 40px; background:white; border:1px solid var(--line); border-top:4px solid var(--sea); border-radius:3px; }
+.report-nav { position:sticky; top:0; z-index:15; display:flex; flex-wrap:wrap; gap:6px; padding:10px 0; margin:-6px 0 16px; background:rgba(255,255,255,0.96); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+.report-nav a { font-size:12px; font-weight:600; color:var(--ink); text-decoration:none; padding:4px 10px; border-radius:3px; background:#f1f6f3; border:1px solid var(--line); transition:all 0.15s ease; }
+.report-nav a:hover { background:#e2eee8; border-color:var(--sea); color:var(--sea); text-decoration:none; }
+.report-callout { margin:18px 0; padding:11px 14px; background:#f4f7f3; border-left:3px solid var(--sea); border-radius:0 3px 3px 0; font-size:14px; color:var(--ink); }
+article figure { background:#fafcfb; border:1px solid var(--line); border-radius:3px; padding:10px; margin:1.4rem 0; }
+article h1 { font:500 32px/1.15 Georgia,serif; margin:1.5em 0 .5em; scroll-margin-top:54px; }
+article p { line-height:1.7; }
+.report-byline, figcaption, footer { color:#4c6660; font-size:14px; }
 footer { border-top:1px solid var(--line); padding-top:16px; margin-top:24px; }
 @media(max-width:850px) {
  .mast,.cover-inner,.dashboard { width:calc(100% - 32px); }
