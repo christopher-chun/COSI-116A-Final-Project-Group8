@@ -126,6 +126,42 @@ h1, h2, h3 {
   filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.9));
 }
 
+/* Pulsating Radar Beacon over Selected Municipality */
+@keyframes muniBeaconPulse {
+  0% {
+    r: 4px;
+    opacity: 0.85;
+    stroke-width: 2px;
+  }
+  65% {
+    r: 22px;
+    opacity: 0.3;
+    stroke-width: 1.5px;
+  }
+  100% {
+    r: 30px;
+    opacity: 0;
+    stroke-width: 0.5px;
+  }
+}
+
+.muni-beacon-group {
+  pointer-events: none;
+}
+
+.muni-radar-beacon circle.beacon-pulse {
+  fill: rgba(2, 132, 199, 0.22);
+  stroke: #0284c7;
+  animation: muniBeaconPulse 1.9s cubic-bezier(0.1, 0.7, 0.2, 1) infinite;
+}
+
+.muni-radar-beacon circle.beacon-core {
+  fill: #0284c7;
+  stroke: #ffffff;
+  stroke-width: 2px;
+  filter: drop-shadow(0 0 4px rgba(2, 132, 199, 0.8));
+}
+
 .state-map .state-borders { fill: none; stroke: #ffffff; stroke-width: 1; vector-effect: non-scaling-stroke; pointer-events: none; }
 .state-map .state-labels text { font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
 .state-map .attack-markers path { stroke: #ffffff; stroke-width: 1; pointer-events: none; }
@@ -292,11 +328,36 @@ h1, h2, h3 {
   border-bottom: 1px solid #e2e8f0;
 }
 
+.muni-sidebar-title-wrap {
+  flex: 1;
+}
+
+.muni-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 2px;
+}
+
 .muni-sidebar-title-wrap h3.muni-name {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: #0f172a;
-  margin: 0 0 2px 0;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.muni-type-tag {
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid #bae6fd;
 }
 
 .muni-sidebar-title-wrap p.muni-geo {
@@ -388,6 +449,19 @@ h1, h2, h3 {
 .muni-metric-card .metric-sub {
   font-size: 0.7rem;
   color: #64748b;
+}
+
+.muni-metric-card .trend-up {
+  color: #16a34a;
+  font-weight: 600;
+}
+.muni-metric-card .trend-down {
+  color: #dc2626;
+  font-weight: 600;
+}
+.muni-metric-card .trend-flat {
+  color: #64748b;
+  font-weight: 600;
 }
 
 /* Gauge */

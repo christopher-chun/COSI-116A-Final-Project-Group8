@@ -35,11 +35,13 @@ function stateMap() {
   let allMunicipalities = []; // parsed array of municipality objects
   let munisByCounty = new Map(); // "STATE:county_clean" -> array of muni objects
   let munisByState = new Map(); // state abbreviation -> array of muni objects
+  let munisById = new Map(); // GEOID -> muni object
+  let munisByStateName = new Map(); // "STATE:basename" -> muni object
   let selected = new Set();
   let selectedCounty = null; // county feature currently zoomed into
   let selectedMuni = null; // municipality feature currently selected
-  const muniCache = new Map(); // county FIPS -> GeoJSON FeatureCollection
-  let cachedPlacesSet = new Set(); // county FIPS set of pre-cached place boundary GeoJSONs
+  const muniCache = new Map(); // county FIPS -> GeoJSON Feature array
+  const stateMuniPackCache = new Map(); // state FIPS -> Promise<GeoJSON Feature array>
 
   // Five ordered steps of one hue (light -> dark) for the share of systems with a violation.
   const thresholds = [10, 20, 30, 40];
@@ -76,16 +78,26 @@ function stateMap() {
 
     munisByCounty = new Map();
     munisByState = new Map();
+    munisById = new Map();
+    munisByStateName = new Map();
 
     for (const m of allMunicipalities) {
       if (!munisByState.has(m.state)) munisByState.set(m.state, []);
       munisByState.get(m.state).push(m);
+
+      if (m.id) munisById.set(String(m.id), m);
+      const baseKey = `${m.state}:${getMuniBaseName(m.fullname || m.name)}`;
+      if (!munisByStateName.has(baseKey)) munisByStateName.set(baseKey, m);
 
       const cClean = (m.county || "").replace(/\bcounty\b/i, "").trim().toLowerCase();
       const key = `${m.state}:${cClean}`;
       if (!munisByCounty.has(key)) munisByCounty.set(key, []);
       munisByCounty.get(key).push(m);
     }
+  }
+
+  function getMuniBaseName(name) {
+    return (name || "").replace(/\b(charter township|township|town|city|borough|village|cdp|plantation|reservation)\b/gi, "").trim().toLowerCase();
   }
 
   function chart(selector, data, us) {
@@ -170,6 +182,7 @@ function stateMap() {
 
     // 2. Municipal boundary layer (Tier 3)
     const muniGroup = g.append("g").attr("class", "municipalities");
+    const muniBeaconGroup = g.append("g").attr("class", "muni-beacon-group");
 
     // 3. State polygon layer (Tier 1)
     const statePaths = g.append("g").attr("class", "states")
@@ -232,8 +245,9 @@ function stateMap() {
         // Update zoom badge
         d3.select(".map-zoom-level-badge .zoom-val").text(`${k.toFixed(1)}x`);
 
-        // Scale pins dynamically so they stay sharp and never blow up
+        // Scale pins and radar beacon dynamically so they stay crisp at any zoom
         updatePinScale(k);
+        updateBeaconScale(k);
 
         // Semantic zoom on scroll:
         // When zooming in without an explicit state click (k >= 2.5), reveal counties!
@@ -252,6 +266,16 @@ function stateMap() {
           if (!coords) return "translate(-999, -999)";
           return `translate(${coords[0]}, ${coords[1]}) scale(${pinScale})`;
         });
+    }
+
+    function updateBeaconScale(k) {
+      const beacon = muniBeaconGroup.select(".muni-radar-beacon");
+      if (beacon.empty()) return;
+      const cx = beacon.attr("data-cx");
+      const cy = beacon.attr("data-cy");
+      if (cx != null && cy != null) {
+        beacon.attr("transform", `translate(${cx}, ${cy}) scale(${1 / k})`);
+      }
     }
 
     area.call(zoom);
@@ -355,6 +379,11 @@ function stateMap() {
       }
 
       selected = new Set(next);
+      // Prefetch state municipal boundary packs as soon as states are selected
+      selected.forEach(stAbbr => {
+        const stRow = byState.get(stAbbr);
+        if (stRow) loadStateMuniPack(String(stRow.state_fips).padStart(2, "0"));
+      });
       clearCounty({ retainZoom: true });
       render();
       zoomToSelection();
@@ -397,6 +426,7 @@ function stateMap() {
       clearMunicipality();
       selectedCounty = null;
       muniGroup.selectAll("*").remove();
+      muniBeaconGroup.selectAll("*").remove();
       render();
       updateBreadcrumbs();
       if (!retainZoom && selected.size) zoomToSelection();
@@ -406,7 +436,12 @@ function stateMap() {
       hideTooltip();
       selectedMuni = null;
       hideSidebar();
-      muniGroup.selectAll(".muni-poly").classed("selected-muni", false).attr("fill-opacity", 0.55);
+      muniBeaconGroup.selectAll("*").remove();
+      muniGroup.selectAll(".muni-poly")
+        .classed("selected-muni", false)
+        .attr("fill-opacity", 0.55)
+        .attr("stroke", "#0369a1")
+        .attr("stroke-width", 1.2);
       muniGroup.selectAll(".muni-pin-marker").classed("selected-muni", false);
       updateBreadcrumbs();
       if (selectedCounty) {
@@ -414,25 +449,29 @@ function stateMap() {
       }
     }
 
+    function loadStateMuniPack(stateFips) {
+      if (stateMuniPackCache.has(stateFips)) return stateMuniPackCache.get(stateFips);
+      const promise = fetch(`data/geo/muni_states/${stateFips}.json`)
+        .then(res => (res.ok ? res.json() : null))
+        .then(data => (data && Array.isArray(data.features) ? data.features : []))
+        .catch(() => []);
+      stateMuniPackCache.set(stateFips, promise);
+      return promise;
+    }
+
     async function loadMunicipalities(fips, countyFeature) {
       if (muniCache.has(fips)) return muniCache.get(fips);
 
-      // 1. Check local pre-cached places GeoJSON polygons
-      if (cachedPlacesSet.has(fips)) {
-        try {
-          const res = await fetch(`data/geo/places/${fips}.json`);
-          if (res.ok) {
-            const data = await res.json();
-            const feats = filterFeaturesForCounty(data.features || [], fips);
-            if (feats && feats.length) {
-              muniCache.set(fips, feats);
-              return feats;
-            }
-          }
-        } catch (e) {}
+      // 1. Load nationwide pre-generated state municipal boundary pack
+      const stateFips = fips.slice(0, 2);
+      const stateFeatures = await loadStateMuniPack(stateFips);
+      const polyFeats = filterFeaturesForCounty(stateFeatures, fips);
+      if (polyFeats.length > 0) {
+        muniCache.set(fips, polyFeats);
+        return polyFeats;
       }
 
-      // 2. Comprehensive fallback: 33,300 municipalities dataset for all 50 states!
+      // 2. Fallback: 33,300 municipalities point dataset for all 50 states
       const st = byFips.get(countyFeature.state);
       const cNameClean = (countyFeature.properties.name || "").replace(/\bcounty\b/i, "").trim().toLowerCase();
       const key = `${st ? st.state : ""}:${cNameClean}`;
@@ -493,15 +532,12 @@ function stateMap() {
     function filterFeaturesForCounty(features, fips) {
       return features.filter(f => {
         if (!f || !f.properties) return false;
+        const counties = f.properties.COUNTIES;
+        if (Array.isArray(counties)) return counties.includes(fips);
         const geoid = f.properties.GEOID || f.properties.GEOID_VINTAGE || "";
-        // 10-digit GEOID is a county subdivision; first 5 digits are county FIPS
         if (geoid.length === 10) return geoid.startsWith(fips);
         return true;
       });
-    }
-
-    function getMuniBaseName(name) {
-      return (name || "").replace(/\b(township|town|city|borough|village|cdp|charter township|plantation|reservation)\b/gi, "").trim().toLowerCase();
     }
 
     function getSystemsForMuni(muniFeature, countyFips) {
@@ -645,18 +681,57 @@ function stateMap() {
       }
     }
 
+    function findCensusMuni(muniFeature, countyFeature) {
+      const geoid = muniFeature.properties.GEOID || muniFeature.id;
+      if (geoid && munisById.has(String(geoid))) return munisById.get(String(geoid));
+      const st = byFips.get(countyFeature.state);
+      const stAbbr = muniFeature.properties.STATE || (st ? st.state : "");
+      const muniName = muniFeature.properties.NAME || muniFeature.properties.BASENAME || "";
+      const base = getMuniBaseName(muniName);
+      if (stAbbr && base) {
+        const byName = munisByStateName.get(`${stAbbr}:${base}`);
+        if (byName) return byName;
+      }
+      return null;
+    }
+
+    function renderBeaconForMuni(muniFeature) {
+      muniBeaconGroup.selectAll("*").remove();
+      let cx, cy;
+      if (muniFeature.geometry && muniFeature.geometry.type === "Point") {
+        const coords = projection(muniFeature.geometry.coordinates);
+        if (!coords) return;
+        [cx, cy] = coords;
+      } else {
+        const centroid = path.centroid(muniFeature);
+        if (!centroid || isNaN(centroid[0]) || isNaN(centroid[1])) return;
+        [cx, cy] = centroid;
+      }
+      const k = d3.zoomTransform(area.node()).k || 1;
+      const beacon = muniBeaconGroup.append("g")
+        .attr("class", "muni-radar-beacon")
+        .attr("data-cx", cx)
+        .attr("data-cy", cy)
+        .attr("transform", `translate(${cx}, ${cy}) scale(${1 / k})`);
+      beacon.append("circle").attr("class", "beacon-pulse").attr("r", 8);
+      beacon.append("circle").attr("class", "beacon-core").attr("r", 3.5);
+    }
+
     function selectMunicipality(muniFeature, countyFeature) {
       hideTooltip();
       selectedMuni = muniFeature;
 
       muniGroup.selectAll(".muni-poly")
         .classed("selected-muni", d => d === muniFeature)
-        .attr("fill-opacity", d => d === muniFeature ? 0.95 : 0.45);
+        .attr("fill-opacity", d => d === muniFeature ? 0.95 : 0.45)
+        .attr("stroke", d => d === muniFeature ? "#0284c7" : "#0369a1")
+        .attr("stroke-width", d => d === muniFeature ? 2.5 : 1.2);
 
       muniGroup.selectAll(".muni-pin-marker")
         .classed("selected-muni", d => d === muniFeature);
 
       zoomToMuni(muniFeature);
+      renderBeaconForMuni(muniFeature);
       updateBreadcrumbs();
       showMunicipalitySidebar(muniFeature, countyFeature);
 
@@ -676,18 +751,41 @@ function stateMap() {
       const muniName = muniFeature.properties.NAME || muniFeature.properties.BASENAME || "Municipality";
       const systems = getSystemsForMuni(muniFeature, fips);
       const isDirectMatch = systems.length > 0 && systems !== (systemsByCounty.get(fips) || []);
+      const census = findCensusMuni(muniFeature, countyFeature);
 
       const healthViolations = d3.sum(systems, s => +s.health_based_violations);
       const totalViolations = d3.sum(systems, s => +s.violations);
       const totalPop = d3.sum(systems, s => +s.population_served);
 
       sidebar.select(".muni-name").text(muniName);
+      const typeLabel = muniFeature.properties.TYPE || (census && census.type) ||
+        (/\b(township|city|town|borough|village|cdp)\b/i.exec(muniName)?.[1] || "Municipality");
+      sidebar.select(".muni-type-tag").text(typeLabel);
       sidebar.select(".muni-geo").text(`${countyFeature.properties.name} County, ${stData ? stData.state_name : countyFeature.state}`);
 
       sidebar.select(".val-systems").text(fmtInt(systems.length));
       sidebar.select(".val-pop").text(`${fmtInt(totalPop)} residents served`);
       sidebar.select(".val-health-violations").text(fmtInt(healthViolations));
       sidebar.select(".val-total-violations").text(`${fmtInt(totalViolations)} total violations`);
+
+      // Census demographic cards
+      if (census) {
+        sidebar.select(".val-census-pop").text(fmtInt(census.p23 || census.p20 || 0));
+        const gVal = +census.growth || 0;
+        const gSign = gVal > 0 ? "+" : "";
+        const gArrow = gVal > 0 ? "▲" : (gVal < 0 ? "▼" : "▬");
+        const gCls = gVal > 0 ? "trend-up" : (gVal < 0 ? "trend-down" : "trend-flat");
+        sidebar.select(".val-census-growth")
+          .html(`<span class="${gCls}">${gArrow} ${gSign}${gVal}%</span> vs 2020`);
+        sidebar.select(".val-census-density").text(`${fmtInt(Math.round(census.density || 0))}/mi²`);
+        sidebar.select(".val-census-area").text(`${census.aland != null ? census.aland : "—"} sq mi land`);
+      } else {
+        const fallbackPop = muniFeature.properties.POPULATION;
+        sidebar.select(".val-census-pop").text(fallbackPop ? fmtInt(fallbackPop) : "—");
+        sidebar.select(".val-census-growth").text("Census 2023 boundary");
+        sidebar.select(".val-census-density").text("—");
+        sidebar.select(".val-census-area").text("—");
+      }
 
       // Compliance gauge calculation
       const gaugeFill = sidebar.select(".gauge-bar-fill");
@@ -941,7 +1039,6 @@ function stateMap() {
   chart.systemsData = function (_) { if (!arguments.length) return systemsData; systemsData = _; indexSystems(); return chart; };
   chart.countyBounds = function (_) { if (!arguments.length) return countyBounds; countyBounds = _; return chart; };
   chart.municipalitiesData = function (_) { if (!arguments.length) return munisData; munisData = _; indexMunicipalities(); return chart; };
-  chart.cachedPlaces = function (_) { if (!arguments.length) return cachedPlacesSet; cachedPlacesSet = new Set(_ || []); return chart; };
   chart.colorScale = function () { return color; };
 
   return chart;
