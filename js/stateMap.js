@@ -56,6 +56,32 @@ function stateMap() {
 
   const fmtInt = d3.format(",");
   const fmtPeople = d3.format(".2~s");
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function pwsidList(countyFips, full = false, maxShown = 8) {
+    const fips = String(countyFips || "").padStart(5, "0");
+    const systems = systemsByCounty.get(fips);
+    if (!systems || !systems.length) return "";
+    // Health-based violators first, then by population served
+    const getHb = s => +(s.healthBased ?? s.health_based_violations) || 0;
+    const getPop = s => +(s.pop ?? s.population_served) || 0;
+    const sorted = systems.slice().sort((a, b) =>
+      (getHb(b) > 0) - (getHb(a) > 0) || getPop(b) - getPop(a));
+    const shown = full ? sorted : sorted.slice(0, maxShown);
+    const rest = sorted.length - shown.length;
+    return `<div class="tt-pwsids">` +
+      `<div class="tt-subhead">Water systems (PWSID) · ${fmtInt(sorted.length)}</div>` +
+      `<div class="${full ? "tt-scroll" : ""}">` +
+      shown.map(s => {
+        const hb = getHb(s);
+        return `<div class="tt-pws${hb ? " hb" : ""}">` +
+          `<code>${esc(s.pwsid)}</code><span>${esc(s.name)}</span>` +
+          `<b>${hb ? hb + " health-based" : ""}</b></div>`;
+      }).join("") +
+      `</div>` +
+      (rest > 0 ? `<div class="tt-note">+ ${fmtInt(rest)} more. Click the county to explore municipalities.</div>` : "") +
+      `</div>`;
+  }
 
   function indexSystems() {
     systemsByCounty = new Map();
@@ -131,6 +157,21 @@ function stateMap() {
 
     const tooltip = d3.select("body").selectAll("div.vis-tooltip").data([null])
       .join("div").attr("class", "vis-tooltip").style("opacity", 0);
+
+    let pinned = null; // FIPS of the county whose tooltip is pinned open
+
+    function pinCounty(event, d) {
+      pinned = d.id;
+      tooltip.classed("pinned", true).html(countyTooltip(d, true))
+        .transition().duration(0).style("opacity", 1);
+      moveTooltip(event);
+    }
+    function unpin() {
+      if (!pinned) return;
+      pinned = null;
+      tooltip.classed("pinned", false);
+      hideTooltip();
+    }
 
     // The zoom behavior lives on this group, so pointer positions are in map coordinates.
     const area = svg.append("g").attr("class", "map-area").attr("transform", `translate(0,${top})`);
@@ -957,7 +998,7 @@ function stateMap() {
         `<div class="tt-hint">Click to zoom in and view counties. Shift-click to compare states.</div>`;
     }
 
-    function countyTooltip(f) {
+    function countyTooltip(f, full = false) {
       const st = byFips.get(f.state);
       const name = `${f.properties.name}${st ? ", " + st.state : ""}`;
       if (!f.data) {
@@ -968,6 +1009,7 @@ function stateMap() {
         `<div class="tt-row"><span>Systems serving this county</span><b>${fmtInt(d.systems)}</b></div>` +
         `<div class="tt-row"><span>With a health-based violation</span><b>${d.pct_health_based}%</b></div>` +
         `<div class="tt-row"><span>With any violation</span><b>${d.pct_any_violation}%</b></div>` +
+        pwsidList(f.id, full) +
         (d.systems < 5 ? `<div class="tt-note">Few systems here, so one violation changes the percent a lot.</div>` : "") +
         `<div class="tt-hint">Click to zoom into municipal boundaries (cities, towns, townships).</div>`;
     }
@@ -1037,9 +1079,11 @@ function stateMap() {
   chart.filterDispatcher = function (_) { if (!arguments.length) return filterDispatcher; filterDispatcher = _; return chart; };
   chart.countyData = function (_) { if (!arguments.length) return countyData; countyData = _; return chart; };
   chart.systemsData = function (_) { if (!arguments.length) return systemsData; systemsData = _; indexSystems(); return chart; };
+  chart.systemsByCounty = function (_) { if (!arguments.length) return systemsByCounty; systemsByCounty = _; return chart; };
   chart.countyBounds = function (_) { if (!arguments.length) return countyBounds; countyBounds = _; return chart; };
   chart.municipalitiesData = function (_) { if (!arguments.length) return munisData; munisData = _; indexMunicipalities(); return chart; };
   chart.colorScale = function () { return color; };
+  chart.systemsByCounty = function (_) { if (!arguments.length) return systemsByCounty; systemsByCounty = _; return chart; };
 
   return chart;
 }
