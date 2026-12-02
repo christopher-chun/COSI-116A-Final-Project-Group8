@@ -590,7 +590,7 @@ h1, h2, h3 {
 .search-results button { display:block; width:100%; text-align:left; background:white; border:0; border-bottom:1px solid #ddd; padding:8px; font:14px Arial,sans-serif; cursor:pointer; }
 .search-results button:hover,.search-results button:focus { background:#eaf2fb; }
 #search-message { min-height:42px; }
-#system-records { height:390px; overflow:auto; font-size:14px; }
+#system-records { height:auto; overflow:auto; font-size:14px; }
 #system-records h3 { font-size:17px; }
 .records-table { width:100%; border-collapse:collapse; font-size:13px; }
 .records-table th,.records-table td { padding:6px; text-align:left; border:1px solid #ddd; }
@@ -673,8 +673,8 @@ a { color:var(--sea); text-underline-offset:3px; }
 .inventory div { display:flex; align-items:baseline; justify-content:space-between; gap:15px; padding:9px 0; border-bottom:1px solid #477577; }
 .inventory dt { color:#d5e7df; font-size:13px; }
 .inventory dd { margin:0; font: 26px Georgia,serif; }
-.dashboard { padding:24px 0 30px; grid-template-columns:repeat(12,minmax(0,1fr)); align-items:start; gap:16px; }
-.panel { background:white; border:1px solid var(--line); border-radius:0; padding:19px; box-shadow:0 2px 8px #163c3507; scroll-margin:16px; }
+.dashboard { padding:16px 0 22px; grid-template-columns:repeat(12,minmax(0,1fr)); align-items:stretch; gap:12px; }
+.panel { background:white; border:1px solid var(--line); border-radius:0; padding:16px; box-shadow:0 2px 8px #163c3507; scroll-margin:16px; }
 .panel h2 { color:var(--ink); font:600 clamp(19px,1.7vw,26px)/1.19 Georgia,serif; margin:0 0 6px; }
 .panel-map { grid-column:1 / -1; }
 .metric-panel { grid-column:span 6; }
@@ -687,7 +687,7 @@ a { color:var(--sea); text-underline-offset:3px; }
 .map-footer { flex-wrap:wrap; border-top:1px solid #dee7e3; margin-top:10px; padding-top:8px; }
 #selection-status,#quarter-summary { min-height:0; }
 #system-query { border-color:#91b2aa; border-radius:0; background:#fcfdfb; margin-top:4px; }
-#system-search { min-height:115px; }
+#system-search { min-height:0; }
 .search-results { height:auto; max-height:220px; }
 #search-message { min-height:0; }
 .search-tip { margin:12px 0 0; font-size:14px; }
