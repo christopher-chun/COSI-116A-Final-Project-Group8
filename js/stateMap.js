@@ -472,22 +472,37 @@ function stateMap() {
     }
 
     // ---- 3-Tier Drilldown Logic: County & Municipality --------------------------------------
-    function selectCounty(countyFeature) {
+    let navigationVersion = 0;
+    function selectCounty(countyFeature, target = null) {
       // A county can also be reached by wheel or button zoom before a state click.
       const state = byFips.get(countyFeature.state);
       if (state && !selected.has(state.state)) setSelection(new Set([state.state]));
+      const version = ++navigationVersion;
       selectedCounty = countyFeature;
       selectedMuni = null;
+      muniGroup.selectAll("*").remove();
+      muniBeaconGroup.selectAll("*").remove();
       hideSidebar();
       render();
       zoomToCounty(countyFeature);
       updateBreadcrumbs();
 
       const countyFips = String(countyFeature.id).padStart(5, "0");
-      loadMunicipalities(countyFips, countyFeature).then(features => {
-        if (selectedCounty === countyFeature) {
-          renderMunicipalities(features, countyFeature);
+      return loadMunicipalities(countyFips, countyFeature).then(features => {
+        if (version !== navigationVersion || selectedCounty !== countyFeature) return;
+        let city = target && matchPlace(features, target);
+        if (!city && target?.coordinates && projection(target.coordinates)) {
+          // Some county packs lack the municipality polygon. Use its gazetteer point.
+          city = {type:"Feature", id:target.id, properties:{
+            NAME:target.fullname, BASENAME:target.name, TYPE:target.type,
+            STATE:target.state, COUNTY:target.county, isPointFeature:true
+          }, geometry:{type:"Point", coordinates:target.coordinates}};
+          features = [...features, city];
         }
+        renderMunicipalities(features, countyFeature);
+        if (!target) return;
+        if (city) selectMunicipality(city, countyFeature, false);
+        else d3.select("#selection-status").text(`Showing ${countyFeature.properties.name} County. No unique municipal boundary matched ${target.name}.`);
       });
     }
 
@@ -502,6 +517,7 @@ function stateMap() {
     }
 
     function clearMunicipality() {
+      navigationVersion++;
       hideTooltip();
       selectedMuni = null;
       hideSidebar();
@@ -788,7 +804,8 @@ function stateMap() {
       beacon.append("circle").attr("class", "beacon-core").attr("r", 3.5);
     }
 
-    function selectMunicipality(muniFeature, countyFeature) {
+    function selectMunicipality(muniFeature, countyFeature, broadcast = true) {
+      navigationVersion++;
       hideTooltip();
       selectedMuni = muniFeature;
 
@@ -807,7 +824,7 @@ function stateMap() {
       showMunicipalitySidebar(muniFeature, countyFeature);
 
       // Dispatch filter event to link with other dashboard components
-      if (filterDispatcher) {
+      if (broadcast && filterDispatcher) {
         filterDispatcher.call("filterChanged", chart, { states: Array.from(selected) });
       }
     }
@@ -999,6 +1016,67 @@ function stateMap() {
     d3.select("#map-breadcrumbs .crumb-us").on("click", () => chart.clearSelection());
     d3.select("#map-breadcrumbs .crumb-state").on("click", () => clearCounty());
     d3.select("#map-breadcrumbs .crumb-county").on("click", () => clearMunicipality());
+
+    // Resolve within the selected county. A water system's county-index point
+    // can be a synthetic centroid; it is never a city location.
+    function normalize(value) {
+      return String(value || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    }
+    function matchPlace(features, target) {
+      const places = features.filter(f => f.properties.TYPE !== "Water System");
+      const query = normalize(target.fullname || target.name);
+      const full = places.filter(f => normalize(f.properties.NAME) === query);
+      if (full.length === 1) return full[0];
+      const base = normalize(target.name)
+        .replace(/^(?:city|town|village|borough) of /, "")
+        .replace(/ (?:municipal )?(?:water(?: and sewer)? (?:dept|department|system|district|works|utility|utilities|authority|supply)|waterworks|water|pws)$/, "")
+        .replace(/ (?:city|town|village|borough) of$/, "");
+      let candidates = places.filter(f => normalize(f.properties.BASENAME) === base);
+      if (!candidates.length && !target.fullname) {
+        // Match common forms such as "Springfield Municipal Water Dept."
+        // A place name embedded in an unrelated utility name is insufficient.
+        const name = query.replace(/^(?:city|town|village|borough) of /, "");
+        candidates = places.filter(f => {
+          const place = normalize(f.properties.BASENAME);
+          return place && name.startsWith(place + " ")
+            && /^(water|wtr|municipal|city|town|dept|department|pws|ws|pwd|public works)\b/.test(name.slice(place.length + 1));
+        });
+        const longest = Math.max(0, ...candidates.map(f => normalize(f.properties.BASENAME).length));
+        candidates = candidates.filter(f => normalize(f.properties.BASENAME).length === longest);
+      }
+      if (candidates.length === 1) return candidates[0];
+      const cities = candidates.filter(f => / city$/i.test(f.properties.NAME));
+      return cities.length === 1 ? cities[0] : null;
+    }
+
+    const countiesById = new Map(counties.map(c => [c.id, c]));
+    const countyKey = name => normalize(name).replace(/ (county|parish|borough|census area)$/, "");
+    const countyIdsByName = new Map(counties.map(c => [
+      byFips.get(c.state)?.state + ":" + countyKey(c.properties.name), c.id
+    ]));
+    const searchablePlaces = allMunicipalities.map(m => ({
+      id: m.id, name: m.name, fullname: m.fullname || m.name, state: m.state, county: m.county,
+      type: m.type, coordinates: Number.isFinite(m.lon) && Number.isFinite(m.lat) ? [m.lon, m.lat] : null,
+      county_fips: countyIdsByName.get(m.state + ":" + countyKey(m.county)),
+      searchName: normalize(m.fullname || m.name)
+    })).filter(m => m.county_fips);
+    chart.findPlaces = (query, states) => {
+      const term = normalize(query);
+      if (term.length < 2) return [];
+      return searchablePlaces.filter(m => (!states.length || states.includes(m.state)) && m.searchName.startsWith(term))
+        .sort((a, b) => Number(normalize(b.name) === term) - Number(normalize(a.name) === term)
+          || a.fullname.localeCompare(b.fullname) || a.state.localeCompare(b.state)).slice(0, 6);
+    };
+    chart.locateResult = target => {
+      const county = countiesById.get(target.county_fips);
+      if (county && byFips.get(county.state)?.state === target.state) {
+        selectCounty(county, target);
+      } else {
+        clearCounty();
+        d3.select("#selection-status").text(`No county or municipal boundary is available for ${target.name}.`);
+      }
+      document.querySelector("#state-map").scrollIntoView({ block: "center" });
+    };
 
     // Lets other views select states on the map without echoing
     chart.updateSelection = states => setSelection(states, { broadcast: false });

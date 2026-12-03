@@ -28,7 +28,7 @@
     const size = sizeChart().selectionDispatcher(dispatcher)('#size-chart', sizes);
     const quarter = quarterChart().selectionDispatcher(dispatcher)('#quarter-chart', quarters);
     typeChart(quarters, dispatcher);
-    const search = systemSearch().selectionDispatcher(dispatcher)('#system-search');
+    const search = systemSearch(map).selectionDispatcher(dispatcher)('#system-search');
 
     function update(patch) {
       filters = { ...filters, ...patch };

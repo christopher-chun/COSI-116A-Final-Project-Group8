@@ -1,5 +1,5 @@
 /* global d3, BTT */
-function systemSearch(){
+function systemSearch(map){
   let dispatcher,systemsPromise,rows=[],input,results,message,filters={states:[],sizes:[]},timer,detailVersion=0,selectedSystem;
   const stateFiles=new Map();
   function loadSystems(){
@@ -14,11 +14,23 @@ function systemSearch(){
     if(q.length<2){message.text('Enter at least two characters. Search by system name or PWSID.');return;}
     const matches=rows.filter(d=>BTT.stateMatch(d,filters)&&(!filters.sizes.length||filters.sizes.includes(d.size_class))&&(d.name.toLowerCase().includes(q)||d.pwsid.toLowerCase().includes(q)))
       .sort((a,b)=>(b.pwsid.toLowerCase()===q)-(a.pwsid.toLowerCase()===q)||a.name.localeCompare(b.name));
-    message.text(matches.length?`${matches.length.toLocaleString()} matches; showing up to 10. Use Tab to choose a result.`:'No matching systems in the selected states and sizes. Clear filters or try another name.');
+    const places=map.findPlaces(q,filters.states);
+    message.text(places.length ? `Showing ${places.length} place results and ${Math.min(10,matches.length)} system results. Choose one to zoom the map.` : matches.length?`${matches.length.toLocaleString()} matches; showing up to 10. Use Tab to choose a result.`:'No matching systems in the selected states and sizes. Clear filters or try another name.');
     results.selectAll('li').data(matches.slice(0,10)).join('li').append('button').attr('type','button')
       .text(d=>`${d.name} — ${d.state} · ${d.pwsid}`).on('click',(e,d)=>{
         selectedSystem=d;dispatcher.call('filterChanged',chart,{states:[d.state],pwsid:d.pwsid});
         input.property('value',d.name);results.selectAll('*').remove();message.text(`Selected ${d.name} (${d.pwsid}). Records are shown below.`);
+        map.locateResult(d);
+      });
+    results.selectAll('li.place').data(places).join('li').attr('class','place')
+      .append('button').attr('type','button')
+      .text(d => `${d.fullname} — ${d.county}, ${d.state} · Municipality`)
+      .on('click', (event, place) => {
+        dispatcher.call('filterChanged', chart, {states:[place.state], pwsid:null});
+        input.property('value', place.fullname);
+        results.selectAll('*').remove();
+        message.text(`Selected ${place.fullname}, ${place.state}.`);
+        map.locateResult(place);
       });
   }
   async function showDetails(system){
@@ -57,8 +69,8 @@ function systemSearch(){
     }catch(error){if(version===detailVersion){status.text('The violation records could not load. Choose the system again to retry.');}}
   }
   function chart(selector){
-    const root=d3.select(selector);root.append('label').attr('for','system-query').text('System name or PWSID');
-    input=root.append('input').attr('id','system-query').attr('type','search').attr('autocomplete','off').attr('placeholder','Example: Brook Park or MN1580001').attr('aria-describedby','search-message');
+    const root=d3.select(selector);root.append('label').attr('for','system-query').text('Municipality, system name or PWSID');
+    input=root.append('input').attr('id','system-query').attr('type','search').attr('autocomplete','off').attr('placeholder','Example: Brook Park or MN1580017').attr('aria-describedby','search-message');
     message=root.append('p').attr('id','search-message').attr('role','status').attr('class','status').text('Enter at least two characters. Search by system name or PWSID.');
     results=root.append('ul').attr('class','search-results').attr('aria-label','Matching water systems');
     input.on('focus',()=>loadSystems().catch(()=>{})).on('input',()=>{clearTimeout(timer);timer=setTimeout(()=>loadSystems().then(render).catch(()=>{}),120);});
