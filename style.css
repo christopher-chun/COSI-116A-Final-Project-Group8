@@ -656,7 +656,7 @@ body { margin:0; padding:0; font: 16px/1.52 "Avenir Next", Avenir, "Segoe UI", A
 a { color:var(--sea); text-underline-offset:3px; }
 .skip { position:absolute; top:-5rem; left:1rem; background:white; padding:.7rem; z-index:100; }
 .skip:focus { top:0; }
-.mast,.cover-inner,.dashboard { width:min(1320px,calc(100% - 64px)); margin-inline:auto; }
+.mast,.cover-inner,.dashboard { width:min(1200px,calc(100% - 64px)); margin-inline:auto; }
 .mast { display:flex; align-items:center; justify-content:space-between; min-height:60px; gap:22px; }
 .brand { font: bold 22px Georgia,serif; color:var(--ink); text-decoration:none; }
 .mast nav,.actions { display:flex; gap:24px; flex-wrap:wrap; align-items:center; }
@@ -713,6 +713,32 @@ article h1 { font:500 32px/1.15 Georgia,serif; margin:1.5em 0 .5em; scroll-margi
 article p { line-height:1.7; }
 .report-byline, figcaption, footer { color:#4c6660; font-size:14px; }
 footer { border-top:1px solid var(--line); padding-top:16px; margin-top:24px; }
+/* Keep lookup and geography visible together on wide screens. */
+@media screen and (min-width:851px) {
+  .panel-map { grid-column:span 8; }
+  #find { grid-column:span 4; align-self:start; position:sticky; top:12px; }
+  #history { grid-column:1 / -1; }
+}
+#find, #explore, #history { border-top:3px solid var(--sea); }
+.lookup-example { margin-top:20px; padding:14px 16px; background:#f1f6f3; border-left:3px solid #579a83; }
+.lookup-example h3 { font:600 17px Georgia,serif; margin:0 0 6px; }
+.lookup-example p { font-size:14px; margin:0 0 10px; }
+#brook-park-example { padding:6px 0; color:var(--sea); background:transparent; border:0; font-family:inherit; font-size:14px; font-weight:650; cursor:pointer; }
+#brook-park-example:hover { text-decoration:underline; }
+#map-progress:empty, .search-results:empty { display:none; }
+#municipal-key { margin:10px 0 6px; font-size:13px; }
+#municipal-key ul { list-style:none; display:flex; flex-wrap:wrap; gap:5px 16px; padding:0; margin:3px 0; }
+#municipal-key li::before { content:""; background:var(--mark); width:.75em; height:.75em; margin-right:.45em; display:inline-block; }
+.muni-health { --mark:#914694; }
+.muni-other { --mark:#27857e; }
+.muni-zero { --mark:#88b5d0; }
+.muni-unmatched { --mark:#d2dad8; }
+.muni-poly, .pin-body { fill:var(--mark); }
+.state-map.county-open .legend { visibility:hidden; }
+.demo-links { margin:4px 0 14px; color:#425854; font-size:14px; }
+article video { display:block; background:#113e42; }
+:where(a,summary,select,[role="button"]):focus-visible { outline:3px solid #0b686e; outline-offset:2px; }
+@media (prefers-reduced-motion:reduce) { .beacon-pulse { animation:none; } }
 @media(max-width:850px) {
  .mast,.cover-inner,.dashboard { width:calc(100% - 32px); }
  .inventory { padding-left:13px; }
@@ -726,7 +752,12 @@ footer { border-top:1px solid var(--line); padding-top:16px; margin-top:24px; }
  .inventory { display:flex; flex-wrap:wrap; gap:18px; margin-top:18px; padding:0; border:0; }
  .inventory div { flex-direction:column-reverse; gap:0; padding:0; border:0; } .inventory dd {font-size:19px;} .inventory dt {font-size:10px;}
  #size-chart .chart-svg,#type-chart svg {min-width:560px;}
- .map-container-relative:has(.muni-sidebar.visible) { min-height:420px; }
+ .map-container-relative:has(.muni-sidebar.visible) { display:flex; flex-direction:column; }
+ .map-container-relative .muni-sidebar.visible { position:static; width:100%; max-width:100%; max-height:none; transform:none; }
+ .muni-sidebar.visible .muni-sidebar-inner { max-height:none; }
+ article.content-column { margin:8px 12px 24px; padding:16px; }
+ .report-nav { position:static; }
+
 }
 @media print {
  body { background:white; font:10.6pt/1.4 Arial,sans-serif; }
@@ -749,9 +780,14 @@ footer { border-top:1px solid var(--line); padding-top:16px; margin-top:24px; }
 .state-map .semantic-counties .state { pointer-events:none; }
 
 @media print {
-  .walkthrough-figures {display:grid;grid-template-columns:1fr 1fr;gap:5pt 9pt;align-items:start;}
-  .walkthrough-figures figure {margin:3pt 0;}
-  .walkthrough-figures figure:first-child {grid-column:1 / -1;}
-  .walkthrough-figures figure:first-child img {max-height:2.3in;}
-  .walkthrough-figures figure:not(:first-child) img {max-height:1.3in;}
+  .walkthrough-figures { display:block; break-before:page; }
+  .walkthrough-figures figure { padding:4pt; margin:0 0 7pt; }
+  .walkthrough-figures img { max-height:2.2in; object-fit:contain; }
+  .walkthrough-figures figure:first-child img { max-height:3in; }
+  .demo-poster img { display:block; width:auto; max-width:100%; height:2.8in; }
+  @page { @bottom-right { content:counter(page); color:#48655f; font:9pt Arial,sans-serif; } }
 }
+
+@media print { .lookup-example,.report-nav,#map-progress { display:none; } .demo-links {font-size:9pt;} }
+
+.vis-tooltip { box-sizing:border-box; max-width:min(360px,calc(100vw - 12px)); }

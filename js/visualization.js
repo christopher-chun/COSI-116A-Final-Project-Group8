@@ -10,10 +10,9 @@
     d3.csv('data/state_size.csv', d3.autoType),
     d3.csv('data/state_quarter_type.csv', d3.autoType),
     d3.csv('data/systems.csv'),
-    d3.json('data/geo/county_bounds.json'),
     d3.json('data/municipalities.json')
   ])
-  .then(([states, counties, us, sizes, quarters, systems, countyBounds, munisData]) => {
+  .then(([states, counties, us, sizes, quarters, systems, munisData]) => {
     // The map's state-array API is adapted here to the full shared filter object.
     const mapEvents = d3.dispatch('selectionUpdated');
     const map = stateMap()
@@ -21,7 +20,6 @@
       .filterDispatcher(dispatcher)
       .countyData(new Map(counties.map(d => [String(d.fips).padStart(5, '0'), d])))
       .systemsData(systems)
-      .countyBounds(countyBounds)
       .municipalitiesData(munisData)
       ('#state-map', states, us);
 

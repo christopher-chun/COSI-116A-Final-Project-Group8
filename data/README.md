@@ -12,7 +12,7 @@ The first step retains active community water systems in the latest inventory qu
 ### Sources
 
 - **EPA Safe Drinking Water Act data (SDWIS), via ECHO data downloads, 2026 Q3 snapshot.** Active community water systems (49,342) and every distinct violation that began 2021–2025 (348,448). https://echo.epa.gov/tools/data-downloads/sdwa-download-summary
-- **Reported 2026 water-system cyberattacks.** A small table compiled by our team from news coverage (state, short note, source link). A state without a reported attack is *not* a safe state; it means we found no public report.
+- **Reported 2026 water-system cyberattacks.** A small table compiled by our team from news coverage (state, short note, attributed news outlet). A state without a reported attack is *not* a safe state; it means we found no public report.
 
 ### Violation types
 
@@ -24,17 +24,17 @@ The first step retains active community water systems in the latest inventory qu
 
 ### Files
 
-#### `states.csv` — one row per state and DC (51 rows), used by the tile map
+#### `states.csv` — 50 states and DC (51 rows), used by the geographic map
 | Column | Description |
 |---|---|
 | state, state_name, state_fips | Postal code, full name, and 2-digit FIPS code (joins to the map shapes) |
-| tile_col, tile_row | Position on the tile-grid map (11 columns × 8 rows) |
+| tile_col, tile_row | Position in the earlier tile sketch |
 | systems | Active community water systems |
 | population_served | Sum of population served |
 | systems_health_based, pct_health_based | Systems with at least one health-based violation 2021–2025, and their share (%) |
 | systems_any_violation, pct_any_violation | Systems with any violation 2021–2025, and their share (%) |
 | attack_reported | "Yes" if a water-system cyberattack was reported in the state in 2026 |
-| attack_note, attack_source | Short description and news link |
+| attack_note, attack_source | Short description and source attribution |
 
 #### `counties.csv` — county layer shown when the map is zoomed into a state (3,376 rows)
 | Column | Description |
@@ -63,4 +63,28 @@ Size classes (by population served): Very small (1-500), Small (501-3,300), Medi
 
 ### Counties and municipalities
 
-Each state’s municipal boundary pack lives in `geo/muni_states/`. The map loads a state pack on demand and selects features with the chosen county FIPS code. The municipal lookup table is `municipalities.json`. Gazetteer points can appear where a boundary is unavailable. Utilities are indexed to their first listed county. The sidebar looks for the place name in those utility names and otherwise labels results at county scope. A municipal boundary does not establish a utility’s service territory.
+Adam’s [nationwide boundary commit](https://github.com/christopher-chun/COSI-116A-Final-Project-Group8/commit/e47e91a) contains 51 GeoJSON files, one per state and DC. The dashboard loads one on demand and selects places by county FIPS. The [municipality index commit](https://github.com/christopher-chun/COSI-116A-Final-Project-Group8/commit/a6d04f1) provides place IDs, names, coordinates and demographic attributes. The [earlier municipality implementation](https://github.com/christopher-chun/COSI-116A-Final-Project-Group8/blob/ecd52b0/js/stateMap.js) includes the team’s Census TIGERweb queries, layer selection and county bounds. The published state packs and index are the versioned inputs to this release. The original offline converter is absent from Git history. The release includes a new converter for rebuilding state packs from Census files.
+
+To extract those exact input versions into a separate directory from any full clone:
+
+```sh
+mkdir -p /tmp/behind-the-tap-geography
+git archive e47e91a data/geo/muni_states | tar -x -C /tmp/behind-the-tap-geography
+git archive a6d04f1 data/municipalities.json | tar -x -C /tmp/behind-the-tap-geography
+```
+
+A city lookup first uses an unambiguous EPA city-served entry. For systems without that field, it checks the utility label against named places in the indexed county. Where a boundary is missing, an available gazetteer coordinate can identify the place. Gray indicates a municipality with no system match. The county directory remains available separately. A utility’s service territory can cross municipal or county lines.
+
+
+### Rebuild a municipal layer from source
+
+`prepare_municipalities.py` reads Census cartographic boundary ZIPs in their native geographic coordinates, retains municipal IDs as text, links county subdivisions by FIPS and assigns places to every county whose interior they overlap. It simplifies geometry for display and writes the state pack consumed by the dashboard. Use the same year and scale for all inputs. The shipped packs remain available at their original revisions for exact reproduction.
+
+For Massachusetts, install the optional GIS dependencies, download the [2023 national counties](https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_county_500k.zip) and [2023 Massachusetts county subdivisions](https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_25_cousub_500k.zip), then run:
+
+```sh
+python3 -m pip install 'pyshp>=2.3,<3' 'shapely>=2.1,<3'
+python3 data/prepare_municipalities.py 25 cb_2023_us_county_500k.zip /tmp/25.json cb_2023_25_cousub_500k.zip
+```
+
+For a place layer, supply the corresponding state place ZIP. Rebuilding Massachusetts reproduces all 351 published municipal identities and their county assignments. Independent simplification can differ at individual vertices.

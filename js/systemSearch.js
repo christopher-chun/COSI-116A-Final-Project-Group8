@@ -4,7 +4,7 @@ function systemSearch(map){
   let dispatcher, input, results, message, filters={states:[],sizes:[]}, detailVersion=0, selectedSystem;
   const stateFiles=new Map();
   const states = new Set(rows.map(row => row.state));
-  const cityHint = 'Enter a city, system name or public water system ID. Add a state to narrow the results, for example Brook Park, MN.';
+  const cityHint = 'Type at least two characters. Add a state to narrow the results.';
 
   function choose(target) {
     selectedSystem = target.pwsid ? target : null;
@@ -100,8 +100,13 @@ function systemSearch(map){
         results.select('button').node().focus();
       }
     });
+    d3.select('#brook-park-example').on('click', () => {
+      dispatcher.call('filterChanged', chart, {sizes:[], types:[], quarters:null});
+      choose(rows.find(row => row.pwsid === 'MN1580017'));
+    });
     dispatcher.on('selectionUpdated.search', f => {
       filters = f;
+      d3.select(".search-tip").property("hidden", !f.pwsid);
       if (f.pwsid) {
         if (!selectedSystem || selectedSystem.pwsid !== f.pwsid) {
           selectedSystem = rows.find(r => r.pwsid === f.pwsid);

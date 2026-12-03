@@ -1,3 +1,3 @@
-# Put JavaScript libraries you use in this folder
+# Browser dependencies
 
-We already include D3 for you. For each library create a folder including a `LICENSE` text file with the software license for the library.
+The static dashboard loads vendored D3 and TopoJSON Client locally. Each library directory includes its upstream license and a version header in the JavaScript file. Serving the published dashboard requires no package installation or build step.

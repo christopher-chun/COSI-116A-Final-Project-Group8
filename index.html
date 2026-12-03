@@ -4,6 +4,7 @@
 <!-- Metadata -->
 <head>
   <meta charset="utf-8">
+  <meta name="description" content="Explore EPA drinking-water records for 49,342 community water systems. Compare five years of violations or look up a local utility by city, name, or system ID.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Title -->
@@ -65,7 +66,7 @@
           <div id="state-map"></div>
 
           <!-- Google Maps / Yelp Style Left Sidebar for Municipality Details -->
-          <aside id="municipality-sidebar" class="muni-sidebar" aria-hidden="true">
+          <aside id="municipality-sidebar" inert class="muni-sidebar" aria-hidden="true">
             <div class="muni-sidebar-inner">
               <div class="muni-sidebar-header">
                 <div class="muni-sidebar-title-wrap">
@@ -125,6 +126,11 @@
           </aside>
         </div>
 
+        <p id="map-progress" class="status" role="status"></p>
+        <div id="municipal-key" hidden>
+          <strong>Municipal system records · 2021–2025</strong>
+          <ul><li class="muni-health">Health-based record</li><li class="muni-other">Other records only</li><li class="muni-zero">No records in period</li><li class="muni-unmatched">No system match</li></ul>
+        </div>
         <details id="county-directory" hidden><summary></summary><div class="county-systems"></div></details><div class="map-footer">
           <p id="selection-status" class="status" aria-live="polite">Showing all states. Click a state to zoom in and view counties, then click a county for municipalities.</p>
           <div id="filter-chips"></div><button id="map-reset" type="button" disabled>Reset all filters</button>
@@ -132,8 +138,10 @@
       </section>
 
       <section id="find" class="panel panel-search panel-wide">
-        <h2>Find a water system</h2>
-        <p class="guide">Search by city, utility name, or public water system ID. Press Enter on an exact match, or choose a result to zoom there.</p><div id="system-search"></div><p class="search-tip"><a href="#history">Go to the selected system’s history ↓</a></p>
+        <h2>Find a city or water system</h2>
+        <p class="guide">Use a name from your water bill or enter a city and state to zoom to its map.</p><div id="system-search"></div>
+        <div class="lookup-example"><h3>Follow a real record</h3><p>Brook Park, Minnesota, has seven violation records in this extract. Open its history to see the dates and IDs.</p><button type="button" id="brook-park-example">Explore Brook Park <span aria-hidden="true">→</span></button></div>
+        <p class="search-tip" hidden><a href="#history">Go to the selected system’s history ↓</a></p>
       </section>
 
       <section id="history" class="panel panel-wide">
@@ -180,20 +188,22 @@
 
     <h1 id="demo-video">Demo video</h1>
 
-    <video controls playsinline preload="metadata" poster="images/map-final.png" style="width:100%"><source src="files/behind-the-tap.mp4" type="video/mp4"></video>
+    <video aria-label="Behind the Tap demonstration narrated by all four team members" controls playsinline preload="metadata" poster="images/map-final.png" style="width:100%"><source src="files/behind-the-tap.mp4" type="video/mp4"></video>
+    <a class="print-only demo-poster" href="files/behind-the-tap.mp4"><img src="images/map-final.png" alt="Open the four-person narrated demonstration."></a>
+    <p class="demo-links">3 min 15 sec · Narrated and captioned by Team 8 · <a href="files/behind-the-tap.mp4" download>Download the demo</a></p>
 
 
 
     <h1 id="walkthrough">Visualization explanation</h1>
-<p>Start with the national map. Blue shading gives the percentage of community water systems in a state with at least one health-based violation beginning during the study period. Hover or focus a state to see the counts behind its color. Select Minnesota to zoom to counties and update the other views. Hover over a county to preview public water system IDs. Click a county to open its directory and draw municipal boundaries, then select a place to inspect the sidebar. The sidebar identifies name matches and county-level fallback records. Use the breadcrumbs to return to a wider view. Counties use the same color thresholds. A utility can serve more than one county, so adding the county labels together can count a system twice.</p>
+<p>Start with the national map. Blue shading gives the percentage of community water systems in a state with at least one health-based violation beginning during the study period. Hover or focus a state to see the counts behind its color. Select Minnesota to zoom to counties and update the other views. Hover over a county to preview public water system IDs. Click a county to open its directory and draw municipal boundaries, then select a place to inspect the sidebar. The municipal key distinguishes health-based records, other records, zero recorded violations and places without a matching utility. The county directory remains available for a broader lookup. Use the breadcrumbs to return to a wider view. Counties use the same color thresholds. A utility can serve more than one county, so adding the county labels together can count a system twice.</p>
 <p>Clear the state selection to compare population groups nationwide. A size bar measures a percentage of systems. Selecting the bar filters the other counts and the search results. Category bars and quarterly stacks count individual violations, so a utility with several records can appear several times. Purple identifies health-based records, teal identifies monitoring and reporting, and gray collects other categories. Select Health-based and use the quarter menus to choose 2021-Q1 through 2021-Q4. The corresponding total is 6,738. Dragging across the strip beneath the time chart selects the same interval. Using the start quarter gives every violation exactly one place on the time axis.</p>
 <p>Reset the controls and search for Brook Park, Minnesota, using MN1580017. The seven matching records appear below the charts. Lines show intervals with usable endpoints. Dots preserve known start dates when the duration is indeterminate or the recorded interval is a single day. The table underneath lets the reader check which explanation applies.</p>
-<div class="walkthrough-figures"><figure><img width="726" height="503" src="images/municipality-final.png" alt="Brook Park city boundary and municipality panel inside Pine County, Minnesota."><figcaption>The municipal view inside Pine County. Choose a system ID in the side panel to open its record history.</figcaption></figure>
-<figure><img width="1116" height="253" src="images/history-final.png" alt="Brook Park timeline with seven dated EPA records."><figcaption>Brook Park’s system history. Compare the endpoints with the dates in the table when a record shows only a dot.</figcaption></figure>
-<figure><img width="1156" height="555" src="images/quarter-final.png" alt="National health-based violation starts. The highlight selects all four quarters of 2021."><figcaption>National health-based violation starts. The highlight selects all four quarters of 2021.</figcaption></figure></div><p><a href="https://docs.google.com/presentation/d/116qOVKztpT0jfErWBtoGb0DlU5cZTUAiktDJlYn84zE/edit">View the in-class presentation</a></p><h1 id="data-analysis">Data Analysis</h1>
+<div class="walkthrough-figures"><figure><img width="762" height="528" src="images/municipality-final.png" alt="Brook Park city boundary and municipality panel inside Pine County, Minnesota."><figcaption>The municipal view inside Pine County. Choose a system ID in the side panel to open its record history.</figcaption></figure>
+<figure><img width="1166" height="253" src="images/history-final.png" alt="Brook Park timeline with seven dated EPA records."><figcaption>Brook Park’s system history. Compare the endpoints with the dates in the table when a record shows only a dot.</figcaption></figure>
+<figure><img width="1166" height="416" src="images/quarter-final.png" alt="National health-based violation starts. The highlight selects all four quarters of 2021."><figcaption>National health-based violation starts. The highlight selects all four quarters of 2021.</figcaption></figure></div><p><a href="https://docs.google.com/presentation/d/116qOVKztpT0jfErWBtoGb0DlU5cZTUAiktDJlYn84zE/edit">View the in-class presentation (Brandeis)</a> · <a href="files/presentation.pdf">Download the slide PDF</a></p><h1 id="data-analysis">Data Analysis</h1>
 <p>Our unit of analysis changes with the question. In the size chart, each active community water system is one observation. In the time chart, each distinct violation is one observation. The EPA’s 2026 third-quarter SDWA snapshot contains 49,342 active community systems in the inventory used here. Their records include 348,448 distinct violations beginning from January 2021 through December 2025. Filtering on the snapshot’s active systems makes this a look back at that group. Systems that closed before the snapshot can be absent.</p>
 <p>The inventory supplies a text identifier, a system name, a water-source category and the reported population served. Text identifiers preserve leading zeros. We used the system ID to attach inventory attributes to each violation. Enforcement actions can repeat a violation across several source rows. We counted each combination of snapshot quarter, system ID and violation ID once, removing 582,576 repeated enforcement rows from the filtered records. Systems with no matching violation stay in the inventory so the percentage denominators remain meaningful.</p>
-<p>The site loads precomputed state, size and quarter totals first. It fetches an individual state’s detailed records when a reader selects a system. Positive population estimates define five size bands, and a separate group retains missing or zero estimates. The national summaries include all jurisdictions in the supplied extract. The map has geographic boundaries for the fifty states and Washington, DC. The repository’s data instructions describe how to regenerate the summaries and compare their totals with the published files.</p>
+<p>The site loads precomputed state, size and quarter totals first. It fetches an individual state’s detailed records when a reader selects a system. Positive population estimates define five size bands, and a separate group retains missing or zero estimates. The national summaries include all jurisdictions in the supplied extract. The map has geographic boundaries for the fifty states and Washington, DC. The <a href="https://github.com/christopher-chun/COSI-116A-Final-Project-Group8/blob/main/data/README.md">data dictionary and reproduction instructions</a> describe how to regenerate the summaries and compare their totals with the published files.</p>
 <div class="report-callout"><strong>Key data scope:</strong> 49,342 active community water systems · 348,448 distinct violations (2021–2025) · 582,576 repeated enforcement rows deduplicated.</div>
 <h1 id="task-analysis">Task Analysis</h1>
 <p>Our interview suggested two different starting points. A resident may have a name on a bill and want to look up a particular provider. A reporter may have only a place or a question about smaller systems. The dashboard supports both paths. For the first, a name or public water system ID retrieves candidate systems, and choosing a result opens that system’s records. The ID helps distinguish similarly named utilities. A county lists systems reporting service there, which leaves the precise provider for an individual street address uncertain.</p>
@@ -214,7 +224,8 @@
     <ul>
       <li><a href="https://d3js.org/">D3: Data-Driven Documents</a> by Mike Bostock (v7, included in <code>lib/</code>).</li>
       <li><a href="https://github.com/topojson/us-atlas">us-atlas</a> (U.S. Census Bureau cartographic boundaries as TopoJSON) and <a href="https://github.com/topojson/topojson-client">topojson-client</a> by Mike Bostock, ISC license.</li>
-      <li>Municipal boundaries and demographic attributes use the geography files maintained in the team repository. Place names help match water systems within a county. These boundaries identify municipalities and do not establish a utility’s service territory.</li>
+      <li>Municipal boundaries and demographic attributes use the geography files maintained in the team repository. The lookup uses an EPA-reported city served, where unambiguous, or a place name in the utility label within the indexed county. These boundaries identify municipalities and do not establish a utility’s service territory.</li>
+      <li>The team created the early Tableau sketch, dashboard screenshots, slides and demo. Favicon assets were prepared with <a href="https://realfavicongenerator.net/">RealFaviconGenerator</a>.</li>
       <li>Reusable chart pattern and brushing-and-linking structure based on the COSI 116A course examples.</li>
       <li>Drinking-water data: <a href="https://echo.epa.gov/tools/data-downloads/sdwa-download-summary">U.S. EPA ECHO SDWA data downloads</a>.</li>
       <li>Python preprocessing uses <a href="https://pandas.pydata.org/">pandas</a>.</li>

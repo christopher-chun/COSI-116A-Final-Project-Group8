@@ -23,10 +23,10 @@ const BTT = (() => {
   function tip(event, text) {
     const box=event.currentTarget.getBoundingClientRect();
     d3.select('body').selectAll('.chart-tooltip').data([null]).join('div')
-      .attr('class','vis-tooltip chart-tooltip').attr('role','tooltip').text(text)
+      .attr('class','vis-tooltip chart-tooltip').attr('role','tooltip').property('hidden',false).text(text)
       .style('opacity',1).style('left',`${Math.min(event.pageX || box.left+scrollX,scrollX+innerWidth-300)}px`)
       .style('top',`${(event.pageY || box.top+scrollY)+18}px`);
   }
-  function hideTip(){d3.selectAll('.chart-tooltip').style('opacity',0);}
+  function hideTip(){d3.selectAll('.chart-tooltip').property('hidden',true).style('opacity',0);}
   return {sizes,types,colors,quarters,blue,stateMatch,sizeSummary,quarterSummary,tip,hideTip};
 })();
