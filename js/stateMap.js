@@ -1024,6 +1024,10 @@ function stateMap() {
     }
     function matchPlace(features, target) {
       const places = features.filter(f => f.properties.TYPE !== "Water System");
+      if (target.fullname && target.id) {
+        const exactId = places.find(f => (f.properties.GEOID || f.id) === target.id);
+        if (exactId) return exactId;
+      }
       const query = normalize(target.fullname || target.name);
       const full = places.filter(f => normalize(f.properties.NAME) === query);
       if (full.length === 1) return full[0];
@@ -1051,15 +1055,26 @@ function stateMap() {
 
     const countiesById = new Map(counties.map(c => [c.id, c]));
     const countyKey = name => normalize(name).replace(/ (county|parish|borough|census area)$/, "");
-    const countyIdsByName = new Map(counties.map(c => [
-      byFips.get(c.state)?.state + ":" + countyKey(c.properties.name), c.id
-    ]));
+    const countyIdsByName = new Map(counties.map(c => {
+      // Independent cities have their own county-equivalent FIPS, even when
+      // a neighboring county has the same name (e.g. Fairfax or St. Louis).
+      const independent = Number(c.id.slice(2)) >= 500 && ["24","29","32","51"].includes(c.state);
+      const key = countyKey(c.properties.name) + (independent ? " city" : "");
+      return [byFips.get(c.state)?.state + ":" + key, c.id];
+    }));
     const searchablePlaces = allMunicipalities.map(m => ({
       id: m.id, name: m.name, fullname: m.fullname || m.name, state: m.state, county: m.county,
       type: m.type, coordinates: Number.isFinite(m.lon) && Number.isFinite(m.lat) ? [m.lon, m.lat] : null,
       county_fips: countyIdsByName.get(m.state + ":" + countyKey(m.county)),
       searchName: normalize(m.fullname || m.name)
     })).filter(m => m.county_fips);
+    const placesByName = d3.group(searchablePlaces, m => m.state, m => normalize(m.name));
+    function servedPlace(system) {
+      const candidates = placesByName.get(system.state)?.get(normalize(system.city_served)) || [];
+      if (candidates.length === 1) return candidates[0];
+      const local = candidates.filter(place => place.county_fips === system.county_fips);
+      return local.length === 1 ? local[0] : null;
+    }
     chart.findPlaces = (query, states) => {
       const term = normalize(query);
       if (term.length < 2) return [];
@@ -1068,9 +1083,10 @@ function stateMap() {
           || a.fullname.localeCompare(b.fullname) || a.state.localeCompare(b.state)).slice(0, 6);
     };
     chart.locateResult = target => {
-      const county = countiesById.get(target.county_fips);
+      const place = target.pwsid && target.city_served ? servedPlace(target) : null;
+      const county = countiesById.get(place?.county_fips || target.county_fips);
       if (county && byFips.get(county.state)?.state === target.state) {
-        selectCounty(county, target);
+        selectCounty(county, place || target);
       } else {
         clearCounty();
         d3.select("#selection-status").text(`No county or municipal boundary is available for ${target.name}.`);

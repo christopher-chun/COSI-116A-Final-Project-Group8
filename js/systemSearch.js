@@ -1,37 +1,54 @@
 /* global d3, BTT */
 function systemSearch(map){
-  let dispatcher,systemsPromise,rows=[],input,results,message,filters={states:[],sizes:[]},timer,detailVersion=0,selectedSystem;
+  const rows = map.systemsData();
+  let dispatcher, input, results, message, filters={states:[],sizes:[]}, detailVersion=0, selectedSystem;
   const stateFiles=new Map();
-  function loadSystems(){
-    if(!systemsPromise){
-      message.text('Loading the system index…');
-      systemsPromise=d3.csv('data/systems.csv').then(data=>{rows=data;render();return data;}).catch(error=>{systemsPromise=null;message.text('Could not load systems. Focus the search field to retry.');throw error;});
-    }
-    return systemsPromise;
+  const states = new Set(rows.map(row => row.state));
+  const cityHint = 'Enter a city, system name or public water system ID. Add a state to narrow the results, for example Brook Park, MN.';
+
+  function choose(target) {
+    selectedSystem = target.pwsid ? target : null;
+    dispatcher.call('filterChanged', chart, {states:[target.state], pwsid:target.pwsid || null});
+    input.property('value', target.fullname || target.name);
+    results.selectAll('*').remove();
+    message.text(target.pwsid ? `Selected ${target.name} (${target.pwsid}). Records are shown below.`
+      : `Selected ${target.fullname}, ${target.state}.`);
+    map.locateResult(target);
   }
+
   function render(){
-    const q=input.property('value').trim().toLowerCase(); results.selectAll('*').remove();
-    if(q.length<2){message.text('Enter at least two characters. Search by system name or PWSID.');return;}
-    const matches=rows.filter(d=>BTT.stateMatch(d,filters)&&(!filters.sizes.length||filters.sizes.includes(d.size_class))&&(d.name.toLowerCase().includes(q)||d.pwsid.toLowerCase().includes(q)))
-      .sort((a,b)=>(b.pwsid.toLowerCase()===q)-(a.pwsid.toLowerCase()===q)||a.name.localeCompare(b.name));
-    const places=map.findPlaces(q,filters.states);
-    message.text(places.length ? `Showing ${places.length} place results and ${Math.min(10,matches.length)} system results. Choose one to zoom the map.` : matches.length?`${matches.length.toLocaleString()} matches; showing up to 10. Use Tab to choose a result.`:'No matching systems in the selected states and sizes. Clear filters or try another name.');
-    results.selectAll('li').data(matches.slice(0,10)).join('li').append('button').attr('type','button')
-      .text(d=>`${d.name} — ${d.state} · ${d.pwsid}`).on('click',(e,d)=>{
-        selectedSystem=d;dispatcher.call('filterChanged',chart,{states:[d.state],pwsid:d.pwsid});
-        input.property('value',d.name);results.selectAll('*').remove();message.text(`Selected ${d.name} (${d.pwsid}). Records are shown below.`);
-        map.locateResult(d);
-      });
-    results.selectAll('li.place').data(places).join('li').attr('class','place')
-      .append('button').attr('type','button')
-      .text(d => `${d.fullname} — ${d.county}, ${d.state} · Municipality`)
-      .on('click', (event, place) => {
-        dispatcher.call('filterChanged', chart, {states:[place.state], pwsid:null});
-        input.property('value', place.fullname);
-        results.selectAll('*').remove();
-        message.text(`Selected ${place.fullname}, ${place.state}.`);
-        map.locateResult(place);
-      });
+    results.selectAll('*').remove();
+    const raw = input.property('value').trim();
+    const qualified = raw.match(/^(.+?)(?:,\s*|\s+)([a-z]{2})$/i);
+    const state = qualified && states.has(qualified[2].toUpperCase()) ? qualified[2].toUpperCase() : null;
+    const q = (state ? qualified[1].trim() : raw).toLowerCase();
+    if (q.length < 2) { message.text(cityHint); return []; }
+    const scope = state ? [state] : filters.states;
+    const matchingSystems = rows.filter(d => (!filters.sizes.length || filters.sizes.includes(d.size_class))
+      && (d.name.toLowerCase().includes(q) || d.pwsid.toLowerCase().includes(q)));
+    let systems = scope.length ? matchingSystems.filter(d => scope.includes(d.state)) : matchingSystems;
+    let places = map.findPlaces(q, scope);
+    const expand = !state && scope.length && !systems.length && !places.length;
+    if (expand) {
+      systems = matchingSystems;
+      places = map.findPlaces(q, []);
+    }
+    function rank(d) {
+      if (d.pwsid?.toLowerCase() === q) return 4;
+      if (d.fullname && [d.name, d.fullname].some(n => n.toLowerCase() === q)) return 3;
+      if (d.name.toLowerCase() === q) return 2;
+      return d.name.toLowerCase().startsWith(q) ? 1 : 0;
+    }
+    const compare = (a,b) => rank(b) - rank(a) || a.name.localeCompare(b.name) || a.state.localeCompare(b.state);
+    const choices = [...places, ...systems.sort(compare).slice(0,10)].sort(compare);
+    results.selectAll('li').data(choices).join('li').append('button').attr('type','button')
+      .text(d => d.pwsid ? `${d.name} — ${d.state} · ${d.pwsid}` : `${d.fullname} — ${d.county}, ${d.state} · Municipality`)
+      .on('click', (event,d) => choose(d));
+    if (!choices.length) message.text('No matching places or systems. Try another name or state.');
+    else message.text(expand ? 'Showing matches in other states. Choose a result to zoom there.' : 'Choose a result to zoom the map.');
+    // Only submit directly when the best exact match is unique, or just one result exists.
+    const best = choices.filter(d => rank(d) >= 2 && rank(d) === rank(choices[0]));
+    return best.length ? best : choices;
   }
   async function showDetails(system){
     const version=++detailVersion,host=d3.select('#system-records'); host.text('');
@@ -71,20 +88,27 @@ function systemSearch(map){
   function chart(selector){
     const root=d3.select(selector);root.append('label').attr('for','system-query').text('Municipality, system name or PWSID');
     input=root.append('input').attr('id','system-query').attr('type','search').attr('autocomplete','off').attr('placeholder','Example: Brook Park or MN1580017').attr('aria-describedby','search-message');
-    message=root.append('p').attr('id','search-message').attr('role','status').attr('class','status').text('Enter at least two characters. Search by system name or PWSID.');
-    results=root.append('ul').attr('class','search-results').attr('aria-label','Matching water systems');
-    input.on('focus',()=>loadSystems().catch(()=>{})).on('input',()=>{clearTimeout(timer);timer=setTimeout(()=>loadSystems().then(render).catch(()=>{}),120);});
+    message=root.append('p').attr('id','search-message').attr('role','status').attr('class','status').text(cityHint);
+    results=root.append('ul').attr('class','search-results').attr('aria-label','Matching municipalities and water systems');
+    input.on('input', render).on('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== 'ArrowDown') return;
+      event.preventDefault();
+      const matches = render();
+      if (event.key === 'Enter' && matches.length === 1) choose(matches[0]);
+      else if (matches.length) {
+        message.text('Choose the intended place or system. The state and county distinguish similar results.');
+        results.select('button').node().focus();
+      }
+    });
     dispatcher.on('selectionUpdated.search', f => {
       filters = f;
       if (f.pwsid) {
         if (!selectedSystem || selectedSystem.pwsid !== f.pwsid) {
-          loadSystems().then(() => {
-            selectedSystem = rows.find(r => r.pwsid === f.pwsid);
-            if (selectedSystem) {
-              input.property('value', selectedSystem.name);
-              showDetails(selectedSystem);
-            }
-          }).catch(() => {});
+          selectedSystem = rows.find(r => r.pwsid === f.pwsid);
+          if (selectedSystem) {
+            input.property('value', selectedSystem.name);
+            showDetails(selectedSystem);
+          }
         } else {
           showDetails(selectedSystem);
         }

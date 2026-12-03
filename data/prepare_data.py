@@ -76,9 +76,8 @@ SIZE_LABELS = {
 }
 
 
-def write_counties(systems, geo_path, out):
+def write_counties(systems, geo, out):
     """Count systems per county. A system that serves several counties counts once in each."""
-    geo = pd.read_csv(geo_path, dtype=str)
     geo = geo[(geo["AREA_TYPE_CODE"] == "CN") & geo["ANSI_ENTITY_CODE"].notna()]
     geo = geo.merge(systems[["PWSID", "State", "health", "any"]], on="PWSID")
     geo = geo[geo["State"].isin(STATE_FIPS)]
@@ -156,8 +155,16 @@ def main(src, out, geo_path=None):
 
     # ---- counties.csv (optional) ------------------------------------------------------------
     n_counties, county_of = 0, pd.Series(dtype=str)
+    systems["city_served"] = ""
     if geo_path:
-        n_counties, county_of = write_counties(systems, geo_path, out)
+        geo = pd.read_csv(geo_path, dtype=str)
+        n_counties, county_of = write_counties(systems, geo, out)
+        cities = geo.loc[geo["AREA_TYPE_CODE"] == "CT", ["PWSID", "STATE_SERVED", "CITY_SERVED"]].dropna().copy()
+        cities["CITY_SERVED"] = cities["CITY_SERVED"].str.strip().str.upper()
+        cities = cities[cities["CITY_SERVED"] != ""].drop_duplicates()
+        single = cities[~cities["PWSID"].duplicated(keep=False)]
+        systems = systems.merge(single, left_on=["PWSID", "State"], right_on=["PWSID", "STATE_SERVED"], how="left")
+        systems["city_served"] = systems["CITY_SERVED"].fillna("")
     systems["county_fips"] = systems["PWSID"].map(county_of)
 
     # ---- systems.csv (search index) ---------------------------------------------------------
@@ -166,7 +173,7 @@ def main(src, out, geo_path=None):
         "Population Served": "population_served", "Primary Source": "primary_source",
         "Violations 2021 to 2025": "violations", "Health Based Violations 2021 to 2025": "health_based_violations",
     })[["pwsid", "name", "state", "size_class", "population_served", "primary_source",
-        "violations", "health_based_violations", "county_fips"]].to_csv(os.path.join(out, "systems.csv"), index=False)
+        "violations", "health_based_violations", "county_fips", "city_served"]].to_csv(os.path.join(out, "systems.csv"), index=False)
 
     # ---- violations/<ST>.csv ----------------------------------------------------------------
     keep = v.rename(columns={

@@ -54,7 +54,7 @@ state, size_class, systems, systems_health_based
 state, size_class, quarter (`YYYY-Qn`, quarter the violation began), violation_type, violations
 
 #### `systems.csv` — search index (49,342 rows)
-pwsid, name, state, size_class, population_served, primary_source, violations, health_based_violations, county_fips (first county the system lists)
+pwsid, name, state, size_class, population_served, primary_source, violations, health_based_violations, county_fips (first county the system lists), city_served (the sole in-state city reported in EPA geographic-area CT records, blank otherwise)
 
 #### `violations/<ST>.csv` — one file per state, loaded only when a system is selected
 pwsid, violation_id, violation_type, category, begin, end, status, rule_code, contaminant_code
