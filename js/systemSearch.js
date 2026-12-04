@@ -3,6 +3,24 @@ function systemSearch(map){
   const rows = map.systemsData();
   let dispatcher, input, results, message, filters={states:[],sizes:[]}, detailVersion=0, selectedSystem;
   const stateFiles=new Map();
+  let detachTimeline;
+  function clearTimeline() {
+    if (detachTimeline) detachTimeline();
+    detachTimeline = null;
+  }
+  function stateRecords(state) {
+    if (!stateFiles.has(state)) {
+      const request = d3.csv(`data/violations/${encodeURIComponent(state)}.csv`).then(records => {
+        const groups = d3.group(records, row => row.pwsid);
+        for (const group of groups.values()) {
+          group.sort((a,b) => b.begin.localeCompare(a.begin) || a.violation_id.localeCompare(b.violation_id));
+        }
+        return groups;
+      }).catch(error => { stateFiles.delete(state); throw error; });
+      stateFiles.set(state, request);
+    }
+    return stateFiles.get(state);
+  }
   const states = new Set(rows.map(row => row.state));
   const cityHint = 'Type at least two characters. Add a state to narrow the results.';
 
@@ -51,13 +69,13 @@ function systemSearch(map){
     return best.length ? best : choices;
   }
   async function showDetails(system){
+    clearTimeline();
     const version=++detailVersion,host=d3.select('#system-records'); host.text('');
     host.append('h3').text(`${system.name} · ${system.state} · ${system.pwsid}`);
     host.append('p').text(`${Number(system.population_served).toLocaleString()} people reported served · ${system.primary_source} · ${Number(system.violations).toLocaleString()} violations beginning 2021–2025`);
     const status=host.append('p').attr('role','status').text('Loading recorded violations…');
     try{
-      if(!stateFiles.has(system.state)) stateFiles.set(system.state,d3.csv(`data/violations/${encodeURIComponent(system.state)}.csv`).catch(e=>{stateFiles.delete(system.state);throw e;}));
-      const allRecords=(await stateFiles.get(system.state)).filter(d=>d.pwsid===system.pwsid).sort((a,b)=>b.begin.localeCompare(a.begin)||a.violation_id.localeCompare(b.violation_id));
+      const allRecords = (await stateRecords(system.state)).get(system.pwsid) || [];
       if(version!==detailVersion)return;
       const records=allRecords.filter(row => {
         const month=Number(row.begin.slice(5,7));
@@ -69,19 +87,42 @@ function systemSearch(map){
       const reversed=records.filter(d=>d.end && d.begin && d.end<d.begin).length;
       if(reversed) host.append('p').text(`${reversed} record(s) have an end date before the begin date in the source. Dates are preserved for review.`);
       let page=0;
-      host.append('p').text('Each row shows a violation ID. A line connects its recorded dates. A dot alone marks a single day or a start with no usable end. Dates and categories appear in the table.');
+      host.append('p').text('Each row shows a violation ID. A line connects its recorded dates. A dot alone marks a single day or a start with no usable end. Select a timeline row or a violation ID to highlight the same record in both views.');
       const timeline=host.append('div').attr('class','timeline');
-      const table=host.append('table').attr('class','records-table');
+      const table=host.append('div').attr('class','record-scroll').attr('role','region')
+        .attr('aria-label','Recorded violations table').attr('tabindex',0).append('table').attr('class','records-table');
       table.append('caption').text('Recorded violations — missing end dates mean no end date is recorded, not a confirmed current hazard.');
       table.append('thead').append('tr').selectAll('th').data(['Began','Ended','Type','Status','Violation ID']).join('th').attr('scope','col').text(d=>d);
       const body=table.append('tbody');
       const controls=host.append('div').attr('class','record-controls');
       const prev=controls.append('button').attr('type','button').text('Previous 25').on('click',()=>{page--;renderPage();});
       const next=controls.append('button').attr('type','button').text('Next 25').on('click',()=>{page++;renderPage();});
-      function renderPage(){const start=page*25;status.text(`Showing ${start+1}–${Math.min(start+25,records.length)} of ${records.length} recorded violations.`);
-        systemTimeline(timeline,records.slice(start,start+25));
-        body.selectAll('tr').data(records.slice(start,start+25)).join('tr').selectAll('td').data(d=>[d.begin||'Not recorded',d.end||'Not recorded',d.violation_type,d.status||'Not recorded',d.violation_id]).join('td').text(d=>d);
-        prev.property('disabled',page===0);next.property('disabled',start+25>=records.length);}
+      let activeId = null;
+      function selectRecord(id) {
+        activeId = id === activeId ? null : id;
+        timeline.selectAll('.interval').attr('aria-pressed', d => d.row.violation_id === activeId);
+        body.selectAll('tr').classed('record-active', d => d.violation_id === activeId);
+        body.selectAll('.record-id').attr('aria-pressed', d => d.violation_id === activeId);
+      }
+      function renderPage(){
+        const start = page * 25;
+        const visible = records.slice(start,start+25);
+        activeId = null;
+        status.text(`Showing ${start+1}–${start+visible.length} of ${records.length} recorded violations.`);
+        clearTimeline();
+        detachTimeline = systemTimeline(timeline, visible, selectRecord);
+        const rows = body.selectAll('tr').data(visible, d=>d.violation_id).join('tr').classed('record-active',false);
+        rows.each(function(row) {
+          const cells = d3.select(this).selectAll('td').data([row.begin||'Not recorded',row.end||'Not recorded',
+            row.violation_type,row.status||'Not recorded',row.violation_id]).join('td');
+          cells.filter((_,i)=>i<4).text(value=>value);
+          cells.filter((_,i)=>i===4).selectAll('button').data([row]).join('button').attr('type','button')
+            .attr('class','record-id').attr('aria-pressed','false').attr('aria-label', d=>`Highlight violation ${d.violation_id}`)
+            .text(d=>d.violation_id).on('click',(_,d)=>selectRecord(d.violation_id));
+        });
+        prev.property('disabled',page===0);
+        next.property('disabled',start+visible.length>=records.length);
+      }
       renderPage();
     }catch(error){if(version===detailVersion){status.text('The violation records could not load. Choose the system again to retry.');}}
   }
@@ -90,7 +131,25 @@ function systemSearch(map){
     input=root.append('input').attr('id','system-query').attr('type','search').attr('autocomplete','off').attr('placeholder','Example: Brook Park or MN1580017').attr('aria-describedby','search-message');
     message=root.append('p').attr('id','search-message').attr('role','status').attr('class','status').text(cityHint);
     results=root.append('ul').attr('class','search-results').attr('aria-label','Matching municipalities and water systems');
+    function dismiss(event) {
+      event.preventDefault();
+      event.stopPropagation();
+      results.selectAll('*').remove();
+      message.text(cityHint);
+      input.node().focus();
+    }
+    results.on('keydown', event => {
+      if (event.key === 'Escape') return dismiss(event);
+      const items = results.selectAll('button').nodes();
+      const index = items.indexOf(event.target);
+      if (index < 0 || !['ArrowDown','ArrowUp','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      if (event.key === 'ArrowUp' && index === 0) return input.node().focus();
+      const next = {ArrowDown:Math.min(index+1,items.length-1), ArrowUp:index-1, Home:0, End:items.length-1};
+      items[next[event.key]].focus();
+    });
     input.on('input', render).on('keydown', event => {
+      if (event.key === 'Escape') return dismiss(event);
       if (event.key !== 'Enter' && event.key !== 'ArrowDown') return;
       event.preventDefault();
       const matches = render();
@@ -119,10 +178,11 @@ function systemSearch(map){
         }
       } else {
         selectedSystem = null;
+        clearTimeline();
         detailVersion++;
         d3.select('#system-records').text('Choose a system to view its recorded violations.');
       }
-      if (rows.length) render();
+      if (!input.property('value') || results.node().childElementCount) render();
     });
     return chart;
   }

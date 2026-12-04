@@ -603,11 +603,11 @@ h1, h2, h3 {
 button:focus-visible,input:focus-visible { outline:2px solid #164e86; outline-offset:2px; }
 
 #size-chart, #quarter-chart { overflow-x:auto; }
-#size-chart .chart-svg { min-width:600px; }
-#quarter-chart .chart-svg { min-width:800px; }
+#size-chart .chart-svg { min-width:0; }
+#quarter-chart .chart-svg { min-width:0; }
 
 #type-chart {max-width:850px;margin:auto;overflow-x:auto}
-#type-chart svg,.timeline svg {min-width:580px}
+#type-chart svg,.timeline svg {min-width:0}
 .timeline {overflow-x:auto}
 .category {cursor:pointer}
 .category:focus-visible {outline:2px solid #164e86}
@@ -713,10 +713,10 @@ article h1 { font:500 32px/1.15 Georgia,serif; margin:1.5em 0 .5em; scroll-margi
 article p { line-height:1.7; }
 .report-byline, figcaption, footer { color:#4c6660; font-size:14px; }
 footer { border-top:1px solid var(--line); padding-top:16px; margin-top:24px; }
-/* Keep lookup and geography visible together on wide screens. */
+/* Keep lookup beside the map and in its own grid row while scrolling. */
 @media screen and (min-width:851px) {
   .panel-map { grid-column:span 8; }
-  #find { grid-column:span 4; align-self:start; position:sticky; top:12px; }
+  #find { grid-column:span 4; align-self:start; }
   #history { grid-column:1 / -1; }
 }
 #find, #explore, #history { border-top:3px solid var(--sea); }
@@ -751,7 +751,7 @@ article video { display:block; background:#113e42; }
  .cover-inner { display:block; padding:22px 0; }
  .inventory { display:flex; flex-wrap:wrap; gap:18px; margin-top:18px; padding:0; border:0; }
  .inventory div { flex-direction:column-reverse; gap:0; padding:0; border:0; } .inventory dd {font-size:19px;} .inventory dt {font-size:10px;}
- #size-chart .chart-svg,#type-chart svg {min-width:560px;}
+
  .map-container-relative:has(.muni-sidebar.visible) { display:flex; flex-direction:column; }
  .map-container-relative .muni-sidebar.visible { position:static; width:100%; max-width:100%; max-height:none; transform:none; }
  .muni-sidebar.visible .muni-sidebar-inner { max-height:none; }
@@ -780,7 +780,7 @@ article video { display:block; background:#113e42; }
 .state-map .semantic-counties .state { pointer-events:none; }
 
 @media print {
-  .walkthrough-figures { display:block; break-before:page; }
+  .walkthrough-figures { display:block; }
   .walkthrough-figures figure { padding:4pt; margin:0 0 7pt; }
   .walkthrough-figures img { max-height:2.2in; object-fit:contain; }
   .walkthrough-figures figure:first-child img { max-height:3in; }
@@ -791,3 +791,49 @@ article video { display:block; background:#113e42; }
 @media print { .lookup-example,.report-nav,#map-progress { display:none; } .demo-links {font-size:9pt;} }
 
 .vis-tooltip { box-sizing:border-box; max-width:min(360px,calc(100vw - 12px)); }
+
+/* Chart dimensions follow the panel; legends and filters wrap at text boundaries. */
+.quarter-legend { display:flex; flex-wrap:wrap; gap:4px 18px; padding:0; margin:10px 0 0; list-style:none; font-size:13px; color:var(--ink); }
+.quarter-legend li { display:inline-flex; align-items:center; gap:6px; }
+.quarter-legend li span:first-child { width:.8em; height:.8em; border-radius:2px; }
+.brush-track { fill:#e2eeeb; }
+.quarter-brush .selection { fill:#167e78; stroke:#0c6261; }
+#quarter-controls { gap:8px 16px; margin:12px 0; }
+#quarter-controls label { display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:600; }
+#quarter-controls select { min-height:36px; border:1px solid #9bb6b0; border-radius:4px; background:#fff; color:var(--ink); font:inherit; padding:4px 8px; }
+#filter-chips button { display:inline-flex; align-items:center; gap:7px; background:#ebf4f0; border:1px solid #adc9bd; border-radius:20px; padding:4px 10px; color:var(--ink); font:inherit; font-size:13px; cursor:pointer; }
+#filter-chips button::after { content:"×"; font-size:16px; }
+#quarter-summary { border-left:3px solid #318277; background:#f1f6f3; padding:8px 12px; color:var(--ink); font-variant-numeric:tabular-nums; }
+#quarter-summary strong { font-weight:700; }
+.chart-svg .tick text { font-size:11px; }
+@media (max-width:580px) {
+  #quarter-controls select { min-height:42px; }
+  #map-reset, .search-results button, #brook-park-example { min-height:42px; }
+  .quarter-legend { gap:5px 12px; font-size:12px; }
+}
+
+.record-scroll { overflow-x:auto; overscroll-behavior-x:contain; }
+.record-scroll:focus-visible { outline:2px solid var(--sea); outline-offset:-2px; }
+.records-table tbody tr:nth-child(even) { background:#f6f9f7; }
+.records-table td:first-child,.records-table td:nth-child(2) { white-space:nowrap; font-variant-numeric:tabular-nums; }
+@media print { .record-scroll { overflow:visible; } }
+
+.quarter-peak line { stroke:#435653; stroke-width:1; stroke-dasharray:3 3; }
+.quarter-peak circle { fill:#fff; stroke:#344e4c; stroke-width:1.5; }
+.quarter-peak text { fill:var(--ink); font-size:11px; font-weight:650; }
+
+.interval { cursor:pointer; }
+.interval-hit { fill:transparent; }
+.interval:is(:hover,:focus-visible,[aria-pressed="true"]) .interval-hit { fill:#e0f0e9; }
+.interval[aria-pressed="true"] text,.record-id[aria-pressed="true"] { font-weight:700; }
+.records-table tr.record-active td { background:#e0f0e9; }
+.record-id { border:0; background:transparent; color:var(--sea); text-decoration:underline; text-underline-offset:3px; padding:3px; font:inherit; cursor:pointer; }
+@media print { .records-table .record-id { display:inline!important; padding:0; color:inherit; text-decoration:none; } }
+
+.cover-byline { margin:0 0 18px; color:#d8e9e2; font-size:13px; line-height:1.5; }
+@media print {
+  .cover-byline { color:var(--ink); font-size:9pt; margin:5pt 0; }
+  #size-chart svg { max-height:2.05in; }
+  #type-chart svg { max-height:1.25in; }
+  #quarter-chart svg { max-height:2.45in; }
+}

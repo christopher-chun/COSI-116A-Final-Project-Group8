@@ -180,32 +180,50 @@ function stateMap() {
     const g = area.append("g").attr("clip-path", `url(#${clipId})`).append("g");
 
     // 1. County polygon layer (Tier 2)
-    const countyPaths = g.append("g").attr("class", "counties")
-      .selectAll("path")
-      .data(counties)
-      .join("path")
-      .attr("data-fips", d => d.id)
-      .attr("role", "button")
-      .attr("aria-label", d => d.properties.name + " County")
-      .on("keydown", (event, d) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectCounty(d); } })
-      .attr("d", path)
-      .attr("fill", d => d.data ? color(d.data.pct_health_based) : noData)
-      .on("mouseenter", (event, d) => {
-        if (!selectedCounty) showTooltip(event, countyTooltip(d));
-      })
-      .on("mousemove", event => moveTooltip(event))
-      .on("mouseleave", hideTooltip)
-      .on("click", (event, d) => {
-        event.stopPropagation();
-        hideTooltip();
-        if (event.shiftKey || event.metaKey) {
-          const st = byFips.get(d.state);
-          if (st) toggle(st.state, true);
-          return;
-        }
-        // Drill down into this county!
-        selectCounty(d);
-      });
+    const countyLayer = g.append("g").attr("class", "counties");
+    const pathCache = new Map();
+    const countiesByState = d3.group(counties, county => county.state);
+    const stateBounds = states.map(feature => ({id:feature.id, bounds:path.bounds(feature)}));
+    let countyScope;
+    let countyPaths = countyLayer.selectAll("path");
+
+    function countyPath(feature) {
+      if (!pathCache.has(feature.id)) pathCache.set(feature.id, path(feature));
+      return pathCache.get(feature.id);
+    }
+
+    function drawCountyScope(stateIds) {
+      // Only change the DOM when crossing a zoom tier or changing states.
+      const scope = stateIds.join(",");
+      if (scope === countyScope) return;
+      countyScope = scope;
+      const visible = stateIds.flatMap(id => countiesByState.get(id) || []);
+      countyPaths = countyLayer.selectAll("path").data(visible, d => d.id).join(
+        enter => enter.append("path")
+          .attr("data-fips", d => d.id)
+          .attr("role", "button")
+          .attr("aria-label", d => d.properties.name + " County")
+          .on("keydown", (event, d) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectCounty(d); } })
+          .attr("d", countyPath)
+          .attr("fill", d => d.data ? color(d.data.pct_health_based) : noData)
+          .on("mouseenter focus", (event, d) => {
+            if (!selectedCounty) showTooltip(event, countyTooltip(d));
+          })
+          .on("mousemove", event => moveTooltip(event))
+          .on("mouseleave blur", hideTooltip)
+          .on("click", (event, d) => {
+            event.stopPropagation();
+            hideTooltip();
+            if (event.shiftKey || event.metaKey) {
+              const st = byFips.get(d.state);
+              if (st) toggle(st.state, true);
+              return;
+            }
+            // Drill down into this county!
+            selectCounty(d);
+          })
+      ).classed("visible", true).attr("tabindex", 0);
+    }
 
     // 2. Municipal boundary layer (Tier 3)
     const muniGroup = g.append("g").attr("class", "municipalities");
@@ -220,8 +238,6 @@ function stateMap() {
       .attr("data-state", d => d.data.state)
       .attr("data-fips", d => d.id)
       .attr("role", "button")
-      .attr("aria-label", d => d.properties.name + " County")
-      .on("keydown", (event, d) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectCounty(d); } })
       .attr("d", path)
       .attr("fill", d => color(d.data.pct_health_based))
       .attr("tabindex", 0)
@@ -273,7 +289,7 @@ function stateMap() {
       .on("zoom", ({ transform }) => {
         g.attr("transform", transform);
         const k = transform.k;
-        labels.style("font-size", `${12 / k}px`).attr("transform", d => `translate(${labelPoint(d)})`);
+        labels.style("font-size", `${12 / k}px`);
         attacks.attr("transform", `scale(${1 / k})`);
 
         // Update zoom badge
@@ -287,7 +303,10 @@ function stateMap() {
         // When zooming in without an explicit state click (k >= 2.5), reveal counties!
         g.classed("semantic-counties", selected.size === 0 && k >= 2.5);
         if (selected.size === 0) {
-          countyPaths.classed("visible", k >= 2.5);
+          const [[x0,y0],[x1,y1]] = [transform.invert([0,0]), transform.invert([width,mapHeight])];
+          const visible = k < 2.5 ? [] : stateBounds.filter(({bounds:[min,max]}) =>
+            max[0] >= x0 && min[0] <= x1 && max[1] >= y0 && min[1] <= y1);
+          drawCountyScope(visible.map(state => state.id));
           statePaths.classed("dimmed", k >= 2.5);
         }
       });
@@ -448,9 +467,8 @@ function stateMap() {
         .classed("selected", d => selected.has(d.data.state))
         .classed("dimmed", d => any && !selected.has(d.data.state));
       // Counties replace the state fill for the selected states
+      drawCountyScope(states.filter(d => selected.has(d.data.state)).map(d => d.id));
       countyPaths
-        .attr("tabindex", d => selected.has(byFips.get(d.state)?.state) ? 0 : -1)
-        .classed("visible", d => selected.has(byFips.get(d.state)?.state))
         .classed("selected-county", d => selectedCounty && d.id === selectedCounty.id)
         .classed("dimmed", d => selectedCounty && d.id !== selectedCounty.id);
       labels.classed("hidden", d => selected.has(d.data.state));

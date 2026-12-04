@@ -40,7 +40,7 @@
       if (filters.quarters) chips.push({ label: filters.quarters.join(' through '), remove: () => update({ quarters: null }) });
       if (filters.pwsid) chips.push({ label: filters.pwsid, remove: () => update({ pwsid: null }) });
       d3.select('#filter-chips').selectAll('button').data(chips, d => d.label).join('button')
-        .attr('type', 'button').text(d => 'Remove ' + d.label).on('click', (e, d) => d.remove());
+        .attr('type', 'button').attr('aria-label', d => 'Remove ' + d.label).text(d => d.label).on('click', (e, d) => d.remove());
       d3.select('#map-reset').property('disabled', !chips.length);
     }
 

@@ -5,10 +5,14 @@ from collections import Counter
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
+
+
+REPORT_SECTIONS = ("motivation", "walkthrough", "data-analysis", "task-analysis", "design", "conclusion")
 
 
 class PageLinks(HTMLParser):
@@ -16,19 +20,41 @@ class PageLinks(HTMLParser):
         super().__init__()
         self.ids = set()
         self.references = []
+        self.prose = {section: [] for section in REPORT_SECTIONS}
+        self.section = None
+        self.in_paragraph = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "h1":
+            self.section = attrs.get("id")
+        if tag == "p":
+            self.in_paragraph = True
         if attrs.get("id"):
             if attrs["id"] in self.ids:
                 raise ValueError(f"Duplicate HTML id: {attrs['id']}")
             self.ids.add(attrs["id"])
         self.references.extend(attrs[key] for key in ("href", "src", "poster") if attrs.get(key))
 
+    def handle_data(self, data):
+        if self.in_paragraph and self.section in self.prose:
+            self.prose[self.section].append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "p":
+            self.in_paragraph = False
+            if self.section in self.prose:
+                self.prose[self.section].append(" ")
+
 
 def check_page():
     page = PageLinks()
     page.feed((ROOT / "index.html").read_text())
+    for section, paragraphs in page.prose.items():
+        words = len(re.findall(r"\b[\w]+(?:[’'-][\w]+)*\b", "".join(paragraphs)))
+        if words < 200:
+            raise ValueError(f"Report section {section} has {words} prose words; expected at least 200")
+        print(f"{section}: {words} prose words")
     for reference in page.references:
         link = urlsplit(reference)
         if link.scheme or link.netloc:

@@ -16,13 +16,34 @@ From the repository root, run `python3 -m http.server 8000` and open [localhost:
 | [JavaScript](js/README.md) | D3 charts, geographic navigation, search and shared selections |
 | [Data](data/README.md) | EPA cleaning and aggregation scripts, source notes and geography versions |
 | [Presentation materials](files/README.md) | Three-minute narrated demo, clean master and downloadable slide deck |
+| [Images](images/README.md) | Original Tableau sketch, current dashboard screenshots and video poster |
+| [Libraries](lib/README.md) and [favicons](favicons/README.md) | Vendored browser libraries, licenses and site icons |
+| `scripts/` | Release integrity and browser interaction checks |
 
 ## Read the views
 
 The map and size chart measure the share of systems with at least one health-based violation over the full five years. The category and quarter charts count individual records. Select Health-based and set Through to 2021-Q4 to see 6,738 national starts in 2021. Reset and search for Brook Park (MN1580017) to examine seven individual records. The site includes a walkthrough, design sketches, limitations, credits and the embedded demo.
 
+## Report and evidence
+
+The [project report](https://raw.githack.com/christopher-chun/COSI-116A-Final-Project-Group8/main/index.html#report) has six sections. Motivation and Task Analysis connect the interview to the questions a resident or reporter can answer. Visualization Explanation walks through the county and municipal views, the quarter brush and seven linked system records. Data Analysis explains the extract and aggregation. Design Process compares the original Tableau sketch with the D3 interface. Conclusion summarizes the findings and limits. The acknowledgments identify the data, libraries, visual assets and AI assistance.
+
 COSI 116A, Fall 2026, Brandeis University. Project Team 8: Adam Gould, Chris Chun, Miles Laker and Saviah Shabazz. Source and AI assistance credits appear in the website acknowledgments.
 
 ## Verify a release
 
-Run `python3 scripts/check_release.py` from the repository root. It checks local page links and assets, loads each state boundary pack, and reconciles individual violation records with the system and quarterly totals. To check the interface in Chrome or Firefox, choose **Explore Brook Park** for the seven-record example, reset the filters, then select **Health-based** and the four quarters of 2021. Both the drag brush and the quarter menus update the selection.
+Run `python3 scripts/check_release.py` from the repository root. It checks the required 200 words of prose in each of the six report sections, verifies local page links and assets, loads each state boundary pack, and reconciles individual violation records with the system and quarterly totals. To check the interface in Chrome or Firefox, choose **Explore Brook Park** for the seven-record example, reset the filters, then select **Health-based** and the four quarters of 2021. Both the drag brush and the quarter menus update the selection.
+
+### Browser checks
+
+With the local server running, use Node.js 22 or newer and Playwright for the optional browser checks. These commands install the test tools in a temporary directory. They do not change the dashboard’s runtime dependencies.
+
+```sh
+qa_dir="$(mktemp -d)"
+npm install --prefix "$qa_dir" playwright
+"$qa_dir/node_modules/.bin/playwright" install chromium firefox
+NODE_PATH="$qa_dir/node_modules" node scripts/check_dashboard.cjs chromium
+NODE_PATH="$qa_dir/node_modules" node scripts/check_dashboard.cjs firefox
+```
+
+Set `DASHBOARD_URL` to test another server. To use an installed Chrome binary, set `BROWSER_EXECUTABLE` to its absolute path and use the `chromium` argument. The test exercises the actual brush and keyboard controls, preserves a selected interval across viewport widths from 320 to 1280 pixels, checks city zoom and seven Brook Park records, links a table ID to its timeline mark, and verifies reset and browser errors.

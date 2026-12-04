@@ -20,6 +20,20 @@ const BTT = (() => {
       .forEach(d=>{const row=groups.get(d.quarter); if(row && types.includes(d.violation_type)) row[d.violation_type]+=+d.violations;});
     return Array.from(groups.values());
   }
+  function watchWidth(node, layout) {
+    let lastWidth = 0;
+    function measure() {
+      const width = Math.floor(node.getBoundingClientRect().width);
+      if (width > 0 && width !== lastWidth) {
+        lastWidth = width;
+        layout(width);
+      }
+    }
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }
   function tip(event, text) {
     const box=event.currentTarget.getBoundingClientRect();
     d3.select('body').selectAll('.chart-tooltip').data([null]).join('div')
@@ -28,5 +42,5 @@ const BTT = (() => {
       .style('top',`${(event.pageY || box.top+scrollY)+18}px`);
   }
   function hideTip(){d3.selectAll('.chart-tooltip').property('hidden',true).style('opacity',0);}
-  return {sizes,types,colors,quarters,blue,stateMatch,sizeSummary,quarterSummary,tip,hideTip};
+  return {sizes,types,colors,quarters,blue,stateMatch,sizeSummary,quarterSummary,watchWidth,tip,hideTip};
 })();
