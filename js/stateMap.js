@@ -13,7 +13,7 @@
 //   shift/cmd-click a state  -> add or remove it from the selection (zooms to fit all selected)
 //   click a county           -> zoom to county bounding box and render municipal level
 //   click a municipality     -> open Google Maps / Yelp style left sidebar with drinking water details
-//   scroll / double click    -> zoom in/out with semantic levels (states -> counties -> municipalities)
+//   Ctrl+wheel / pinch       -> zoom the map; a plain wheel or one-finger swipe scrolls the page
 //   zoom buttons (+ / - / ⟲) -> 1-click zoom navigation
 //   breadcrumbs (US > State > County > Muni) -> 1-click navigation back up the hierarchy
 //   click empty space / Esc  -> navigate back one level
@@ -283,6 +283,12 @@ function stateMap() {
     // ---- Zoom with Semantic Levels (States -> Counties -> Municipalities) -------------------
     const maxCityZoom = 1024;
     const zoom = d3.zoom()
+      .filter(event => {
+        // Trackpads report a pinch as a wheel event with Ctrl pressed.
+        if (event.type === "wheel") return event.ctrlKey;
+        if (event.type === "touchstart") return event.touches.length >= 2;
+        return !event.ctrlKey && !event.button;
+      })
       .scaleExtent([1, maxCityZoom])
       .extent([[0, 0], [width, mapHeight]])
       .translateExtent([[0, 0], [width, mapHeight]])
@@ -1089,7 +1095,6 @@ function stateMap() {
         clearCounty();
         d3.select("#selection-status").text(`No county or municipal boundary is available for ${target.name}.`);
       }
-      document.querySelector("#explore").scrollIntoView({ block: "start" });
     };
 
     // Lets other views select states on the map without echoing

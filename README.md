@@ -46,4 +46,4 @@ NODE_PATH="$qa_dir/node_modules" node scripts/check_dashboard.cjs chromium
 NODE_PATH="$qa_dir/node_modules" node scripts/check_dashboard.cjs firefox
 ```
 
-Set `DASHBOARD_URL` to test another server. To use an installed Chrome binary, set `BROWSER_EXECUTABLE` to its absolute path and use the `chromium` argument. The test exercises the actual brush and keyboard controls, preserves a selected interval across viewport widths from 320 to 1280 pixels, checks city zoom and seven Brook Park records, links a table ID to its timeline mark, and verifies reset and browser errors.
+Set `DASHBOARD_URL` to test another server. To use an installed Chrome binary, set `BROWSER_EXECUTABLE` to its absolute path and use the `chromium` argument. The test exercises the actual brush and keyboard controls, preserves a selected interval across viewport widths from 320 to 1280 pixels, checks city zoom and seven Brook Park records, links a table ID to its timeline mark, and verifies reset and browser errors. It also checks that expanded search results stay above the history at five screen widths, and exercises vertical scrolling and pagination on a system with more than 50 records.

@@ -32,6 +32,9 @@ function systemSearch(map){
     message.text(target.pwsid ? `Selected ${target.name} (${target.pwsid}). Records are shown below.`
       : `Selected ${target.fullname}, ${target.state}.`);
     map.locateResult(target);
+    // A utility has two destinations. Keep the lookup in place until the reader chooses one.
+    if (target.pwsid) input.node().focus({preventScroll:true});
+    else document.querySelector('#explore').scrollIntoView({block:'start'});
   }
 
   function render(){
@@ -91,12 +94,18 @@ function systemSearch(map){
       const timeline=host.append('div').attr('class','timeline');
       const table=host.append('div').attr('class','record-scroll').attr('role','region')
         .attr('aria-label','Recorded violations table').attr('tabindex',0).append('table').attr('class','records-table');
-      table.append('caption').text('Recorded violations — missing end dates mean no end date is recorded, not a confirmed current hazard.');
+      const caption = table.append('caption').attr('tabindex', -1).text('Recorded violations — missing end dates mean no end date is recorded, not a confirmed current hazard.');
       table.append('thead').append('tr').selectAll('th').data(['Began','Ended','Type','Status','Violation ID']).join('th').attr('scope','col').text(d=>d);
       const body=table.append('tbody');
       const controls=host.append('div').attr('class','record-controls');
-      const prev=controls.append('button').attr('type','button').text('Previous 25').on('click',()=>{page--;renderPage();});
-      const next=controls.append('button').attr('type','button').text('Next 25').on('click',()=>{page++;renderPage();});
+      const prev=controls.append('button').attr('type','button').text('Previous 25').on('click',()=>changePage(-1));
+      const next=controls.append('button').attr('type','button').text('Next 25').on('click',()=>changePage(1));
+      function changePage(delta) {
+        page += delta;
+        renderPage();
+        caption.node().focus({preventScroll:true});
+        caption.node().scrollIntoView({block:'start'});
+      }
       let activeId = null;
       function selectRecord(id) {
         activeId = id === activeId ? null : id;
@@ -162,6 +171,8 @@ function systemSearch(map){
     d3.select('#brook-park-example').on('click', () => {
       dispatcher.call('filterChanged', chart, {sizes:[], types:[], quarters:null});
       choose(rows.find(row => row.pwsid === 'MN1580017'));
+      document.getElementById('history').focus({preventScroll:true});
+      document.getElementById('history').scrollIntoView({block:'start'});
     });
     dispatcher.on('selectionUpdated.search', f => {
       filters = f;

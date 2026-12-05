@@ -42,7 +42,7 @@
   <div class="vis-holder">
     <div class="dashboard">
       <section id="explore" class="panel panel-map">
-        <h2>Explore by location</h2><p class="guide">Choose a state to see its counties. Hover over a county for system IDs, or select it to explore municipalities.</p>
+        <h2>Explore by location</h2><p class="guide">Choose a state to see its counties. Select a county to explore its municipalities. Use the + and − buttons, pinch, or hold Ctrl while scrolling to zoom the map.</p>
 
         <!-- Breadcrumb Navigation for 3-Tier Drilldown -->
         <div id="map-breadcrumbs" class="map-breadcrumbs">
@@ -139,15 +139,18 @@
       </section>
 
       <section id="find" class="panel panel-search panel-wide">
-        <h2>Find a city or water system</h2>
-        <p class="guide">Use a name from your water bill or enter a city and state to zoom to its map.</p><div id="system-search"></div>
+        <div class="lookup-fields">
+          <h2>Find a city or water system</h2>
+          <p class="guide">Enter a city and state, a utility name from your water bill, or a public water system ID.</p>
+          <div id="system-search"></div>
+          <p class="search-tip" hidden><a href="#history">View system history</a> · <a href="#explore">View on map</a></p>
+        </div>
         <div class="lookup-example"><h3>Follow a real record</h3><p>Brook Park, Minnesota, has seven violation records in this extract. Open its history to see the dates and IDs.</p><button type="button" id="brook-park-example">Explore Brook Park <span aria-hidden="true">→</span></button></div>
-        <p class="search-tip" hidden><a href="#history">Go to the selected system’s history ↓</a></p>
       </section>
 
-      <section id="history" class="panel panel-wide">
+      <section id="history" tabindex="-1" class="panel panel-wide">
         <h2>One system's violation history</h2>
-        <div id="system-records" aria-live="polite">Choose a system to view its recorded violations.</div><p class="status">The timeline and table share type and quarter filters. Use the page buttons for systems with more than 25 matching records.</p>
+        <div id="system-records">Choose a system to view its recorded violations.</div><p class="status">The timeline and table share type and quarter filters. Use the page buttons for systems with more than 25 matching records.</p>
       </section>
 
       <section id="compare" class="panel metric-panel">
@@ -197,8 +200,8 @@
     <h1 id="walkthrough">Visualization explanation</h1>
 <p>Start with the national map. Blue shading gives the percentage of community water systems in a state with at least one health-based violation beginning during the study period. Hover or focus a state to see the counts behind its color. Select Minnesota to zoom to counties and update the other views. Hover over a county to preview public water system IDs. Click a county to open its directory and draw municipal boundaries, then select a place to inspect the sidebar. The municipal key distinguishes health-based records, other records, zero recorded violations and places without a matching utility. The county directory remains available for a broader lookup. Use the breadcrumbs to return to a wider view. Counties use the same color thresholds. A utility can serve more than one county, so adding the county labels together can count a system twice.</p>
 <p>Clear the state selection to compare population groups nationwide. A size bar measures a percentage of systems. Selecting the bar filters the other counts and the search results. Category bars and quarterly stacks count individual violations, so a utility with several records can appear several times. Purple identifies health-based records, teal identifies monitoring and reporting, and gray collects other categories. Select Health-based and use the quarter menus to choose 2021-Q1 through 2021-Q4. The corresponding total is 6,738. Dragging across the strip beneath the time chart selects the same interval. The peak label follows the active categories and quarter range. Using the start quarter gives every violation exactly one place on the time axis.</p>
-<p>Reset the controls and search for Brook Park, Minnesota, using MN1580017. The seven matching records appear in the system history beneath the search box. Lines show intervals with usable endpoints. Dots preserve known start dates when the duration is indeterminate or the recorded interval is a single day. Select a violation ID in the table to highlight its timeline row, or select the timeline row to highlight its dates in the table. This makes it possible to check why a particular record appears as a dot.</p>
-<div class="walkthrough-figures"><figure><img width="762" height="528" src="images/municipality-final.png" alt="Brook Park city boundary and municipality panel inside Pine County, Minnesota."><figcaption>The municipal view inside Pine County. Choose a system ID in the side panel to open its record history.</figcaption></figure>
+<p>Reset the controls and search for Brook Park, Minnesota, using MN1580017. The lookup stays in place and the map zooms to the match. Choose View system history to read all seven records, or View on map to inspect the municipality. Lines show intervals with usable endpoints. Dots preserve known start dates when the duration is indeterminate or the recorded interval is a single day. Select a violation ID in the table to highlight its timeline row, or select the timeline row to highlight its dates in the table. This makes it possible to check why a particular record appears as a dot.</p>
+<div class="walkthrough-figures"><figure><img width="902" height="625" src="images/municipality-final.png" alt="Brook Park city boundary and municipality panel inside Pine County, Minnesota."><figcaption>The municipal view inside Pine County. Choose a system ID in the side panel to open its record history.</figcaption></figure>
 <figure><img width="780" height="234" src="images/history-final.png" alt="Seven EPA records for Brook Park, with the selected violation highlighted."><figcaption>The highlighted timeline entry matches the violation ID selected in Brook Park’s table. Select another entry to compare its dates.</figcaption></figure>
 <figure><img width="1166" height="387" src="images/quarter-final.png" alt="National health-based violation starts. The highlight selects all four quarters of 2021."><figcaption>National health-based violation starts. The highlight selects all four quarters of 2021.</figcaption></figure></div><p><a href="https://docs.google.com/presentation/d/116qOVKztpT0jfErWBtoGb0DlU5cZTUAiktDJlYn84zE/edit">View the in-class presentation (Brandeis)</a> · <a href="files/presentation.pdf">Download the slide PDF</a></p><h1 id="data-analysis">Data Analysis</h1>
 <p>Our unit of analysis changes with the question. In the size chart, each active community water system is one observation. In the time chart, each distinct violation is one observation. The EPA’s 2026 third-quarter SDWA snapshot contains 49,342 active community systems in the inventory used here. Their records include 348,448 distinct violations beginning from January 2021 through December 2025. Filtering on the snapshot’s active systems makes this a look back at that group. Systems that closed before the snapshot can be absent.</p>

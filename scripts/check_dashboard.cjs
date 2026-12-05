@@ -2,6 +2,57 @@
 const assert = require('node:assert/strict');
 const { chromium, firefox } = require('playwright');
 
+async function checkLookupScrolling(page) {
+  const input = page.locator('#system-query');
+  await input.fill('Lake');
+  // The open lookup stays between the map and history, even across the desktop breakpoint.
+  for (const width of [1280, 851, 850, 600, 390]) {
+    await page.setViewportSize({width, height:844});
+    const geometry = await page.evaluate(() => {
+      const rect = id => document.getElementById(id).getBoundingClientRect();
+      const lookup = rect('find');
+      const history = rect('history');
+      const mapBottom = rect('explore').bottom;
+      window.scrollBy(0, Math.round(lookup.top + lookup.height / 2));
+      const searchTop = rect('find').top + scrollY;
+      window.scrollBy(0, 250);
+      return {
+        ordered: lookup.top >= mapBottom && lookup.bottom <= history.top,
+        drift: Math.abs(rect('find').top + scrollY - searchTop)
+      };
+    });
+    assert.ok(geometry.ordered, 'The search row must fit between the map and the history');
+    assert.ok(geometry.drift < 2, 'Search must move out of view with the document');
+  }
+  await input.scrollIntoViewIfNeeded();
+  const list = page.locator('.search-results');
+  assert.ok(await list.locator('button').count() > 5);
+  assert.ok(await list.evaluate(node => node.scrollHeight <= node.clientHeight + 1));
+
+  // This system spans multiple 25-record pages in the published EPA snapshot.
+  await input.fill('055294305');
+  await input.press('Enter');
+  await page.waitForFunction(() => document.querySelectorAll('.records-table tbody tr').length === 25);
+  assert.ok(await input.evaluate(node => {
+    const box = node.getBoundingClientRect();
+    return box.top >= 0 && box.bottom <= innerHeight;
+  }), 'Choosing a utility should leave its search controls in view');
+  await page.getByRole('link', {name:'View system history'}).click();
+  const history = page.locator('#system-records');
+  assert.ok(await history.evaluate(node => node.scrollHeight <= node.clientHeight + 1));
+  const timeline = history.locator('.timeline');
+  await timeline.scrollIntoViewIfNeeded();
+  const box = await timeline.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, Math.min(700, box.y + box.height / 2));
+  const before = await page.evaluate(() => scrollY);
+  await page.mouse.wheel(0, 180);
+  await page.waitForFunction(y => scrollY > y + 60, before);
+  await page.getByRole('button', {name:'Next 25'}).click();
+  assert.match(await history.locator('[role=status]').innerText(), /Showing 26–50/);
+  assert.equal(await page.locator('caption:focus').count(), 1);
+  await page.locator('#map-reset').click();
+}
+
 async function check() {
   const name = process.argv[2] || 'chromium';
   const engine = { chromium, firefox }[name];
@@ -69,8 +120,9 @@ async function check() {
     assert.equal(await page.locator('.interval').count(), 7);
     await page.locator('#map-reset').click();
     assert.match(await summary.innerText(), /348,448/);
+    await checkLookupScrolling(page);
     assert.deepEqual(errors, []);
-    console.log(name + ' passed chart resize, quarter brush, keyboard search, city drilldown, system history and reset.');
+    console.log(name + ' passed chart resize, quarter brush, keyboard search, city drilldown, system history, scrolling, pagination and reset.');
   } finally {
     await browser.close();
   }
