@@ -56,7 +56,11 @@
           for (const value of filters[key])
             chips.push({
               label: value,
-              remove: () => update({ [key]: filters[key].filter((x) => x !== value), pwsid: null }),
+              remove: () => {
+                const remaining = filters[key].filter((x) => x !== value);
+                // Category changes narrow the open history just as they do from a bar.
+                update(key === 'types' ? { types: remaining } : { [key]: remaining, pwsid: null });
+              },
             });
         }
         if (filters.quarters)

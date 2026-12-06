@@ -1846,6 +1846,53 @@ AK2220095,3460,Monitoring & reporting,MR,2025-01-01,2026-02-19,Resolved,350,5000
 AK2220135,2033,"Other (public notice, etc.)",Other,2024-10-01,2024-07-18,Resolved,420,7000
 AK2220146,4255,"Other (public notice, etc.)",Other,2024-05-21,2024-12-05,Resolved,410,7500
 AK2220153,1133,"Other (public notice, etc.)",Other,2023-11-16,2024-06-19,Resolved,410,7500
+AK2220154,2588,Monitoring & reporting,MR,2021-06-01,2021-06-30,Resolved,121,0200
+AK2220154,2600,Monitoring & reporting,MR,2021-11-01,2022-01-31,Resolved,220,2950
+AK2220154,2601,Monitoring & reporting,MR,2021-11-01,2022-01-31,Resolved,220,2456
+AK2220154,2603,Monitoring & reporting,MR,2022-01-01,2022-03-31,Resolved,210,0999
+AK2220154,2606,Monitoring & reporting,MR,2022-04-01,2022-04-30,Resolved,121,0200
+AK2220154,2618,Monitoring & reporting,MR,2022-07-01,2022-09-30,Resolved,220,2950
+AK2220154,2607,Monitoring & reporting,MR,2022-07-01,2022-07-31,Resolved,121,0200
+AK2220154,2612,Monitoring & reporting,MR,2022-07-01,2022-09-30,Resolved,220,2456
+AK2220154,2625,Health-based,MCL,2022-10-01,2022-12-31,Resolved,220,2950
+AK2220154,2615,Monitoring & reporting,MR,2022-10-01,2022-10-31,Resolved,121,0200
+AK2220154,2624,Health-based,MCL,2022-10-01,2022-12-31,Resolved,220,2456
+AK2220154,2614,Monitoring & reporting,MR,2022-11-01,2022-11-30,Resolved,121,0200
+AK2220154,2617,Monitoring & reporting,MR,2022-12-01,2022-12-31,Archived,121,0200
+AK2220154,2631,"Other (public notice, etc.)",Other,2022-12-16,2023-02-15,Resolved,410,7500
+AK2220154,2632,Health-based,MCL,2023-01-01,2023-03-31,Resolved,220,2456
+AK2220154,2633,Health-based,MCL,2023-01-01,2023-03-31,Resolved,220,2950
+AK2220154,2627,Monitoring & reporting,MR,2023-01-01,2023-01-31,Resolved,121,0200
+AK2220154,2638,Monitoring & reporting,MR,2023-03-01,2023-03-31,Resolved,121,0200
+AK2220154,2640,Health-based,MCL,2023-04-01,2023-06-30,Resolved,220,2456
+AK2220154,2642,Health-based,MCL,2023-04-01,2023-06-30,Resolved,220,2950
+AK2220154,2641,Health-based,MCL,2023-04-01,2023-06-30,Resolved,220,2456
+AK2220154,2644,Monitoring & reporting,MR,2023-06-01,2023-06-30,Resolved,121,0200
+AK2220154,2649,Health-based,MCL,2023-07-01,2023-09-30,Resolved,220,2950
+AK2220154,2648,Health-based,MCL,2023-07-01,2023-09-30,Resolved,220,2456
+AK2220154,2645,Monitoring & reporting,MR,2023-10-01,2023-10-31,Resolved,121,0200
+AK2220154,2650,Monitoring & reporting,MR,2023-12-01,2023-12-31,Resolved,121,0200
+AK2220154,2652,Monitoring & reporting,MR,2024-03-01,2024-03-31,Resolved,121,0200
+AK2220154,2655,Monitoring & reporting,MR,2024-04-01,2024-04-30,Resolved,121,0200
+AK2220154,2658,"Other (public notice, etc.)",Other,2024-07-01,2024-11-12,Resolved,420,7000
+AK2220154,2659,Monitoring & reporting,MR,2024-07-01,2024-07-31,Resolved,121,0200
+AK2220154,2662,Monitoring & reporting,MR,2024-08-01,2024-08-31,Resolved,121,0200
+AK2220154,2665,Monitoring & reporting,MR,2024-09-01,2024-09-30,Resolved,121,0200
+AK2220154,2668,Monitoring & reporting,MR,2024-11-01,2024-11-30,Resolved,121,0200
+AK2220154,2671,Monitoring & reporting,MR,2024-12-01,2024-12-31,Resolved,121,0200
+AK2220154,2684,"Other (public notice, etc.)",Other,2024-12-06,2024-12-12,Resolved,410,7500
+AK2220154,2686,"Other (public notice, etc.)",Other,2024-12-06,2024-12-12,Resolved,410,7500
+AK2220154,2685,"Other (public notice, etc.)",Other,2024-12-06,2024-12-12,Resolved,410,7500
+AK2220154,2674,Monitoring & reporting,MR,2025-01-01,2025-01-31,Resolved,121,0200
+AK2220154,2677,Monitoring & reporting,MR,2025-02-01,2025-02-28,Resolved,121,0200
+AK2220154,2681,Monitoring & reporting,MR,2025-03-01,2025-03-31,Resolved,121,0200
+AK2220154,2683,Monitoring & reporting,MR,2025-04-01,2025-04-30,Resolved,121,0200
+AK2220154,2690,Monitoring & reporting,MR,2025-05-01,2025-05-31,Resolved,121,0200
+AK2220154,2689,Monitoring & reporting,MR,2025-06-01,2025-06-30,Resolved,121,0200
+AK2220154,2694,Monitoring & reporting,MON,2025-07-01,2025-07-31,Resolved,111,8000
+AK2220154,2695,Monitoring & reporting,MR,2025-07-01,2025-07-31,Resolved,210,0999
+AK2220154,2693,Monitoring & reporting,MR,2025-07-01,2025-07-31,Resolved,121,0200
+AK2220154,2697,Monitoring & reporting,MR,2025-08-01,2025-08-31,Resolved,121,0200
 AK2220159,3615,"Other (public notice, etc.)",Other,2023-07-01,2023-07-03,Resolved,420,7000
 AK2220169,16422,"Other (public notice, etc.)",Other,2022-07-01,2022-09-28,Resolved,420,7000
 AK2220170,571,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,331,1040
@@ -14510,6 +14557,120 @@ AK2310879,3646265,Health-based,TT,2025-01-02,,Unaddressed,140,0700
 AK2310879,3646267,Health-based,TT,2025-01-02,,Unaddressed,140,0700
 AK2310879,3646264,Health-based,TT,2025-01-02,,Unaddressed,140,0700
 AK2310879,3646268,Health-based,TT,2025-01-02,2025-07-23,Resolved,140,0700
+AK2310895,3137197,Monitoring & reporting,MON,2021-02-01,2021-02-28,Resolved,111,8000
+AK2310895,3137200,Monitoring & reporting,MON,2021-04-01,2021-04-30,Resolved,111,8000
+AK2310895,3137199,Monitoring & reporting,MON,2021-05-01,2021-05-31,Resolved,111,8000
+AK2310895,3137198,Monitoring & reporting,MON,2021-06-01,2021-06-30,Resolved,111,8000
+AK2310895,3137202,Monitoring & reporting,MON,2021-08-01,2021-08-31,Resolved,111,8000
+AK2310895,3137201,Monitoring & reporting,MON,2021-09-01,2021-09-30,Resolved,111,8000
+AK2310895,3137204,Monitoring & reporting,MON,2021-10-01,2021-10-31,Resolved,111,8000
+AK2310895,3137203,Monitoring & reporting,MON,2021-11-01,2021-11-30,Resolved,111,8000
+AK2310895,3137207,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,331,1040
+AK2310895,3137205,Monitoring & reporting,MR,2022-01-01,2022-01-12,Resolved,350,5000
+AK2310895,3137206,Monitoring & reporting,MON,2022-07-01,2022-07-31,Resolved,111,8000
+AK2310895,3137208,"Other (public notice, etc.)",Other,2023-03-02,2023-06-08,Resolved,410,7500
+AK2310895,3137211,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,331,1040
+AK2310895,3137210,"Other (public notice, etc.)",Other,2024-07-01,2025-05-02,Resolved,420,7000
+AK2310895,3137209,"Other (public notice, etc.)",Other,2024-10-01,2025-05-02,Resolved,420,7000
+AK2310895,3137212,Health-based,TT,2024-10-17,,Unaddressed,351,5200
+AK2310895,3137213,Monitoring & reporting,RPT,2024-10-17,,Unaddressed,351,5200
+AK2310895,3137241,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2931
+AK2310895,3137242,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2946
+AK2310895,3137243,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2959
+AK2310895,3137214,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2005
+AK2310895,3137219,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2032
+AK2310895,3137221,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2034
+AK2310895,3137222,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2035
+AK2310895,3137224,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2037
+AK2310895,3137225,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2039
+AK2310895,3137226,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2040
+AK2310895,3137227,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2041
+AK2310895,3137228,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2042
+AK2310895,3137230,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2050
+AK2310895,3137233,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2065
+AK2310895,3137235,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2105
+AK2310895,3137218,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2031
+AK2310895,3137234,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2067
+AK2310895,3137232,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2063
+AK2310895,3137223,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2036
+AK2310895,3137238,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2306
+AK2310895,3137231,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2051
+AK2310895,3137216,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2015
+AK2310895,3137237,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2274
+AK2310895,3137229,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2046
+AK2310895,3137217,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2020
+AK2310895,3137240,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2383
+AK2310895,3137220,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2033
+AK2310895,3137239,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2326
+AK2310895,3137215,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2010
+AK2310895,3137236,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,320,2110
+AK2310895,3137278,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2010
+AK2310895,3137279,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2015
+AK2310895,3137280,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2020
+AK2310895,3137282,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2032
+AK2310895,3137284,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2034
+AK2310895,3137285,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2035
+AK2310895,3137289,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2040
+AK2310895,3137290,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2041
+AK2310895,3137296,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2065
+AK2310895,3137297,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2067
+AK2310895,3137299,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2110
+AK2310895,3137301,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2306
+AK2310895,3137305,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2946
+AK2310895,3137293,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2050
+AK2310895,3137304,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2931
+AK2310895,3137288,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2039
+AK2310895,3137302,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2326
+AK2310895,3137295,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2063
+AK2310895,3137298,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2105
+AK2310895,3137286,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2036
+AK2310895,3137291,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2042
+AK2310895,3137277,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2005
+AK2310895,3137287,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2037
+AK2310895,3137281,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2031
+AK2310895,3137283,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2033
+AK2310895,3137303,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2383
+AK2310895,3137294,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2051
+AK2310895,3137300,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2274
+AK2310895,3137306,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2959
+AK2310895,3137292,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,320,2046
+AK2310895,3137244,"Other (public notice, etc.)",Other,2025-04-11,2025-07-24,Resolved,410,7500
+AK2310895,3137245,Monitoring & reporting,MON,2025-07-01,2025-07-31,Resolved,111,8000
+AK2310895,3137247,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2005
+AK2310895,3137248,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2010
+AK2310895,3137252,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2032
+AK2310895,3137255,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2035
+AK2310895,3137257,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2037
+AK2310895,3137259,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2040
+AK2310895,3137260,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2041
+AK2310895,3137262,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2046
+AK2310895,3137263,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2050
+AK2310895,3137264,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2051
+AK2310895,3137266,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2065
+AK2310895,3137267,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2067
+AK2310895,3137269,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2110
+AK2310895,3137274,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2931
+AK2310895,3137275,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2946
+AK2310895,3137276,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2959
+AK2310895,3137254,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2034
+AK2310895,3137271,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2306
+AK2310895,3137256,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2036
+AK2310895,3137268,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2105
+AK2310895,3137251,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2031
+AK2310895,3137253,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2033
+AK2310895,3137272,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2326
+AK2310895,3137261,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2042
+AK2310895,3137249,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2015
+AK2310895,3137273,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2383
+AK2310895,3137270,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2274
+AK2310895,3137265,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2063
+AK2310895,3137250,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2020
+AK2310895,3137258,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2039
+AK2310895,3137246,Monitoring & reporting,MON,2025-08-01,2025-08-31,Resolved,111,8000
+AK2310895,3137310,Health-based,TT,2025-11-07,2026-06-22,Resolved,111,8000
+AK2310895,3137307,Health-based,TT,2025-11-13,2026-06-22,Resolved,140,0700
+AK2310895,3137308,Health-based,TT,2025-11-13,2026-06-22,Resolved,140,0700
+AK2310895,3137309,Health-based,TT,2025-11-13,2026-06-22,Resolved,140,0700
 AK2310926,3736775,Health-based,TT,2021-02-04,2022-10-03,Resolved,140,0700
 AK2310926,3736777,Monitoring & reporting,MR,2023-07-01,2023-12-29,Resolved,350,5000
 AK2310926,3736778,Monitoring & reporting,MR,2024-04-27,2024-07-08,Resolved,350,5000
@@ -17664,7 +17825,3 @@ AK2390586,3916969,Monitoring & reporting,MR,2025-07-01,2025-07-31,Resolved,210,0
 AK2390756,3963114,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,210,0999
 AK2390756,3963113,Monitoring & reporting,MON,2021-12-01,2021-12-31,Resolved,111,8000
 AK2390756,3963115,"Other (public notice, etc.)",Other,2024-07-01,2024-07-11,Resolved,420,7000
-WY5601213,393,Monitoring & reporting,MON,2024-08-01,2024-08-31,Resolved,111,8000
-WY5601213,394,Monitoring & reporting,MR,2025-01-01,2025-08-07,Resolved,350,5000
-WY5601213,396,Monitoring & reporting,MR,2025-05-01,2025-05-31,Resolved,121,0200
-WY5601213,395,Monitoring & reporting,MON,2025-05-01,2025-05-31,Resolved,111,8000

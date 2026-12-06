@@ -12,19 +12,20 @@ Outputs (written to the data/ folder, next to this script):
   systems.csv                search index of every system (name, state, size, population, counts)
   violations/<ST>.csv        individual violations for one state, loaded only when a system is selected
   additional_counties.csv    county memberships beyond each system’s first county
-  counties.csv               (optional) systems and % with a health-based violation by county, for the zoomed map
+  counties.csv               systems and % with a health-based violation by county, for the zoomed map
 
 Usage:
-  python3 data/prepare_data.py "<folder with the three input CSVs>" ["<path to SDWA_GEOGRAPHIC_AREAS.csv>"]
+  python3 data/prepare_data.py "<folder with the three input CSVs>" "<path to SDWA_GEOGRAPHIC_AREAS.csv>"
 
-SDWA_GEOGRAPHIC_AREAS.csv is the raw file from EPA's SDWA data download. It lists the counties each
-system serves (AREA_TYPE_CODE = CN, county FIPS in ANSI_ENTITY_CODE). A full map rebuild requires this file. Without it both county tables are skipped.
+Keep SDWA_REF_ANSI_AREAS.csv next to the geographic areas file for county validation.
 """
 
 import os
 import sys
 
 import pandas as pd
+
+from service_geography import resolve_service_areas
 
 # Square tile-grid layout (column, row) for the 50 states and DC.
 TILES = {
@@ -208,15 +209,11 @@ def add_violation_shares(summary):
 
 def write_counties(systems, geo, out):
     """Count systems per county. A system that serves several counties counts once in each."""
-    geo = geo[(geo["AREA_TYPE_CODE"] == "CN") & geo["ANSI_ENTITY_CODE"].notna()]
-    geo = geo.merge(systems[["PWSID", "State", "health", "any"]], on="PWSID")
-    geo = geo[geo["State"].isin(STATE_FIPS)]
-    geo["fips"] = geo["State"].map(STATE_FIPS) + geo["ANSI_ENTITY_CODE"].str.zfill(3)
-    geo = geo.drop_duplicates(["PWSID", "fips"])
+    geo = geo.merge(systems[["PWSID", "health", "any"]], on="PWSID", validate="many_to_one")
     county_summary = (
         geo.groupby(["fips", "State"])
         .agg(
-            county=("COUNTY_SERVED", "first"),
+            county=("county", "first"),
             systems=("PWSID", "count"),
             systems_health_based=("health", "sum"),
             systems_any_violation=("any", "sum"),
@@ -317,25 +314,9 @@ def write_chart_summaries(systems, violations, out):
     return len(quarter_counts), records
 
 
-def write_systems(systems, geo_path, out):
-    """Attach a reported city only when EPA gives a single unambiguous match."""
-    n_counties, county_of = 0, pd.Series(dtype=str)
-    systems["city_served"] = ""
-    if geo_path:
-        geo = pd.read_csv(geo_path, dtype=str)
-        n_counties, county_of = write_counties(systems, geo, out)
-        cities = (
-            geo.loc[geo["AREA_TYPE_CODE"] == "CT", ["PWSID", "STATE_SERVED", "CITY_SERVED"]]
-            .dropna()
-            .copy()
-        )
-        cities["CITY_SERVED"] = cities["CITY_SERVED"].str.strip().str.upper()
-        cities = cities[cities["CITY_SERVED"] != ""].drop_duplicates()
-        single = cities[~cities["PWSID"].duplicated(keep=False)]
-        systems = systems.merge(
-            single, left_on=["PWSID", "State"], right_on=["PWSID", "STATE_SERVED"], how="left"
-        )
-        systems["city_served"] = systems["CITY_SERVED"].fillna("")
+def write_systems(systems, counties, out):
+    """Use the lowest verified county code as the default lookup destination."""
+    n_counties, county_of = write_counties(systems, counties, out)
     systems["county_fips"] = systems["PWSID"].map(county_of)
 
     systems.rename(
@@ -401,7 +382,7 @@ def write_violations(records, out):
     return detail_rows["State"].nunique()
 
 
-def main(src, out, geo_path=None):
+def main(src, out, geo_path):
     os.makedirs(os.path.join(out, "violations"), exist_ok=True)
 
     systems = pd.read_csv(os.path.join(src, "Systems.csv"), dtype={"PWSID": str})
@@ -412,9 +393,11 @@ def main(src, out, geo_path=None):
     systems["health"] = (systems["Health Based Violations 2021 to 2025"] > 0).astype(int)
     systems["any"] = (systems["Violations 2021 to 2025"] > 0).astype(int)
 
+    counties = resolve_service_areas(systems, geo_path, STATE_FIPS)
+    violations["State"] = violations.PWSID.map(systems.set_index("PWSID").State)
     state_count = write_states(systems, attacks, out)
     quarter_rows, records = write_chart_summaries(systems, violations, out)
-    county_count = write_systems(systems, geo_path, out)
+    county_count = write_systems(systems, counties, out)
     state_files = write_violations(records, out)
     print(
         f"states: {state_count}  systems: {len(systems)}  violations: {len(records)}  "
@@ -423,7 +406,7 @@ def main(src, out, geo_path=None):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (2, 3):
+    if len(sys.argv) != 3:
         sys.exit(__doc__)
     here = os.path.dirname(os.path.abspath(__file__))
-    main(sys.argv[1], here, sys.argv[2] if len(sys.argv) == 3 else None)
+    main(sys.argv[1], here, sys.argv[2])

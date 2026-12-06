@@ -3,299 +3,292 @@ AK,"Large (10,001-100,000)",8,1
 AK,"Medium (3,301-10,000)",15,3
 AK,"Small (501-3,300)",74,38
 AK,"Very large (100,000+)",1,0
-AK,Very small (1-500),308,142
+AK,Very small (1-500),310,144
 AL,"Large (10,001-100,000)",127,14
 AL,"Medium (3,301-10,000)",166,14
-AL,"Small (501-3,300)",170,26
-AL,Unknown,1,0
+AL,"Small (501-3,300)",171,26
+AL,Unknown,2,0
 AL,"Very large (100,000+)",6,2
-AL,Very small (1-500),75,4
+AL,Very small (1-500),29,2
 AR,"Large (10,001-100,000)",51,7
 AR,"Medium (3,301-10,000)",109,14
-AR,"Small (501-3,300)",333,70
+AR,"Small (501-3,300)",332,70
 AR,Unknown,6,1
 AR,"Very large (100,000+)",3,0
-AR,Very small (1-500),159,43
+AR,Very small (1-500),157,41
 AS,"Large (10,001-100,000)",1,1
 AS,"Small (501-3,300)",1,0
 AS,Very small (1-500),8,3
-AZ,"Large (10,001-100,000)",67,22
-AZ,"Medium (3,301-10,000)",84,28
-AZ,"Small (501-3,300)",278,75
-AZ,Unknown,1,0
+AZ,"Large (10,001-100,000)",65,21
+AZ,"Medium (3,301-10,000)",76,25
+AZ,"Small (501-3,300)",248,72
 AZ,"Very large (100,000+)",12,3
-AZ,Very small (1-500),505,197
-BC,Very small (1-500),1,0
-CA,"Large (10,001-100,000)",353,41
-CA,"Medium (3,301-10,000)",216,36
-CA,"Small (501-3,300)",507,136
+AZ,Very small (1-500),486,210
+CA,"Large (10,001-100,000)",346,40
+CA,"Medium (3,301-10,000)",212,36
+CA,"Small (501-3,300)",472,124
 CA,Unknown,38,0
 CA,"Very large (100,000+)",89,5
-CA,Very small (1-500),1860,596
+CA,Very small (1-500),1672,543
 CO,"Large (10,001-100,000)",82,11
 CO,"Medium (3,301-10,000)",79,16
-CO,"Small (501-3,300)",261,66
+CO,"Small (501-3,300)",246,61
 CO,Unknown,9,1
 CO,"Very large (100,000+)",14,1
-CO,Very small (1-500),657,168
-CT,"Large (10,001-100,000)",35,1
+CO,Very small (1-500),628,155
+CT,"Large (10,001-100,000)",32,1
 CT,"Medium (3,301-10,000)",19,1
-CT,"Small (501-3,300)",66,11
+CT,"Small (501-3,300)",63,10
 CT,"Very large (100,000+)",6,0
-CT,Very small (1-500),378,143
+CT,Very small (1-500),354,152
 DC,"Large (10,001-100,000)",2,2
-DC,"Small (501-3,300)",2,1
 DC,Unknown,1,0
 DC,"Very large (100,000+)",1,0
-DC,Very small (1-500),4,2
 DE,"Large (10,001-100,000)",15,0
-DE,"Medium (3,301-10,000)",18,0
-DE,"Small (501-3,300)",45,1
+DE,"Medium (3,301-10,000)",17,0
+DE,"Small (501-3,300)",42,1
 DE,"Very large (100,000+)",3,0
-DE,Very small (1-500),122,11
-FL,"Large (10,001-100,000)",209,15
-FL,"Medium (3,301-10,000)",134,16
-FL,"Small (501-3,300)",333,28
+DE,Very small (1-500),127,11
+FL,"Large (10,001-100,000)",210,15
+FL,"Medium (3,301-10,000)",132,16
+FL,"Small (501-3,300)",366,28
 FL,"Very large (100,000+)",43,8
-FL,Very small (1-500),797,71
+FL,Very small (1-500),842,56
 GA,"Large (10,001-100,000)",109,17
 GA,"Medium (3,301-10,000)",123,15
-GA,"Small (501-3,300)",312,28
+GA,"Small (501-3,300)",314,28
 GA,Unknown,5,0
 GA,"Very large (100,000+)",19,2
-GA,Very small (1-500),1154,43
+GA,Very small (1-500),1173,41
 GU,"Large (10,001-100,000)",1,1
 GU,"Medium (3,301-10,000)",3,1
 GU,"Very large (100,000+)",1,0
 HI,"Large (10,001-100,000)",14,0
 HI,"Medium (3,301-10,000)",26,0
-HI,"Small (501-3,300)",30,0
+HI,"Small (501-3,300)",31,0
 HI,"Very large (100,000+)",2,0
-HI,Very small (1-500),45,3
+HI,Very small (1-500),45,2
 IA,"Large (10,001-100,000)",48,2
-IA,"Medium (3,301-10,000)",89,4
-IA,"Small (501-3,300)",357,13
+IA,"Medium (3,301-10,000)",88,4
+IA,"Small (501-3,300)",359,13
 IA,"Very large (100,000+)",3,0
-IA,Very small (1-500),584,32
+IA,Very small (1-500),584,31
 ID,"Large (10,001-100,000)",25,7
-ID,"Medium (3,301-10,000)",31,6
-ID,"Small (501-3,300)",120,21
+ID,"Medium (3,301-10,000)",30,6
+ID,"Small (501-3,300)",117,21
 ID,"Very large (100,000+)",3,0
-ID,Very small (1-500),595,142
+ID,Very small (1-500),596,143
 IL,"Large (10,001-100,000)",216,21
 IL,"Medium (3,301-10,000)",222,47
-IL,"Small (501-3,300)",669,131
+IL,"Small (501-3,300)",675,131
 IL,Unknown,4,0
 IL,"Very large (100,000+)",10,1
-IL,Very small (1-500),663,125
+IL,Very small (1-500),661,124
 IN,"Large (10,001-100,000)",87,11
 IN,"Medium (3,301-10,000)",116,20
-IN,"Small (501-3,300)",293,52
-IN,"Very large (100,000+)",5,1
-IN,Very small (1-500),210,66
+IN,"Small (501-3,300)",298,54
+IN,"Very large (100,000+)",6,1
+IN,Very small (1-500),260,88
 KS,"Large (10,001-100,000)",28,6
 KS,"Medium (3,301-10,000)",59,10
-KS,"Small (501-3,300)",314,39
+KS,"Small (501-3,300)",316,38
 KS,"Very large (100,000+)",5,0
-KS,Very small (1-500),447,110
-KY,"Large (10,001-100,000)",93,16
+KS,Very small (1-500),445,107
+KY,"Large (10,001-100,000)",92,16
 KY,"Medium (3,301-10,000)",124,36
-KY,"Small (501-3,300)",124,33
-KY,"Very large (100,000+)",4,0
-KY,Very small (1-500),30,3
-LA,"Large (10,001-100,000)",78,28
-LA,"Medium (3,301-10,000)",165,85
-LA,"Small (501-3,300)",365,218
+KY,"Small (501-3,300)",123,32
+KY,"Very large (100,000+)",3,0
+KY,Very small (1-500),30,6
+LA,"Large (10,001-100,000)",79,28
+LA,"Medium (3,301-10,000)",170,85
+LA,"Small (501-3,300)",382,221
 LA,Unknown,2,1
 LA,"Very large (100,000+)",7,3
-LA,Very small (1-500),188,93
+LA,Very small (1-500),258,124
 MA,"Large (10,001-100,000)",158,28
 MA,"Medium (3,301-10,000)",90,11
-MA,"Small (501-3,300)",64,5
+MA,"Small (501-3,300)",65,5
 MA,"Very large (100,000+)",12,1
-MA,Very small (1-500),238,33
-MD,"Large (10,001-100,000)",26,4
-MD,"Medium (3,301-10,000)",39,8
-MD,"Small (501-3,300)",104,17
+MA,Very small (1-500),203,19
+MD,"Large (10,001-100,000)",27,4
+MD,"Medium (3,301-10,000)",41,9
+MD,"Small (501-3,300)",107,17
 MD,"Very large (100,000+)",5,1
-MD,Very small (1-500),289,94
+MD,Very small (1-500),280,106
 ME,"Large (10,001-100,000)",12,1
 ME,"Medium (3,301-10,000)",23,1
 ME,"Small (501-3,300)",83,16
 ME,"Very large (100,000+)",1,0
-ME,Very small (1-500),241,41
-MI,"Large (10,001-100,000)",130,22
-MI,"Medium (3,301-10,000)",152,22
-MI,"Small (501-3,300)",412,48
+ME,Very small (1-500),267,47
+MI,"Large (10,001-100,000)",129,22
+MI,"Medium (3,301-10,000)",149,22
+MI,"Small (501-3,300)",379,48
 MI,Unknown,6,1
 MI,"Very large (100,000+)",9,0
-MI,Very small (1-500),727,152
-MN,"Large (10,001-100,000)",94,5
-MN,"Medium (3,301-10,000)",92,2
-MN,"Small (501-3,300)",306,16
+MI,Very small (1-500),704,159
+MN,"Large (10,001-100,000)",93,5
+MN,"Medium (3,301-10,000)",89,2
+MN,"Small (501-3,300)",304,14
 MN,"Very large (100,000+)",3,1
-MN,Very small (1-500),505,54
-MO,"Large (10,001-100,000)",75,8
-MO,"Medium (3,301-10,000)",139,18
-MO,"Small (501-3,300)",506,86
-MO,Unknown,2,0
+MN,Very small (1-500),480,45
+MO,"Large (10,001-100,000)",73,8
+MO,"Medium (3,301-10,000)",132,18
+MO,"Small (501-3,300)",432,74
 MO,"Very large (100,000+)",7,0
-MO,Very small (1-500),964,172
+MO,Very small (1-500),790,101
 MP,"Large (10,001-100,000)",1,1
 MP,"Small (501-3,300)",6,2
-MP,Very small (1-500),28,9
-MS,"Large (10,001-100,000)",56,13
-MS,"Medium (3,301-10,000)",144,35
-MS,"Small (501-3,300)",575,129
+MP,Very small (1-500),27,9
+MS,"Large (10,001-100,000)",55,13
+MS,"Medium (3,301-10,000)",145,35
+MS,"Small (501-3,300)",585,132
 MS,Unknown,6,2
 MS,"Very large (100,000+)",1,1
-MS,Very small (1-500),206,80
+MS,Very small (1-500),219,82
 MT,"Large (10,001-100,000)",9,1
-MT,"Medium (3,301-10,000)",25,4
-MT,"Small (501-3,300)",113,21
+MT,"Medium (3,301-10,000)",24,4
+MT,"Small (501-3,300)",106,16
 MT,"Very large (100,000+)",1,0
-MT,Very small (1-500),668,72
-NC,"Large (10,001-100,000)",134,49
-NC,"Medium (3,301-10,000)",128,51
-NC,"Small (501-3,300)",346,104
+MT,Very small (1-500),664,65
+NC,"Large (10,001-100,000)",133,48
+NC,"Medium (3,301-10,000)",129,51
+NC,"Small (501-3,300)",348,104
 NC,Unknown,5,0
 NC,"Very large (100,000+)",17,4
-NC,Very small (1-500),1330,200
-ND,"Large (10,001-100,000)",10,1
-ND,"Medium (3,301-10,000)",26,1
-ND,"Small (501-3,300)",103,7
+NC,Very small (1-500),1346,201
+ND,"Large (10,001-100,000)",9,0
+ND,"Medium (3,301-10,000)",24,0
+ND,"Small (501-3,300)",94,2
 ND,Unknown,2,0
 ND,"Very large (100,000+)",1,0
-ND,Very small (1-500),175,18
+ND,Very small (1-500),175,17
 NE,"Large (10,001-100,000)",12,2
 NE,"Medium (3,301-10,000)",29,6
-NE,"Small (501-3,300)",182,22
+NE,"Small (501-3,300)",177,20
 NE,"Very large (100,000+)",2,0
-NE,Very small (1-500),367,45
-NH,"Large (10,001-100,000)",16,3
+NE,Very small (1-500),363,46
+NH,"Large (10,001-100,000)",17,3
 NH,"Medium (3,301-10,000)",25,3
-NH,"Small (501-3,300)",83,16
+NH,"Small (501-3,300)",85,17
 NH,"Very large (100,000+)",1,0
-NH,Very small (1-500),556,95
+NH,Very small (1-500),578,103
 NJ,"Large (10,001-100,000)",144,45
 NJ,"Medium (3,301-10,000)",80,19
-NJ,"Small (501-3,300)",116,25
+NJ,"Small (501-3,300)",117,26
 NJ,Unknown,2,0
 NJ,"Very large (100,000+)",16,5
-NJ,Very small (1-500),267,51
-NM,"Large (10,001-100,000)",32,13
-NM,"Medium (3,301-10,000)",38,14
-NM,"Small (501-3,300)",134,68
+NJ,Very small (1-500),196,35
+NM,"Large (10,001-100,000)",33,13
+NM,"Medium (3,301-10,000)",33,13
+NM,"Small (501-3,300)",147,66
 NM,Unknown,4,1
 NM,"Very large (100,000+)",2,0
-NM,Very small (1-500),379,222
+NM,Very small (1-500),401,232
 NV,"Large (10,001-100,000)",10,2
 NV,"Medium (3,301-10,000)",21,4
-NV,"Small (501-3,300)",48,10
+NV,"Small (501-3,300)",49,11
 NV,"Very large (100,000+)",4,0
-NV,Very small (1-500),145,51
-NY,"Large (10,001-100,000)",130,19
+NV,Very small (1-500),128,40
+NY,"Large (10,001-100,000)",133,19
 NY,"Medium (3,301-10,000)",149,22
-NY,"Small (501-3,300)",555,47
+NY,"Small (501-3,300)",564,46
 NY,Unknown,7,1
 NY,"Very large (100,000+)",16,5
-NY,Very small (1-500),1341,134
+NY,Very small (1-500),1377,115
 OH,"Large (10,001-100,000)",144,17
 OH,"Medium (3,301-10,000)",157,36
-OH,"Small (501-3,300)",368,87
+OH,"Small (501-3,300)",374,91
 OH,"Very large (100,000+)",12,2
-OH,Very small (1-500),404,67
+OH,Very small (1-500),435,76
 OK,"Large (10,001-100,000)",49,33
-OK,"Medium (3,301-10,000)",92,72
-OK,"Small (501-3,300)",386,266
+OK,"Medium (3,301-10,000)",91,72
+OK,"Small (501-3,300)",385,267
 OK,"Very large (100,000+)",4,1
-OK,Very small (1-500),354,246
-ON,Very small (1-500),2,0
+OK,Very small (1-500),361,258
 OR,"Large (10,001-100,000)",60,5
 OR,"Medium (3,301-10,000)",53,9
 OR,"Small (501-3,300)",159,28
 OR,Unknown,5,2
 OR,"Very large (100,000+)",5,0
-OR,Very small (1-500),655,186
+OR,Very small (1-500),665,193
 PA,"Large (10,001-100,000)",128,27
-PA,"Medium (3,301-10,000)",188,47
-PA,"Small (501-3,300)",464,88
+PA,"Medium (3,301-10,000)",187,46
+PA,"Small (501-3,300)",471,88
 PA,"Very large (100,000+)",17,5
-PA,Very small (1-500),984,288
-PQ,Very small (1-500),1,0
+PA,Very small (1-500),1046,311
 PR,"Large (10,001-100,000)",51,22
 PR,"Medium (3,301-10,000)",43,3
 PR,"Small (501-3,300)",110,61
 PR,"Very large (100,000+)",4,4
 PR,Very small (1-500),196,181
-QC,"Small (501-3,300)",1,0
 RI,"Large (10,001-100,000)",14,2
 RI,"Medium (3,301-10,000)",13,3
-RI,"Small (501-3,300)",8,2
+RI,"Small (501-3,300)",9,2
 RI,"Very large (100,000+)",1,0
-RI,Very small (1-500),57,13
+RI,Very small (1-500),51,13
 SC,"Large (10,001-100,000)",76,6
 SC,"Medium (3,301-10,000)",80,9
-SC,"Small (501-3,300)",138,16
+SC,"Small (501-3,300)",141,17
 SC,"Very large (100,000+)",6,4
-SC,Very small (1-500),255,41
+SC,Very small (1-500),256,40
 SD,"Large (10,001-100,000)",18,2
-SD,"Medium (3,301-10,000)",31,3
-SD,"Small (501-3,300)",121,18
+SD,"Medium (3,301-10,000)",26,1
+SD,"Small (501-3,300)",110,13
 SD,Unknown,2,0
 SD,"Very large (100,000+)",1,0
-SD,Very small (1-500),339,61
-TN,"Large (10,001-100,000)",136,14
-TN,"Medium (3,301-10,000)",133,22
-TN,"Small (501-3,300)",122,10
+SD,Very small (1-500),306,54
+TN,"Large (10,001-100,000)",137,14
+TN,"Medium (3,301-10,000)",132,22
+TN,"Small (501-3,300)",122,9
 TN,Unknown,1,0
 TN,"Very large (100,000+)",11,1
-TN,Very small (1-500),51,7
-TX,"Large (10,001-100,000)",373,73
+TN,Very small (1-500),42,3
+TX,"Large (10,001-100,000)",375,73
 TX,"Medium (3,301-10,000)",758,165
-TX,"Small (501-3,300)",1552,492
-TX,Unknown,83,23
+TX,"Small (501-3,300)",1594,500
+TX,Unknown,84,23
 TX,"Very large (100,000+)",44,11
-TX,Very small (1-500),1821,711
+TX,Very small (1-500),1902,745
 UT,"Large (10,001-100,000)",66,5
-UT,"Medium (3,301-10,000)",49,5
-UT,"Small (501-3,300)",147,12
+UT,"Medium (3,301-10,000)",49,4
+UT,"Small (501-3,300)",139,14
 UT,Unknown,12,1
 UT,"Very large (100,000+)",5,0
-UT,Very small (1-500),276,73
-Unknown,"Large (10,001-100,000)",6,0
-Unknown,"Medium (3,301-10,000)",6,2
-Unknown,"Small (501-3,300)",38,9
-Unknown,Very small (1-500),94,50
+UT,Very small (1-500),244,63
+Unknown,"Large (10,001-100,000)",15,4
+Unknown,"Medium (3,301-10,000)",45,9
+Unknown,"Small (501-3,300)",118,37
+Unknown,Unknown,1,0
+Unknown,Very small (1-500),231,65
 VA,"Large (10,001-100,000)",56,5
-VA,"Medium (3,301-10,000)",79,16
-VA,"Small (501-3,300)",236,23
+VA,"Medium (3,301-10,000)",80,16
+VA,"Small (501-3,300)",237,23
 VA,Unknown,15,1
 VA,"Very large (100,000+)",15,0
-VA,Very small (1-500),648,52
+VA,Very small (1-500),653,45
 VI,"Large (10,001-100,000)",2,2
-VI,"Small (501-3,300)",2,1
-VI,Very small (1-500),15,10
+VI,"Small (501-3,300)",6,6
+VI,Very small (1-500),68,54
 VT,"Large (10,001-100,000)",8,1
 VT,"Medium (3,301-10,000)",26,3
-VT,"Small (501-3,300)",81,2
-VT,Very small (1-500),262,45
+VT,"Small (501-3,300)",82,2
+VT,Very small (1-500),288,47
 WA,"Large (10,001-100,000)",109,1
 WA,"Medium (3,301-10,000)",104,10
-WA,"Small (501-3,300)",351,28
+WA,"Small (501-3,300)",352,28
 WA,"Very large (100,000+)",22,0
-WA,Very small (1-500),1815,149
+WA,Very small (1-500),1782,137
 WI,"Large (10,001-100,000)",86,21
-WI,"Medium (3,301-10,000)",99,41
-WI,"Small (501-3,300)",312,102
+WI,"Medium (3,301-10,000)",96,41
+WI,"Small (501-3,300)",302,101
 WI,"Very large (100,000+)",4,1
-WI,Very small (1-500),477,135
+WI,Very small (1-500),534,144
 WV,"Large (10,001-100,000)",23,5
-WV,"Medium (3,301-10,000)",68,29
-WV,"Small (501-3,300)",206,88
+WV,"Medium (3,301-10,000)",69,30
+WV,"Small (501-3,300)",204,87
 WV,"Very large (100,000+)",1,0
-WV,Very small (1-500),126,42
+WV,Very small (1-500),116,40
 WY,"Large (10,001-100,000)",11,1
-WY,"Medium (3,301-10,000)",19,7
-WY,"Small (501-3,300)",65,14
-WY,Very small (1-500),221,51
+WY,"Medium (3,301-10,000)",18,7
+WY,"Small (501-3,300)",64,15
+WY,Very small (1-500),230,54

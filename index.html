@@ -106,7 +106,7 @@
               <strong>Systems with a health-based violation, 2021–2025</strong>
               <div class="map-bands"></div>
               <span class="incident-key">2026 cyberattack reported in this state</span>
-              <span>Gray counties have no indexed systems.</span>
+              <span>Gray means no verified county match.</span>
             </div>
             <div class="map-container-relative">
               <!-- Floating Map Zoom Controls -->
@@ -426,7 +426,8 @@
           other records, zero recorded violations and places without a matching utility. The county
           directory remains available for a broader lookup. Use the breadcrumbs to return to a wider
           view. Counties use the same color thresholds. A utility can serve several counties. Adding the
-          counts across counties can therefore count a system twice.
+          counts across counties can therefore count a system twice. Gray means we could not verify a
+          county match. The lightest blue includes verified systems with zero health-based records.
         </p>
         <p>
           Clear the state selection to compare population groups nationwide. A size bar measures a
@@ -561,11 +562,13 @@
           weight to systems with multiple records.
         </p>
         <p>
-          The site loads precomputed state, size and quarter totals first. It fetches an individual
-          state’s detailed records when a reader selects a system. Positive population estimates define
-          five size bands, and a separate group retains missing or zero estimates. The national summaries
-          include all jurisdictions in the supplied extract. The map has geographic boundaries for the
-          fifty states and Washington, DC. The
+          We found that the state in a utility’s inventory address could put its records in the wrong
+          county. For example, county code 081 identifies both Queens in New York and Lycoming in
+          Pennsylvania. We checked the county name, code and candidate state against the EPA’s ANSI
+          reference table, then checked each match against the map. We used a unique city-service state
+          when county evidence was unavailable. The 410 systems without a verified state remain
+          searchable and contribute to national totals. The map covers the 50 states and Washington, DC.
+          The
           <a
             href="https://github.com/christopher-chun/COSI-116A-Final-Project-Group8/blob/main/data/README.md"
             >data dictionary and reproduction instructions</a
@@ -762,7 +765,8 @@
           <li>
             Drinking-water data from
             <a href="https://echo.epa.gov/tools/data-downloads/sdwa-download-summary"
-              >U.S. EPA ECHO SDWA data downloads</a
+              >U.S. EPA ECHO SDWA data downloads, including geographic areas and the ANSI reference
+              table</a
             >.
           </li>
           <li>Python preprocessing uses <a href="https://pandas.pydata.org/">pandas</a>.</li>

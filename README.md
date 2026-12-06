@@ -2,7 +2,7 @@
 
 [Open the interactive dashboard](https://raw.githack.com/christopher-chun/COSI-116A-Final-Project-Group8/main/index.html) · [Presentation slides](https://docs.google.com/presentation/d/116qOVKztpT0jfErWBtoGb0DlU5cZTUAiktDJlYn84zE/edit) · [Narrated and captioned demo](files/behind-the-tap.mp4) · [Clean voiceover master](files/behind-the-tap-clean.mp4)
 
-Behind the Tap explores five years of federal drinking-water compliance records. Choose a state and county, explore municipal boundaries and county system IDs, compare sizes of community water systems, filter violation counts by type or quarter, or search for a utility by name or public water system ID. The published extract contains 49,342 active community water systems and 348,448 distinct violations that began in 2021–2025. The map shows 50 states and DC. National counts include all jurisdictions in the extract.
+Behind the Tap explores five years of federal drinking-water compliance records. Choose a state and county, explore municipal boundaries and county system IDs, compare sizes of community water systems, filter violation counts by type or quarter, or search for a utility by name or public water system ID. The published extract contains 49,342 active community water systems and 348,448 distinct violations that began in 2021–2025. The map shows 50 states and DC. County assignments use verified EPA service geography. National counts include territorial systems and the 410 systems with unresolved service states.
 
 ## Run locally
 
@@ -32,7 +32,7 @@ COSI 116A, Fall 2026, Brandeis University. Project Team 8: Adam Gould, Chris Chu
 
 ## Verify a release
 
-Run `python3 scripts/check_release.py` from the repository root. It checks the required 200 words of prose in each of the six report sections, verifies local page links and assets, reconciles every county’s directory and health-based system count, loads each state boundary pack, and reconciles individual violation records with the system and quarterly totals. To check the interface in Chrome or Firefox, choose **Explore Brook Park** for the seven-record example, reset the filters, then select **Health-based** and the four quarters of 2021. Both the drag brush and the quarter menus update the selection.
+Run `python3 scripts/check_release.py` from the repository root. It checks the required 200 words of prose in each of the six report sections, verifies local page links and assets, reconciles every county’s directory and health-based system count, loads each state boundary pack, checks county names against the map, and reconciles all 348,448 individual rows with their state history files and state-by-size-by-quarter-by-category counts. To check the interface in Chrome or Firefox, choose **Explore Brook Park** for the seven-record example, reset the filters, then select **Health-based** and the four quarters of 2021. Both the drag brush and the quarter menus update the selection.
 
 ### Code conventions
 

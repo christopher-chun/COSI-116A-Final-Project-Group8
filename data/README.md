@@ -1,13 +1,13 @@
 # Behind the Tap data
 
-The published tables use the EPA 2026 Q3 download. Download and extract the SDWA files linked below. Install Python 3 and pandas, then run the following commands at the repository root, replacing the raw input path with your local directory.
+The published tables use the EPA 2026 Q3 download. Download and extract the SDWA files linked below. Keep the geographic areas CSV and the EPA ANSI reference CSV together in the extracted folder. Install Python 3 and pandas, then run the following commands at the repository root, replacing the raw input path with your local directory.
 
 ```sh
 python3 data/clean_sdwa.py /path/to/SDWA_latest_downloads /tmp/behind-the-tap-input
 python3 data/prepare_data.py /tmp/behind-the-tap-input /path/to/SDWA_latest_downloads/SDWA_GEOGRAPHIC_AREAS.csv
 ```
 
-The first step retains active community water systems in the latest inventory quarter and links violation starts in 2021–2025. Repeated enforcement rows collapse to one violation per quarter, system ID and violation ID. Start years select records. Original reported end dates, including reversed dates, remain available in the detail table. The second step builds the tables described below. A newer EPA snapshot may produce different counts. The state-level 2026 report list is preserved in `source/`. County boundary geometry comes from [us-atlas](https://github.com/topojson/us-atlas) v3.0.1.
+The first step retains active community water systems in the latest inventory quarter and links violation starts in 2021–2025. Repeated enforcement rows collapse to one violation per quarter, system ID and violation ID. Start years select records. Original reported end dates, including reversed dates, remain available in the detail table. The second step verifies service geography before generating the map, state summaries, search index and individual history files. A newer EPA snapshot may produce different counts. The state-level 2026 report list is preserved in `source/`. County boundary geometry comes from [us-atlas](https://github.com/topojson/us-atlas) v3.0.1.
 
 ### Sources
 
@@ -36,7 +36,7 @@ The first step retains active community water systems in the latest inventory qu
 | attack_reported | "Yes" if a water-system cyberattack was reported in the state in 2026 |
 | attack_note, attack_source | Short description and source attribution |
 
-#### `counties.csv` — county layer shown when the map is zoomed into a state (3,376 rows)
+#### `counties.csv` — county layer shown when the map is zoomed into a state (3,085 mapped counties and county equivalents)
 | Column | Description |
 |---|---|
 | fips | 5-digit county FIPS code (joins to `geo/counties-10m.json`) |
@@ -45,7 +45,11 @@ The first step retains active community water systems in the latest inventory qu
 | systems_health_based, pct_health_based | Of those, systems with a health-based violation 2021–2025, and their share (%) |
 | systems_any_violation, pct_any_violation | Of those, systems with any violation 2021–2025, and their share (%) |
 
-Built from the raw `SDWA_GEOGRAPHIC_AREAS.csv` rows with `AREA_TYPE_CODE = CN`. The 50-state and DC county table links 48,365 distinct systems to 48,634 system–county memberships. Of these memberships, 551 have codes without a matching shape in the bundled map. The table retains these rows. Many counties have only a few systems, so their percentages swing a lot.
+The 2026 Q3 map links 47,981 systems to 48,248 verified system–county pairs. A small denominator can make a county percentage sensitive to a single system.
+
+**How service geography is verified.** County codes such as 081 repeat across states. The EPA county rows in this snapshot leave the service-state field blank. For named counties, `service_geography.py` checks the candidate postal prefix from the system ID together with the reported county name and three-digit code in `SDWA_REF_ANSI_AREAS.csv`. Each mapped pair must also agree with the state and name of a bundled boundary. County-equivalent suffixes and accents can differ between the two sources. Rows missing the county name or a matching boundary stay outside the county map. For example, utility PA4410169 belongs to Lycoming County, Pennsylvania (42081), and MN1030010 belongs to Becker County, Minnesota (27005).
+
+The state charts use each system’s unique verified county state, or its unique EPA city-service state when county evidence is unavailable. Five systems in this snapshot report a city-service state that conflicts with their verified county state. Their county determines the state summary and the conflicting city is excluded from lookup. In this snapshot, 410 systems lack a verified state. They remain searchable and count once in the national summaries. Across the 50 states and DC, 48,403 systems have a verified state. Additional territorial systems also contribute to the national totals. A gray county means there is no verified system–county pair in this extract.
 
 #### `state_size.csv` — size bar chart
 state, size_class, systems, systems_health_based
@@ -54,11 +58,11 @@ state, size_class, systems, systems_health_based
 state, size_class, quarter (`YYYY-Qn`, quarter the violation began), violation_type, violations
 
 #### `systems.csv` — search index (49,342 rows)
-pwsid, name, state, size_class, population_served, primary_source, violations, health_based_violations, county_fips (lowest reported county FIPS, used as the default map destination), city_served (the sole in-state city reported in EPA geographic-area CT records, blank otherwise)
+pwsid, name, state, size_class, population_served, primary_source, violations, health_based_violations, county_fips (lowest verified mapped county FIPS, used as the default map destination), city_served (the sole in-state city reported in EPA geographic-area CT records, blank otherwise)
 
 #### `additional_counties.csv` — secondary county memberships
 
-Each row pairs a system ID with another county FIPS it serves. The directory combines these rows with the default county in `systems.csv`. The 2026 Q3 extract includes 269 additional memberships for 148 systems. A system appears once in each county it serves and once in national system totals.
+Each row pairs a system ID with another county FIPS it serves. The directory combines these rows with the default county in `systems.csv`. The 2026 Q3 extract includes 267 additional memberships for 146 systems. A system appears once in each county it serves and once in national system totals.
 
 #### `violations/<ST>.csv` — one file per state, loaded only when a system is selected
 pwsid, violation_id, violation_type, category, begin, end, status, rule_code, contaminant_code

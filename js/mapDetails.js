@@ -86,7 +86,7 @@ function createMapTooltips({ systemsByCounty, byFips, isPanelOpen }) {
     const st = byFips.get(f.state);
     const name = `${f.properties.name}${st ? ', ' + st.state : ''}`;
     if (!f.data) {
-      return `<div class="tt-title">${esc(name)}</div><div class="tt-note">No community water systems listed for this county</div>`;
+      return `<div class="tt-title">${esc(name)}</div><div class="tt-note">No verified county match in this extract. The local utility may still have records.</div>`;
     }
     const d = f.data;
     return (

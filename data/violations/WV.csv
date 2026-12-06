@@ -1,138 +1,4 @@
 pwsid,violation_id,violation_type,category,begin,end,status,rule_code,contaminant_code
-IN5220012,17415,Monitoring & reporting,MR,2021-01-01,,Addressed,350,5000
-IN5220012,17416,"Other (public notice, etc.)",Other,2024-04-15,2024-04-24,Resolved,140,0700
-IN5220012,17417,Health-based,TT,2024-07-16,,Addressed,140,0700
-IN5220012,17418,Health-based,TT,2024-07-16,,Addressed,140,0700
-IN5220012,17419,Health-based,TT,2024-07-16,2024-07-31,Resolved,140,0700
-IN5220012,17420,Health-based,TT,2024-07-16,2024-08-09,Resolved,140,0700
-NY0700772,668,Monitoring & reporting,MR,2022-01-01,2022-10-21,Resolved,220,2950
-NY0700772,669,Monitoring & reporting,MR,2022-01-01,2022-10-21,Resolved,220,2456
-NY0700772,784,Monitoring & reporting,MR,2022-09-01,2023-08-31,Resolved,220,2950
-NY0700772,783,Monitoring & reporting,MR,2023-01-01,2023-08-31,Resolved,220,2950
-OH2501612,8148927,"Other (public notice, etc.)",Other,2021-10-19,2023-06-29,Resolved,420,7000
-OH2501612,8148934,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,331,1040
-OH2501612,8148933,"Other (public notice, etc.)",Other,2022-07-01,2022-08-18,Resolved,420,7000
-OH2501612,8148938,Monitoring & reporting,MON,2023-05-01,2023-05-31,Resolved,111,8000
-OH2501612,8148944,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,220,2950
-OH2501612,8148945,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,220,2456
-OH2501612,8148940,"Other (public notice, etc.)",Other,2024-02-15,2025-03-13,Resolved,410,7500
-OH2501612,8148943,"Other (public notice, etc.)",Other,2024-06-21,2025-03-13,Resolved,410,7500
-OH5001212,9709509,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,220,2456
-OH6704712,8451225,"Other (public notice, etc.)",Other,2021-07-01,2021-08-24,Resolved,420,7000
-OH6704712,8451229,"Other (public notice, etc.)",Other,2024-07-01,2024-08-15,Resolved,420,7000
-OH7601912,8497630,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,340,4030
-OH7601912,8497629,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,340,4020
-OH7601912,8497632,"Other (public notice, etc.)",Other,2021-09-18,2024-06-28,Resolved,410,7500
-OH7601912,8497631,"Other (public notice, etc.)",Other,2021-12-15,2022-06-29,Resolved,420,7000
-OH7601912,8497636,Monitoring & reporting,MR,2022-07-01,2022-09-30,Resolved,340,4030
-OH7601912,8497635,"Other (public notice, etc.)",Other,2022-08-23,2024-07-01,Resolved,420,7000
-OH7601912,8497640,"Other (public notice, etc.)",Other,2023-07-01,2024-07-01,Resolved,420,7000
-OH7601912,8497644,Monitoring & reporting,MR,2024-01-01,2024-03-31,Resolved,340,4030
-OH7601912,8497643,Monitoring & reporting,MR,2024-01-01,2024-03-31,Resolved,340,4020
-OH7601912,8497655,"Other (public notice, etc.)",Other,2025-11-06,,Unaddressed,410,7500
-OH7702512,9770224,"Other (public notice, etc.)",Other,2021-07-01,2021-08-24,Resolved,420,7000
-OH7702512,9770233,Monitoring & reporting,MON,2023-05-01,2023-05-31,Resolved,111,8000
-OH7702512,9770235,"Other (public notice, etc.)",Other,2024-07-01,,Unaddressed,420,7000
-PA1090007,2403658,Monitoring & reporting,MR,2023-10-01,2023-12-31,Archived,340,4000
-PA1090007,2403660,Monitoring & reporting,MR,2023-10-01,2023-12-31,Archived,340,4030
-PA1090007,2403659,Monitoring & reporting,MR,2023-10-01,2023-12-31,Archived,340,4020
-PA1090007,2429763,Monitoring & reporting,MR,2024-07-01,2024-09-30,Archived,340,4000
-PA1090007,2512143,"Other (public notice, etc.)",Other,2025-01-11,,Unaddressed,410,7500
-PA1090007,2512145,"Other (public notice, etc.)",Other,2025-01-11,,Unaddressed,410,7500
-PA1090007,2512144,"Other (public notice, etc.)",Other,2025-01-11,,Unaddressed,410,7500
-PA1090007,2520447,Monitoring & reporting,MR,2025-04-01,2025-06-30,Archived,340,4000
-PA1090007,2600002,"Other (public notice, etc.)",Other,2025-10-11,,Unaddressed,410,7500
-PA2660031,2206590,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,333,1010
-PA2660031,2206591,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,333,1015
-PA2660031,2206592,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,333,1020
-PA2660031,2206593,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,333,1024
-PA2660031,2206596,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,333,1036
-PA2660031,2206598,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,333,1074
-PA2660031,2206600,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,333,1085
-PA2660031,2212831,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2378
-PA2660031,2212832,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2380
-PA2660031,2212834,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2964
-PA2660031,2212836,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2969
-PA2660031,2212839,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2980
-PA2660031,2212843,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2984
-PA2660031,2212844,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2985
-PA2660031,2212847,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2990
-PA2660031,2212838,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2979
-PA2660031,2212845,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2987
-PA2660031,2212850,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2996
-PA2660031,2206595,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,333,1035
-PA2660031,2206597,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,333,1045
-PA2660031,2212835,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2968
-PA2660031,2212846,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2989
-PA2660031,2212833,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2955
-PA2660031,2206589,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,332,1005
-PA2660031,2212849,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2992
-PA2660031,2212840,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2981
-PA2660031,2212842,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2983
-PA2660031,2206594,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,333,1025
-PA2660031,2206599,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,333,1075
-PA2660031,2212837,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2977
-PA2660031,2212848,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2991
-PA2660031,2212841,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,310,2982
-PA2660031,2123758,Health-based,TT,2021-06-29,2025-06-23,Resolved,111,8000
-PA2660031,2123759,Monitoring & reporting,RPT,2021-06-29,2023-10-12,Resolved,111,8000
-PA2660031,2123760,"Other (public notice, etc.)",Other,2021-08-09,2025-02-13,Resolved,410,7500
-PA2660031,2233424,"Other (public notice, etc.)",Other,2022-07-01,2023-07-27,Resolved,420,7000
-PA2660031,2235231,Health-based,MCL,2022-08-01,2022-08-31,Resolved,111,8000
-PA2660031,2300717,"Other (public notice, etc.)",Other,2022-10-01,2023-07-27,Resolved,420,7000
-PA2660031,2306938,Monitoring & reporting,MR,2022-10-01,2022-12-31,Resolved,340,4000
-PA2660031,2261045,Monitoring & reporting,RPT,2022-10-02,2024-07-08,Resolved,111,8000
-PA2660031,2261044,Health-based,TT,2022-10-02,2025-06-23,Resolved,111,8000
-PA2660031,2261046,"Other (public notice, etc.)",Other,2022-11-12,2025-02-13,Resolved,410,7500
-PA2660031,2328273,Monitoring & reporting,RPT,2023-06-11,2023-11-07,Resolved,111,8000
-PA2660031,2336699,Monitoring & reporting,MON,2023-09-01,2023-09-30,Resolved,111,8000
-PA2660031,2411464,"Other (public notice, etc.)",Other,2024-01-11,2024-07-09,Resolved,410,7500
-PA2660031,2411463,"Other (public notice, etc.)",Other,2024-01-11,2025-02-13,Resolved,410,7500
-PA2660031,2428832,Monitoring & reporting,MR,2024-08-01,2024-08-31,Resolved,210,0999
-PA2660031,2428834,Monitoring & reporting,MR,2024-08-01,2024-08-31,Resolved,140,0700
-PA2660031,2515436,Health-based,TT,2025-04-01,,Unaddressed,350,5000
-PA2660031,2515437,"Other (public notice, etc.)",Other,2025-05-12,,Unaddressed,410,7500
-PA4560003,2125196,Monitoring & reporting,MR,2021-01-01,2021-12-31,Archived,320,2946
-PA4560003,2116933,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,320,2063
-PA4560003,2125195,Monitoring & reporting,MR,2021-01-01,2021-12-31,Archived,320,2931
-PA4560003,2125194,Monitoring & reporting,MR,2021-04-01,2021-06-30,Archived,320,2063
-PA4560003,2133875,Monitoring & reporting,MR,2021-07-01,2021-09-30,Resolved,320,2063
-PA4560003,2217851,Monitoring & reporting,MR,2022-02-01,2022-02-28,Resolved,210,0999
-PA4560003,2223545,Monitoring & reporting,MR,2022-04-01,2022-04-30,Resolved,140,0700
-PA4560003,2233964,"Other (public notice, etc.)",Other,2022-07-01,2024-02-19,Resolved,420,7000
-PA4560003,2301357,"Other (public notice, etc.)",Other,2022-10-01,2023-06-20,Resolved,420,7000
-PA4560003,2407253,Monitoring & reporting,MR,2023-12-01,2023-12-31,Resolved,140,0700
-PA4560003,2511367,Monitoring & reporting,MR,2025-01-01,2025-01-31,Resolved,140,0700
-PA5040019,2134007,Monitoring & reporting,MR,2021-09-01,2021-09-30,Resolved,140,0700
-PA5040019,2339726,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,333,1094
-PA5040019,2234070,"Other (public notice, etc.)",Other,2022-07-01,2022-08-29,Resolved,420,7000
-PA5040019,2234071,Monitoring & reporting,MR,2022-07-01,2022-07-31,Resolved,140,0700
-PA5040019,2332769,Monitoring & reporting,MON,2023-07-01,2023-07-31,Resolved,111,8000
-PA5040019,2412351,"Other (public notice, etc.)",Other,2024-01-11,2024-12-27,Resolved,410,7500
-PA5040019,2427689,"Other (public notice, etc.)",Other,2024-07-01,2024-10-02,Resolved,420,7000
-PA5040019,2501594,"Other (public notice, etc.)",Other,2024-10-01,2025-01-29,Resolved,420,7000
-PA5040019,2507489,Monitoring & reporting,MR,2024-10-01,2024-12-31,Resolved,220,2950
-PA5040019,2507488,Monitoring & reporting,MR,2024-10-01,2024-12-31,Resolved,220,2456
-PA5040019,2527260,Monitoring & reporting,MR,2025-07-01,2025-07-31,Resolved,140,0700
-PA5040019,2531364,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,220,2456
-PA5040019,2531365,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,220,2950
-PA5040019,2531366,Monitoring & reporting,MON,2025-09-01,2025-09-30,Resolved,111,8000
-PA7360156,2129291,"Other (public notice, etc.)",Other,2021-07-01,2021-09-21,Resolved,420,7000
-PA7360156,2232226,Monitoring & reporting,MR,2022-07-01,2022-11-30,Resolved,350,5000
-PA7360156,2312110,Monitoring & reporting,MR,2023-01-01,2025-04-30,Resolved,350,5000
-PA7360156,2408901,Monitoring & reporting,MR,2023-10-01,2023-12-31,Resolved,340,4030
-PA7360156,2408900,Monitoring & reporting,MR,2023-10-01,2023-12-31,Resolved,340,4020
-PA7360156,2433226,Health-based,MCL,2024-07-01,2024-09-30,Resolved,340,4000
-PA7360156,2516843,Health-based,MCL,2025-01-01,2025-03-31,Resolved,340,4000
-PA7360156,2516846,"Other (public notice, etc.)",Other,2025-05-11,2025-11-20,Resolved,410,7500
-PA7380009,2221855,Monitoring & reporting,MR,2022-01-01,2022-03-31,Resolved,320,2063
-WI6100331,2100104,"Other (public notice, etc.)",Other,2021-07-01,2022-05-16,Resolved,420,7000
-WI6100331,2100105,"Other (public notice, etc.)",Other,2021-07-01,2022-05-16,Resolved,420,7000
-WI6100331,2200106,Monitoring & reporting,MR,2022-01-01,2022-09-02,Resolved,350,5000
-WI6100331,2200107,"Other (public notice, etc.)",Other,2022-07-01,2022-09-06,Resolved,420,7000
-WI6100331,2200108,"Other (public notice, etc.)",Other,2022-07-01,2022-09-06,Resolved,420,7000
-WI6100331,2500114,"Other (public notice, etc.)",Other,2025-07-01,2025-07-18,Resolved,420,7000
-WI6100331,2500113,"Other (public notice, etc.)",Other,2025-07-01,2025-07-18,Resolved,420,7000
 WV3300101,1426,Monitoring & reporting,MR,2022-07-01,2022-07-31,Resolved,122,0300
 WV3300101,1428,Monitoring & reporting,MR,2025-06-01,2025-06-30,Resolved,121,0200
 WV3300103,5002515,Monitoring & reporting,MR,2021-09-01,2022-08-31,Archived,220,2950
@@ -268,6 +134,16 @@ WV3300227,6147,Monitoring & reporting,MR,2022-10-01,2022-12-31,Resolved,220,2456
 WV3300227,6168,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,332,1005
 WV3300227,6174,Monitoring & reporting,MR,2025-06-01,2025-06-30,Archived,121,0200
 WV3300227,6175,Monitoring & reporting,MR,2025-06-01,2025-06-30,Archived,210,0999
+WV3300229,620336,Monitoring & reporting,MR,2021-01-01,2021-03-31,Archived,340,4020
+WV3300229,620337,"Other (public notice, etc.)",Other,2021-05-13,2023-10-18,Resolved,410,7500
+WV3300229,620338,Monitoring & reporting,MR,2021-07-01,2021-09-30,Archived,340,4000
+WV3300229,620339,Monitoring & reporting,MR,2021-07-01,2021-09-30,Archived,340,4030
+WV3300229,620344,Monitoring & reporting,MR,2022-01-01,2022-03-31,Archived,340,4030
+WV3300229,620343,"Other (public notice, etc.)",Other,2022-02-12,2022-04-11,Resolved,410,7500
+WV3300229,620345,"Other (public notice, etc.)",Other,2022-05-14,2023-10-18,Resolved,410,7500
+WV3300229,620347,Monitoring & reporting,MR,2022-10-01,,Unaddressed,350,5000
+WV3300229,620348,"Other (public notice, etc.)",Other,2022-11-16,2023-10-18,Resolved,410,7500
+WV3300229,620351,"Other (public notice, etc.)",Other,2023-05-06,2023-10-18,Resolved,410,7500
 WV3300230,5013019,Monitoring & reporting,MR,2021-07-01,2021-09-30,Archived,320,2040
 WV3300230,5013021,Monitoring & reporting,MR,2021-10-01,2021-12-31,Archived,320,2383
 WV3300230,5013040,"Other (public notice, etc.)",Other,2022-11-16,2023-09-18,Resolved,410,7500
@@ -299,6 +175,13 @@ WV3300237,37,"Other (public notice, etc.)",Other,2021-11-13,2022-03-01,Resolved,
 WV3300237,36,"Other (public notice, etc.)",Other,2021-11-13,2022-03-01,Resolved,410,7500
 WV3300237,39,"Other (public notice, etc.)",Other,2023-07-01,2024-03-13,Resolved,420,7000
 WV3300237,40,"Other (public notice, etc.)",Other,2025-07-01,,Unaddressed,420,7000
+WV3300238,161,Monitoring & reporting,MR,2021-07-01,2021-09-22,Resolved,350,5000
+WV3300238,162,"Other (public notice, etc.)",Other,2021-11-24,2024-01-30,Resolved,410,7500
+WV3300238,167,Monitoring & reporting,MR,2024-01-01,,Unaddressed,350,5000
+WV3300238,168,Monitoring & reporting,MR,2024-09-29,,Unaddressed,350,5000
+WV3300238,169,Monitoring & reporting,MR,2025-01-01,,Unaddressed,350,5000
+WV3300238,170,"Other (public notice, etc.)",Other,2025-02-15,2026-02-06,Resolved,410,7500
+WV3300238,171,Monitoring & reporting,MR,2025-09-29,,Unaddressed,350,5000
 WV3300243,161513,Health-based,TT,2021-08-15,2022-08-01,Resolved,140,0700
 WV3300243,161521,Health-based,TT,2024-08-13,2026-06-04,Resolved,111,8000
 WV3300243,161522,"Other (public notice, etc.)",Other,2024-11-11,2024-12-26,Resolved,410,7500
@@ -2893,6 +2776,25 @@ WV3301947,5029685,Monitoring & reporting,MR,2025-11-01,2025-11-30,Archived,140,0
 WV3301947,5029686,"Other (public notice, etc.)",Other,2025-11-14,,Unaddressed,140,0700
 WV3301947,5029681,"Other (public notice, etc.)",Other,2025-11-15,,Unaddressed,410,7500
 WV3301947,5029688,Monitoring & reporting,MR,2025-12-01,2025-12-31,Archived,140,0700
+WV3301949,5001520,Monitoring & reporting,MR,2021-01-01,2023-12-31,Archived,220,2456
+WV3301949,5001521,Monitoring & reporting,MR,2021-01-01,2023-12-31,Archived,220,2950
+WV3301949,5001514,"Other (public notice, etc.)",Other,2021-12-16,2024-04-12,Resolved,410,7500
+WV3301949,5001516,Monitoring & reporting,MR,2022-04-01,2022-04-30,Archived,140,0700
+WV3301949,5001518,Monitoring & reporting,MR,2022-10-01,2022-12-31,Archived,210,0999
+WV3301949,5001519,Monitoring & reporting,MON,2022-12-01,2022-12-31,Archived,111,8000
+WV3301949,5001522,Monitoring & reporting,MR,2023-01-01,2023-12-31,Archived,331,1040
+WV3301949,5001523,"Other (public notice, etc.)",Other,2024-02-16,2024-04-12,Resolved,410,7500
+WV3301949,5001524,"Other (public notice, etc.)",Other,2024-02-16,2024-04-12,Resolved,410,7500
+WV3301949,5001526,Monitoring & reporting,MR,2024-04-01,2024-04-30,Archived,140,0700
+WV3301949,5001528,Monitoring & reporting,MR,2024-09-01,2024-09-30,Archived,140,0700
+WV3301949,5001529,Monitoring & reporting,MR,2024-12-01,2024-12-31,Archived,140,0700
+WV3301949,5001531,Monitoring & reporting,MR,2025-01-01,2025-01-31,Archived,140,0700
+WV3301949,5001534,Monitoring & reporting,MR,2025-04-01,2025-04-30,Resolved,140,0700
+WV3301949,5001535,"Other (public notice, etc.)",Other,2025-07-01,2025-08-11,Resolved,420,7000
+WV3301949,5001537,Monitoring & reporting,MR,2025-08-01,2025-08-31,Archived,140,0700
+WV3301949,5001541,Monitoring & reporting,MR,2025-10-01,2025-10-31,Archived,210,0999
+WV3301949,5001538,"Other (public notice, etc.)",Other,2025-10-01,,Unaddressed,420,7000
+WV3301949,5001540,Monitoring & reporting,MON,2025-10-01,2025-10-31,Archived,111,8000
 WV3301963,5017175,Monitoring & reporting,MR,2021-09-01,2022-08-31,Archived,220,2456
 WV3301963,5017174,Monitoring & reporting,MR,2021-09-01,2022-08-31,Archived,220,2950
 WV3301963,5017172,Monitoring & reporting,MR,2021-10-01,2021-12-31,Archived,320,2383
@@ -7251,6 +7153,8 @@ WV3303308,199905,Monitoring & reporting,MR,2025-09-29,2025-08-12,Resolved,350,50
 WV3303308,199906,"Other (public notice, etc.)",Other,2025-10-01,2025-12-08,Resolved,420,7000
 WV3303308,199907,Health-based,TT,2025-11-01,2025-11-30,Resolved,122,0300
 WV3303308,199908,Health-based,TT,2025-12-01,2025-12-31,Resolved,122,0300
+WV3303310,5022512,Monitoring & reporting,MR,2021-01-01,2021-12-31,Archived,331,1041
+WV3303310,5022513,Monitoring & reporting,MR,2021-01-01,2021-12-31,Archived,331,1040
 WV3303313,171222,Monitoring & reporting,MR,2025-03-01,2025-03-31,Resolved,140,0700
 WV3303315,153313,Monitoring & reporting,MR,2022-04-01,2022-04-30,Resolved,140,0700
 WV3303317,5034387,Monitoring & reporting,MR,2021-01-01,2021-12-31,Archived,331,1041
@@ -7956,6 +7860,67 @@ WV3303909,454048,"Other (public notice, etc.)",Other,2023-11-16,2023-05-09,Resol
 WV3303909,454049,Monitoring & reporting,MR,2023-12-30,2024-02-05,Resolved,220,2950
 WV3303909,454051,"Other (public notice, etc.)",Other,2025-10-01,2025-12-29,Resolved,420,7000
 WV3303909,454052,Monitoring & reporting,MON,2025-10-01,2025-10-31,Archived,111,8000
+WV3303912,788793,Monitoring & reporting,MR,2021-01-01,2023-12-31,Resolved,320,2036
+WV3303912,788795,Monitoring & reporting,MR,2021-01-01,2023-12-31,Resolved,320,2039
+WV3303912,788798,Monitoring & reporting,MR,2021-01-01,2023-12-31,Resolved,320,2046
+WV3303912,788799,Monitoring & reporting,MR,2021-01-01,2023-12-31,Resolved,320,2050
+WV3303912,788800,Monitoring & reporting,MR,2021-01-01,2023-12-31,Resolved,320,2051
+WV3303912,788801,Monitoring & reporting,MR,2021-01-01,2023-12-31,Resolved,320,2065
+WV3303912,788802,Monitoring & reporting,MR,2021-01-01,2023-12-31,Resolved,320,2067
+WV3303912,788803,Monitoring & reporting,MR,2021-01-01,2023-12-31,Resolved,320,2105
+WV3303912,788790,Monitoring & reporting,MR,2021-01-01,2023-12-31,Resolved,320,2010
+WV3303912,788792,Monitoring & reporting,MR,2021-01-01,2023-12-31,Resolved,320,2035
+WV3303912,788804,Monitoring & reporting,MR,2021-01-01,2023-12-31,Resolved,320,2306
+WV3303912,788806,Monitoring & reporting,MR,2021-01-01,2023-12-31,Resolved,320,2959
+WV3303912,788752,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,333,1036
+WV3303912,788797,Monitoring & reporting,MR,2021-01-01,2023-12-31,Resolved,320,2042
+WV3303912,788805,Monitoring & reporting,MR,2021-01-01,2023-12-31,Resolved,320,2383
+WV3303912,788791,Monitoring & reporting,MR,2021-01-01,2023-12-31,Resolved,320,2015
+WV3303912,788796,Monitoring & reporting,MR,2021-01-01,2023-12-31,Resolved,320,2040
+WV3303912,788794,Monitoring & reporting,MR,2021-01-01,2023-12-31,Resolved,320,2037
+WV3303912,788713,"Other (public notice, etc.)",Other,2021-02-14,2021-07-02,Resolved,410,7500
+WV3303912,788743,Monitoring & reporting,MR,2021-03-01,2021-05-31,Resolved,220,2950
+WV3303912,788744,Monitoring & reporting,MR,2021-03-01,2021-05-31,Resolved,220,2456
+WV3303912,788717,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,340,4000
+WV3303912,788718,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,340,4030
+WV3303912,788719,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,310,2983
+WV3303912,788740,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,210,2920
+WV3303912,788716,"Other (public notice, etc.)",Other,2021-05-14,2021-07-02,Resolved,410,7500
+WV3303912,788749,Monitoring & reporting,MR,2021-06-01,2021-08-31,Resolved,220,2456
+WV3303912,788748,Monitoring & reporting,MR,2021-06-01,2021-08-31,Resolved,220,2950
+WV3303912,788745,Monitoring & reporting,MR,2021-07-01,2021-09-30,Resolved,210,0999
+WV3303912,788782,Monitoring & reporting,MR,2021-09-01,2021-11-30,Resolved,220,2950
+WV3303912,788781,Monitoring & reporting,MR,2021-09-01,2021-11-30,Resolved,220,2456
+WV3303912,788777,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2996
+WV3303912,788755,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,340,4030
+WV3303912,788756,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,331,1040
+WV3303912,788758,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2380
+WV3303912,788759,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2955
+WV3303912,788761,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2968
+WV3303912,788764,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2977
+WV3303912,788768,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2982
+WV3303912,788771,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2985
+WV3303912,788773,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2989
+WV3303912,788774,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2990
+WV3303912,788775,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2991
+WV3303912,788776,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2992
+WV3303912,788754,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,340,4000
+WV3303912,788760,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2964
+WV3303912,788769,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2983
+WV3303912,788772,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2987
+WV3303912,788767,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2981
+WV3303912,788779,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,210,0999
+WV3303912,788766,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2980
+WV3303912,788763,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2976
+WV3303912,788750,"Other (public notice, etc.)",Other,2021-10-01,2026-03-23,Resolved,420,7000
+WV3303912,788762,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2969
+WV3303912,788765,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2979
+WV3303912,788770,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2984
+WV3303912,788757,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,310,2378
+WV3303912,788778,Monitoring & reporting,MON,2021-12-01,2021-12-31,Resolved,111,8000
+WV3303912,788786,"Other (public notice, etc.)",Other,2022-10-01,,Unaddressed,420,7000
+WV3303912,788788,Health-based,TT,2023-01-01,2023-03-31,Resolved,210,2920
+WV3303912,788815,Monitoring & reporting,MR,2025-06-01,2025-06-30,Resolved,210,0999
 WV3303914,5004679,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,333,1085
 WV3303914,5004670,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,333,1015
 WV3303914,5004671,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,333,1020
@@ -8135,6 +8100,24 @@ WV3303923,162448,"Other (public notice, etc.)",Other,2021-10-01,,Unaddressed,420
 WV3303923,162449,"Other (public notice, etc.)",Other,2022-10-01,2023-01-26,Resolved,420,7000
 WV3303923,162453,Monitoring & reporting,MR,2023-01-01,2025-12-31,Archived,331,1041
 WV3303923,162452,Monitoring & reporting,MR,2025-12-01,2025-12-31,Archived,210,0999
+WV3303924,83922,Monitoring & reporting,MR,2021-03-01,2021-05-31,Resolved,220,2456
+WV3303924,83923,Monitoring & reporting,MR,2021-03-01,2021-05-31,Resolved,220,2950
+WV3303924,83921,"Other (public notice, etc.)",Other,2021-05-14,2021-07-02,Resolved,410,7500
+WV3303924,83920,"Other (public notice, etc.)",Other,2021-05-14,2022-02-18,Resolved,410,7500
+WV3303924,83925,Monitoring & reporting,MR,2021-07-01,2021-09-30,Resolved,210,0999
+WV3303924,83924,Monitoring & reporting,MON,2021-08-01,2021-08-31,Resolved,111,8000
+WV3303924,83929,Monitoring & reporting,MR,2021-09-01,2021-11-30,Resolved,220,2456
+WV3303924,83930,Monitoring & reporting,MR,2021-09-01,2021-11-30,Resolved,220,2950
+WV3303924,83928,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,210,0999
+WV3303924,83926,"Other (public notice, etc.)",Other,2021-10-01,2026-03-23,Resolved,420,7000
+WV3303924,83927,Monitoring & reporting,MON,2021-12-01,2021-12-31,Resolved,111,8000
+WV3303924,83934,Monitoring & reporting,MR,2022-10-01,2022-12-31,Resolved,210,0999
+WV3303924,83932,Monitoring & reporting,MR,2022-12-01,2022-12-31,Resolved,121,0200
+WV3303924,83933,Monitoring & reporting,MON,2022-12-01,2022-12-31,Resolved,111,8000
+WV3303924,83936,Monitoring & reporting,MR,2023-10-01,2023-12-31,Resolved,220,2456
+WV3303924,83935,Monitoring & reporting,MR,2023-10-01,2023-12-31,Resolved,220,2950
+WV3303924,83937,Monitoring & reporting,MR,2024-01-01,2024-03-31,Resolved,220,2950
+WV3303924,83938,Monitoring & reporting,MR,2024-01-01,2024-03-31,Resolved,220,2456
 WV3304011,637,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,310,2977
 WV3304011,636,Monitoring & reporting,MR,2023-07-01,2023-07-31,Resolved,122,0300
 WV3304011,638,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,220,2456

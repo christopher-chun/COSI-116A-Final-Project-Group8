@@ -17,15 +17,19 @@ function systemSearch(map, dispatcher) {
   const states = new Set(rows.map((row) => row.state));
   const cityHint = 'Type at least two characters. Add a state to narrow the results.';
 
+  function showSystem(system) {
+    input.property('value', system.name);
+    results.selectAll('*').remove();
+    message.text(`Selected ${system.name} (${system.pwsid}). See its history below.`);
+  }
+
   function choose(target) {
     dispatcher.call('filterChanged', chart, { states: [target.state], pwsid: target.pwsid || null });
-    input.property('value', target.fullname || target.name);
-    results.selectAll('*').remove();
-    message.text(
-      target.pwsid
-        ? `Selected ${target.name} (${target.pwsid}). Records are shown below.`
-        : `Selected ${target.fullname}, ${target.state}.`,
-    );
+    if (!target.pwsid) {
+      results.selectAll('*').remove();
+      input.property('value', target.fullname);
+      message.text(`Map lookup for ${target.fullname}, ${target.state}.`);
+    }
     map.locateResult(target);
     // A utility has two destinations. Keep the lookup in place until the reader chooses one.
     if (target.pwsid) input.node().focus({ preventScroll: true });
@@ -167,9 +171,18 @@ function systemSearch(map, dispatcher) {
       d3.select('.search-tip').property('hidden', !selection.pwsid);
       const system = systemsById.get(selection.pwsid);
       if (system) {
-        if (previous.pwsid !== selection.pwsid) input.property('value', system.name);
+        if (previous.pwsid !== selection.pwsid || previous.states !== selection.states)
+          showSystem(system);
         systemHistory.showDetails(system, selection);
-      } else systemHistory.clear();
+      } else {
+        systemHistory.clear();
+        // A filter change can remove a utility without another keystroke. Keep unfinished
+        // queries, but never describe a dismissed result as the current selection.
+        const stateChanged = previous.states.join() !== selection.states.join();
+        if ((previous.pwsid || stateChanged) && !results.node().childElementCount) {
+          input.property('value', '');
+        }
+      }
       if (!input.property('value') || results.node().childElementCount) render();
     });
     return chart;

@@ -1,36 +1,43 @@
 pwsid,violation_id,violation_type,category,begin,end,status,rule_code,contaminant_code
-ME0007378,55845,Health-based,TT,2021-05-23,2021-08-30,Resolved,111,8000
-ME0007378,55846,Monitoring & reporting,RPT,2021-09-12,2021-09-14,Resolved,111,8000
-ME0007378,55847,"Other (public notice, etc.)",Other,2022-07-01,2023-03-17,Resolved,420,7000
-NH0752020,2100538,Monitoring & reporting,MR,2021-12-30,2022-01-20,Resolved,350,5000
-NH0752020,2300540,Monitoring & reporting,MR,2023-09-10,2023-10-02,Resolved,140,3014
-NH2401020,2100323,Monitoring & reporting,MR,2021-07-01,2021-10-01,Resolved,220,2456
-NH2401020,2100324,Monitoring & reporting,MR,2021-07-01,2021-10-01,Resolved,220,2950
-NH2401020,2100325,Monitoring & reporting,MR,2021-07-01,2021-10-01,Resolved,210,0999
-NH2401020,2200329,"Other (public notice, etc.)",Other,2022-07-01,2023-07-01,Resolved,420,7000
-NH2401020,2300335,Monitoring & reporting,MR,2023-07-01,2023-10-01,Resolved,220,2456
-NH2401020,2300336,Monitoring & reporting,MR,2023-07-01,2023-10-01,Resolved,210,0999
-NH2401020,2300334,Monitoring & reporting,MR,2023-07-01,2023-10-01,Resolved,220,2950
-NH2401020,2300338,"Other (public notice, etc.)",Other,2023-11-30,2023-12-19,Resolved,410,7500
-NH2401020,2300340,"Other (public notice, etc.)",Other,2023-11-30,,Unaddressed,410,7500
-NH2401020,2300339,"Other (public notice, etc.)",Other,2023-11-30,,Unaddressed,410,7500
-NH2401020,2400341,Monitoring & reporting,MR,2024-07-01,2024-10-01,Resolved,220,2950
-NH2401020,2400342,Monitoring & reporting,MR,2024-07-01,2024-10-01,Resolved,220,2456
-NH2401020,2400344,"Other (public notice, etc.)",Other,2024-11-28,,Unaddressed,410,7500
-NH2401020,2400343,"Other (public notice, etc.)",Other,2024-11-28,,Unaddressed,410,7500
-NH2401020,2500345,Monitoring & reporting,MR,2025-04-01,2025-04-22,Resolved,350,5000
-NH2401030,2100017,Monitoring & reporting,MR,2021-07-01,2021-10-01,Resolved,210,0999
-NH2401030,2200018,"Other (public notice, etc.)",Other,2022-07-01,2023-08-03,Resolved,420,7000
-NH2401030,2300020,Monitoring & reporting,MR,2023-07-01,2023-10-01,Resolved,220,2456
-NH2401030,2300021,Monitoring & reporting,MR,2023-07-01,2023-10-01,Resolved,210,0999
-NH2401030,2300019,Monitoring & reporting,MR,2023-07-01,2023-10-01,Resolved,220,2950
-NH2401030,2300024,"Other (public notice, etc.)",Other,2023-11-30,,Unaddressed,410,7500
-NH2401030,2300022,"Other (public notice, etc.)",Other,2023-11-30,2023-12-19,Resolved,410,7500
-NH2401030,2300023,"Other (public notice, etc.)",Other,2023-11-30,,Unaddressed,410,7500
-NH2401030,2500025,Monitoring & reporting,MR,2025-04-01,2025-04-22,Resolved,350,5000
-NY3503598,831,"Other (public notice, etc.)",Other,2022-07-01,2022-08-27,Resolved,420,7000
-NY3503598,835,"Other (public notice, etc.)",Other,2025-06-06,2025-08-28,Resolved,350,5000
-NY3503598,836,Monitoring & reporting,RPT,2025-07-02,,Unaddressed,351,5200
+VT0000196,1232645,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,333,1075
+VT0000196,1232647,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,333,1045
+VT0000196,1232650,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,210,0999
+VT0000196,1232642,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,333,1035
+VT0000196,1232644,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,333,1074
+VT0000196,1232635,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,333,1010
+VT0000196,1232639,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,333,1025
+VT0000196,1232643,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,333,1036
+VT0000196,1232634,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,332,1005
+VT0000196,1232649,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,210,0999
+VT0000196,1232636,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,333,1015
+VT0000196,1232637,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,333,1020
+VT0000196,1232638,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,333,1024
+VT0000196,1232646,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,333,1085
+VT0000196,1232651,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,210,0999
+VT0000196,1232653,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,210,0999
+VT0000196,1232652,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,210,0999
+VT0000196,1232655,Monitoring & reporting,MR,2021-07-01,2021-09-30,Resolved,210,0999
+VT0000196,1232656,Monitoring & reporting,MR,2021-07-01,2021-09-30,Resolved,210,0999
+VT0000196,1232654,Monitoring & reporting,MR,2021-07-01,2021-09-30,Resolved,210,0999
+VT0000196,1232659,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,210,0999
+VT0000196,1232658,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,210,0999
+VT0000196,1232657,Monitoring & reporting,MON,2021-12-01,2021-12-31,Resolved,111,8000
+VT0000196,1232661,Monitoring & reporting,MON,2022-01-01,2022-01-31,Resolved,111,8000
+VT0000196,1232663,Monitoring & reporting,MR,2022-06-01,2023-11-07,Resolved,350,5000
+VT0000196,1232662,"Other (public notice, etc.)",Other,2022-07-01,,Unaddressed,420,7000
+VT0000196,1232666,Monitoring & reporting,MR,2022-07-01,2022-09-30,Archived,331,1040
+VT0000196,1232667,Monitoring & reporting,MON,2022-10-01,2022-10-31,Resolved,111,8000
+VT0000196,1232671,Monitoring & reporting,MON,2023-04-01,2023-04-30,Resolved,111,8000
+VT0000196,1232673,"Other (public notice, etc.)",Other,2023-07-01,,Unaddressed,420,7000
+VT0000196,1232674,"Other (public notice, etc.)",Other,2024-07-01,2024-10-16,Resolved,420,7000
+VT0000196,1232675,Monitoring & reporting,MON,2024-07-01,2024-07-31,Resolved,111,8000
+VT0000196,1232676,Monitoring & reporting,MR,2024-07-07,2024-07-31,Resolved,140,3014
+VT0000196,1232678,Health-based,TT,2024-09-05,2026-02-19,Resolved,111,8000
+VT0000196,1232677,Monitoring & reporting,MR,2024-12-30,,Unaddressed,350,5000
+VT0000196,1232679,"Other (public notice, etc.)",Other,2025-05-18,2025-06-16,Resolved,410,7500
+VT0000196,1232681,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,331,1040
+VT0000196,1232680,"Other (public notice, etc.)",Other,2025-07-01,,Unaddressed,420,7000
+VT0000196,1232683,Monitoring & reporting,MR,2025-08-09,2025-09-25,Resolved,140,3014
 VT0005003,526287,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,220,2950
 VT0005003,526288,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,220,2456
 VT0005003,526289,"Other (public notice, etc.)",Other,2023-07-01,2024-01-22,Resolved,420,7000
@@ -89,6 +96,9 @@ VT0005022,8,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,220,2950
 VT0005023,1240869,Health-based,TT,2024-10-17,2026-08-27,Resolved,351,5200
 VT0005023,1240871,Monitoring & reporting,RPT,2025-07-01,2026-05-22,Resolved,351,5200
 VT0005023,1240870,Monitoring & reporting,MR,2025-12-30,,Unaddressed,350,5000
+VT0005027,1325893,Monitoring & reporting,MR,2024-07-01,2024-09-30,Resolved,333,1024
+VT0005027,1325892,Monitoring & reporting,MR,2024-07-01,2024-09-30,Resolved,333,1024
+VT0005027,1325894,"Other (public notice, etc.)",Other,2025-07-01,2025-08-29,Resolved,420,7000
 VT0005031,999058,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,210,0999
 VT0005031,999057,Monitoring & reporting,MON,2021-05-01,2021-05-31,Resolved,111,8000
 VT0005031,999059,"Other (public notice, etc.)",Other,2022-07-01,2022-07-10,Resolved,420,7000
@@ -311,6 +321,8 @@ VT0005078,1163775,Monitoring & reporting,MR,2024-10-31,,Unaddressed,350,5000
 VT0005079,463802,Monitoring & reporting,MR,2025-07-01,2025-09-30,Archived,220,2950
 VT0005079,463803,Monitoring & reporting,MR,2025-07-01,2025-09-30,Archived,220,2456
 VT0005084,1132110,Monitoring & reporting,MR,2022-10-01,2022-12-31,Resolved,333,1094
+VT0005086,469127,Monitoring & reporting,MR,2021-10-01,2022-12-30,Resolved,350,5000
+VT0005086,469128,Monitoring & reporting,RPT,2025-07-02,,Unaddressed,351,5200
 VT0005087,8,Monitoring & reporting,MR,2025-07-01,2025-09-30,Archived,220,2456
 VT0005087,7,Monitoring & reporting,MR,2025-07-01,2025-09-30,Archived,220,2950
 VT0005089,470013,Monitoring & reporting,MR,2021-10-01,2022-12-30,Resolved,350,5000
@@ -423,6 +435,9 @@ VT0005152,1316423,"Other (public notice, etc.)",Other,2025-07-01,2025-07-08,Reso
 VT0005153,1332526,Monitoring & reporting,MR,2023-07-31,,Unaddressed,140,3014
 VT0005153,1332527,Monitoring & reporting,MR,2024-10-01,2024-09-24,Resolved,331,1040
 VT0005154,1327614,Monitoring & reporting,MR,2025-12-30,2026-03-12,Resolved,350,5000
+VT0005155,789272,"Other (public notice, etc.)",Other,2023-07-01,2023-11-10,Resolved,420,7000
+VT0005155,789274,Monitoring & reporting,MR,2024-12-20,,Unaddressed,140,3014
+VT0005155,789273,Monitoring & reporting,MR,2024-12-30,2025-03-17,Resolved,350,5000
 VT0005158,1023721,Monitoring & reporting,MON,2022-07-01,2022-07-31,Resolved,111,8000
 VT0005158,1023722,Monitoring & reporting,MON,2022-11-01,2022-11-30,Resolved,111,8000
 VT0005158,1023725,Monitoring & reporting,MON,2023-05-01,2023-05-31,Resolved,111,8000
@@ -1133,6 +1148,14 @@ VT0005322,1059543,"Other (public notice, etc.)",Other,2023-07-01,2023-07-05,Reso
 VT0005322,1059544,Monitoring & reporting,MR,2024-12-30,,Unaddressed,350,5000
 VT0005323,652720,Monitoring & reporting,MR,2022-04-01,2022-06-30,Resolved,331,1040
 VT0005323,652723,"Other (public notice, etc.)",Other,2024-07-01,2024-12-06,Resolved,420,7000
+VT0005324,1330950,Health-based,MCL,2021-01-01,2021-03-31,Resolved,340,4006
+VT0005324,1330952,Health-based,MCL,2021-04-01,2021-06-30,Resolved,340,4006
+VT0005324,1330953,Health-based,MCL,2021-07-01,2021-09-30,Resolved,340,4006
+VT0005324,1330955,Monitoring & reporting,MR,2021-07-01,2021-09-30,Resolved,331,1040
+VT0005324,1330954,Health-based,MCL,2021-10-01,2021-12-31,Resolved,340,4006
+VT0005324,1330958,Health-based,TT,2022-12-29,2023-05-23,Resolved,350,5000
+VT0005324,1330959,"Other (public notice, etc.)",Other,2024-07-01,2024-11-21,Resolved,420,7000
+VT0005324,1330962,"Other (public notice, etc.)",Other,2025-07-01,2025-12-09,Resolved,420,7000
 VT0005325,1163997,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,331,1040
 VT0005325,1163998,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,331,1040
 VT0005325,1164050,"Other (public notice, etc.)",Other,2022-07-01,2022-08-24,Resolved,420,7000
@@ -1148,6 +1171,14 @@ VT0005330,1349620,Monitoring & reporting,MR,2023-01-01,2024-08-13,Resolved,220,2
 VT0005330,1349621,Monitoring & reporting,MR,2023-01-01,2024-08-13,Resolved,220,2456
 VT0005330,1349624,Monitoring & reporting,MON,2023-08-01,2023-08-31,Resolved,111,8000
 VT0005330,1349625,Health-based,TT,2024-10-17,2025-02-19,Resolved,351,5200
+VT0005331,1339428,"Other (public notice, etc.)",Other,2022-07-01,2022-09-08,Resolved,420,7000
+VT0005331,1339433,Health-based,MCL,2023-10-01,2023-12-31,Resolved,340,4010
+VT0005331,1339434,Health-based,MCL,2024-01-01,2024-03-31,Resolved,340,4010
+VT0005331,1339440,Monitoring & reporting,MR,2024-01-01,2026-12-31,Unaddressed,220,2456
+VT0005331,1339439,Monitoring & reporting,MR,2024-01-01,2026-12-31,Unaddressed,220,2950
+VT0005331,1339435,Health-based,TT,2024-10-17,2026-08-06,Resolved,351,5200
+VT0005331,1339438,"Other (public notice, etc.)",Other,2025-07-01,2025-08-26,Resolved,420,7000
+VT0005331,1339441,Monitoring & reporting,RPT,2025-07-02,,Unaddressed,351,5200
 VT0005339,1339040,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,220,2456
 VT0005339,1339039,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,220,2950
 VT0005339,1339042,Monitoring & reporting,MR,2022-06-01,2023-09-25,Resolved,350,5000
@@ -1161,6 +1192,8 @@ VT0005344,1327229,Monitoring & reporting,MR,2021-07-01,2021-09-30,Resolved,331,1
 VT0005344,1327231,Monitoring & reporting,MR,2023-10-14,2023-10-24,Resolved,140,3014
 VT0005357,1315319,"Other (public notice, etc.)",Other,2022-07-01,2022-09-06,Resolved,420,7000
 VT0005357,1315320,"Other (public notice, etc.)",Other,2025-07-01,2025-09-30,Resolved,420,7000
+VT0005375,1152712,Monitoring & reporting,MR,2022-07-01,2022-09-30,Resolved,333,1024
+VT0005375,1152713,Monitoring & reporting,MR,2023-07-01,2023-09-30,Resolved,331,1040
 VT0005379,1311610,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,331,1040
 VT0005379,1311611,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,340,4020
 VT0005379,1311613,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,310,2378
@@ -1296,6 +1329,18 @@ VT0005424,1322553,Monitoring & reporting,MON,2022-08-01,2022-08-31,Resolved,111,
 VT0005424,1322554,Monitoring & reporting,MON,2023-01-01,2023-01-31,Resolved,111,8000
 VT0005424,1322555,Monitoring & reporting,MON,2025-12-01,2025-12-31,Resolved,111,8000
 VT0005426,1238136,Monitoring & reporting,MR,2023-07-01,2023-09-30,Resolved,331,1040
+VT0005427,201391,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,332,1005
+VT0005427,201392,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,333,1010
+VT0005427,201394,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,333,1020
+VT0005427,201400,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,333,1036
+VT0005427,201395,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,333,1024
+VT0005427,201403,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,333,1085
+VT0005427,201404,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,333,1045
+VT0005427,201402,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,333,1075
+VT0005427,201396,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,333,1025
+VT0005427,201401,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,333,1074
+VT0005427,201393,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,333,1015
+VT0005427,201399,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,333,1035
 VT0005435,1251014,"Other (public notice, etc.)",Other,2024-07-01,2024-10-02,Resolved,420,7000
 VT0005442,667515,Monitoring & reporting,MR,2021-01-01,2023-01-03,Resolved,220,2456
 VT0005442,667514,Monitoring & reporting,MR,2021-01-01,2023-01-03,Resolved,220,2950
@@ -1314,6 +1359,7 @@ VT0005452,1347938,"Other (public notice, etc.)",Other,2022-07-01,2025-06-24,Reso
 VT0005452,1347943,Monitoring & reporting,MR,2022-12-20,,Unaddressed,140,3014
 VT0005452,1347945,Monitoring & reporting,MR,2023-07-01,2023-09-30,Resolved,332,1005
 VT0005452,1347946,"Other (public notice, etc.)",Other,2023-07-01,2023-11-28,Resolved,420,7000
+VT0005462,1274010,"Other (public notice, etc.)",Other,2022-07-01,2022-08-31,Resolved,420,7000
 VT0005469,1265213,Monitoring & reporting,MON,2022-05-01,2022-05-31,Resolved,111,8000
 VT0005469,1265215,Monitoring & reporting,RPT,2025-07-02,2026-06-02,Resolved,351,5200
 VT0005476,1312416,Monitoring & reporting,MR,2021-10-01,2022-12-30,Resolved,350,5000
@@ -1346,6 +1392,8 @@ VT0005499,1343354,Monitoring & reporting,MR,2021-10-01,2023-07-19,Resolved,350,5
 VT0005499,1343369,Monitoring & reporting,MR,2022-04-01,2022-04-05,Resolved,331,1040
 VT0005499,1343366,Monitoring & reporting,MR,2022-06-01,2023-07-19,Resolved,350,5000
 VT0005499,1343365,"Other (public notice, etc.)",Other,2022-07-01,2023-05-17,Resolved,420,7000
+VT0005502,1055930,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,331,1040
+VT0005502,1055931,"Other (public notice, etc.)",Other,2023-07-01,2023-12-22,Resolved,420,7000
 VT0005503,484618,Monitoring & reporting,RPT,2025-07-02,2026-06-11,Resolved,351,5200
 VT0005504,1154964,Monitoring & reporting,MR,2022-04-01,2022-06-30,Resolved,331,1040
 VT0005504,1154970,Monitoring & reporting,MR,2024-07-01,2025-02-28,Resolved,350,5000
@@ -1354,6 +1402,9 @@ VT0005504,1154972,Monitoring & reporting,MON,2025-10-01,2025-10-31,Resolved,111,
 VT0005513,568997,"Other (public notice, etc.)",Other,2023-07-01,2023-09-22,Resolved,420,7000
 VT0005513,568998,"Other (public notice, etc.)",Other,2024-07-01,2024-11-22,Resolved,420,7000
 VT0005513,568999,Monitoring & reporting,MR,2025-12-30,,Unaddressed,350,5000
+VT0005515,823612,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,220,2950
+VT0005515,823613,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,220,2456
+VT0005515,823614,"Other (public notice, etc.)",Other,2025-07-01,,Unaddressed,420,7000
 VT0005517,1317911,Monitoring & reporting,MR,2022-04-01,2022-05-09,Resolved,210,0999
 VT0005517,1317913,Monitoring & reporting,MON,2024-01-01,2024-01-31,Resolved,111,8000
 VT0005517,1317914,Monitoring & reporting,MON,2025-01-01,2025-01-31,Resolved,111,8000
@@ -1482,6 +1533,10 @@ VT0005565,1329301,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,220,2
 VT0005565,1329302,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,220,2456
 VT0005566,1318010,Monitoring & reporting,MR,2024-04-01,2024-06-30,Resolved,220,2950
 VT0005566,1318011,Monitoring & reporting,MR,2024-04-01,2024-06-30,Resolved,220,2456
+VT0005571,1350941,Monitoring & reporting,MR,2021-07-01,2021-09-30,Resolved,210,0999
+VT0005571,1350942,Monitoring & reporting,MON,2023-03-01,2023-03-31,Resolved,111,8000
+VT0005571,1350944,"Other (public notice, etc.)",Other,2024-07-01,2024-10-11,Resolved,420,7000
+VT0005571,1350945,Monitoring & reporting,MR,2024-08-30,,Unaddressed,350,5000
 VT0005573,851647,Health-based,TT,2024-01-01,2024-06-30,Resolved,350,5000
 VT0005577,1350637,Monitoring & reporting,MR,2021-11-28,2021-11-29,Resolved,140,3014
 VT0005577,1350640,Monitoring & reporting,MR,2023-01-01,2023-03-31,Resolved,340,4000
@@ -1847,6 +1902,9 @@ VT0020439,1238623,Monitoring & reporting,MR,2024-01-01,2024-03-31,Resolved,310,2
 VT0020439,1238615,Monitoring & reporting,MR,2024-01-01,2024-03-31,Resolved,310,2955
 VT0020439,1238613,Monitoring & reporting,MR,2024-01-01,2024-03-31,Resolved,310,2378
 VT0020449,1318914,Monitoring & reporting,MR,2021-01-01,2022-12-30,Resolved,350,5000
+VT0020466,1056215,Monitoring & reporting,MR,2022-06-01,2023-10-16,Resolved,350,5000
+VT0020568,341,Monitoring & reporting,MR,2022-06-01,2023-10-16,Resolved,350,5000
+VT0020568,342,"Other (public notice, etc.)",Other,2023-07-01,2025-05-02,Resolved,420,7000
 VT0020603,1056415,"Other (public notice, etc.)",Other,2022-07-01,2024-01-03,Resolved,420,7000
 VT0020603,1056416,"Other (public notice, etc.)",Other,2023-07-01,2024-01-03,Resolved,420,7000
 VT0020603,1056417,"Other (public notice, etc.)",Other,2024-07-01,2024-11-20,Resolved,420,7000
@@ -1940,6 +1998,10 @@ VT0020796,105,Monitoring & reporting,MON,2025-09-01,2025-09-30,Resolved,111,8000
 VT0020796,106,Monitoring & reporting,MON,2025-10-01,2025-10-31,Resolved,111,8000
 VT0020796,107,Monitoring & reporting,MON,2025-11-01,2025-11-30,Resolved,111,8000
 VT0020796,108,Monitoring & reporting,MON,2025-12-01,2025-12-31,Resolved,111,8000
+VT0020801,1121035,Monitoring & reporting,MON,2024-06-01,2024-06-30,Resolved,111,8000
+VT0020801,1121036,Monitoring & reporting,MR,2024-10-31,,Unaddressed,350,5000
+VT0020801,1121037,"Other (public notice, etc.)",Other,2025-07-01,2025-10-31,Resolved,420,7000
+VT0020801,1121038,Monitoring & reporting,MR,2025-10-01,,Unaddressed,350,5000
 VT0020847,1352724,"Other (public notice, etc.)",Other,2022-07-01,2022-08-22,Resolved,420,7000
 VT0020855,1120018,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,331,1040
 VT0020855,1120024,Monitoring & reporting,MR,2021-07-01,2021-09-30,Resolved,210,0999
@@ -1980,6 +2042,7 @@ VT0020964,12,"Other (public notice, etc.)",Other,2023-07-01,2023-07-12,Resolved,
 VT0020964,13,"Other (public notice, etc.)",Other,2024-07-01,2024-11-20,Resolved,420,7000
 VT0020964,14,Health-based,TT,2024-10-17,,Addressed,351,5200
 VT0020964,15,"Other (public notice, etc.)",Other,2025-07-01,2025-08-20,Resolved,420,7000
+VT0020986,103,Monitoring & reporting,MR,2023-04-01,2023-06-30,Resolved,340,4000
 VT0020997,7,"Other (public notice, etc.)",Other,2025-07-01,2025-10-08,Resolved,420,7000
 VT0021007,371,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,220,2456
 VT0021007,370,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,220,2950
@@ -2020,6 +2083,8 @@ VT0021020,92,Monitoring & reporting,MR,2023-01-01,2024-08-07,Resolved,220,2456
 VT0021020,91,Monitoring & reporting,MR,2023-01-01,2024-08-07,Resolved,220,2950
 VT0021020,93,"Other (public notice, etc.)",Other,2023-07-01,2023-12-11,Resolved,420,7000
 VT0021020,94,"Other (public notice, etc.)",Other,2024-07-01,2024-10-24,Resolved,420,7000
+VT0021029,15,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,210,0999
+VT0021029,16,"Other (public notice, etc.)",Other,2022-07-01,2022-09-20,Resolved,420,7000
 VT0021035,2,Health-based,MCL,2021-09-01,2021-09-30,Resolved,111,8000
 VT0021051,560,"Other (public notice, etc.)",Other,2024-07-01,2024-12-16,Resolved,420,7000
 VT0021051,561,"Other (public notice, etc.)",Other,2025-07-01,2025-09-18,Resolved,420,7000
@@ -2028,6 +2093,8 @@ VT0021054,221,Monitoring & reporting,MR,2024-01-01,2026-12-31,Unaddressed,220,29
 VT0021054,223,Monitoring & reporting,MON,2025-11-01,2025-11-30,Resolved,111,8000
 VT0021057,33,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,220,2950
 VT0021057,34,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,220,2456
+VT0021071,225,"Other (public notice, etc.)",Other,2024-07-01,2024-10-24,Resolved,420,7000
+VT0021071,226,"Other (public notice, etc.)",Other,2025-07-01,2025-10-07,Resolved,420,7000
 VT0021121,19,"Other (public notice, etc.)",Other,2023-07-01,2023-10-30,Resolved,420,7000
 VT0021121,21,Monitoring & reporting,MON,2025-01-01,2025-01-31,Resolved,111,8000
 VT0021121,22,Monitoring & reporting,MR,2025-01-01,2025-12-31,Archived,220,2950
@@ -2063,6 +2130,57 @@ VT0021208,65,Monitoring & reporting,MR,2022-07-01,2022-09-30,Resolved,320,2946
 VT0021208,50,Monitoring & reporting,MR,2022-07-01,2022-09-30,Resolved,320,2040
 VT0021254,15,Health-based,MCL,2021-07-01,2021-07-23,Resolved,111,8000
 VT0021254,17,"Other (public notice, etc.)",Other,2023-07-01,2023-11-10,Resolved,420,7000
+VT0021384,17,Monitoring & reporting,MR,2021-10-01,2022-12-30,Resolved,350,5000
+VT0021384,18,Monitoring & reporting,MON,2023-09-01,2023-09-30,Resolved,111,8000
+VT0021384,19,Monitoring & reporting,MR,2025-01-01,,Unaddressed,350,5000
+VT0021384,50,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2968
+VT0021384,51,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2969
+VT0021384,52,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2976
+VT0021384,53,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2977
+VT0021384,54,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2979
+VT0021384,55,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2980
+VT0021384,57,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2982
+VT0021384,26,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2036
+VT0021384,27,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2037
+VT0021384,28,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2039
+VT0021384,29,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2040
+VT0021384,31,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2042
+VT0021384,32,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2046
+VT0021384,33,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2050
+VT0021384,34,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2051
+VT0021384,35,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2065
+VT0021384,36,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2067
+VT0021384,38,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2110
+VT0021384,39,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2274
+VT0021384,40,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2306
+VT0021384,41,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2326
+VT0021384,42,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2383
+VT0021384,43,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2931
+VT0021384,44,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2946
+VT0021384,46,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2378
+VT0021384,47,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2380
+VT0021384,62,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2989
+VT0021384,65,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2992
+VT0021384,66,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2996
+VT0021384,30,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2041
+VT0021384,21,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2005
+VT0021384,23,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2015
+VT0021384,58,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2983
+VT0021384,20,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,331,1040
+VT0021384,59,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2984
+VT0021384,25,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2035
+VT0021384,61,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2987
+VT0021384,24,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2020
+VT0021384,49,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2964
+VT0021384,56,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2981
+VT0021384,60,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2985
+VT0021384,45,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2959
+VT0021384,22,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2010
+VT0021384,63,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2990
+VT0021384,37,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,320,2105
+VT0021384,48,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2955
+VT0021384,64,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,310,2991
+VT0021384,67,Monitoring & reporting,MON,2025-09-01,2025-09-30,Resolved,111,8000
 VT0021515,46,Monitoring & reporting,MR,2021-01-01,2022-12-30,Resolved,350,5000
 VT0021515,61,"Other (public notice, etc.)",Other,2022-07-01,2022-11-22,Resolved,420,7000
 VT0021515,62,Monitoring & reporting,MON,2023-01-01,2023-01-31,Resolved,111,8000

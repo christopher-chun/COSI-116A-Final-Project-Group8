@@ -1,6 +1,4 @@
 pwsid,violation_id,violation_type,category,begin,end,status,rule_code,contaminant_code
-CA4700627,9601004,Health-based,TT,2024-10-17,,Unaddressed,351,5200
-CA4700627,9601005,Monitoring & reporting,RPT,2024-10-17,,Unaddressed,351,5200
 HI0000130,9901410,Monitoring & reporting,MR,2024-08-01,2024-08-15,Resolved,122,0300
 HI0000131,591,Monitoring & reporting,MR,2022-10-01,,Unaddressed,350,5000
 HI0000168,1,Health-based,TT,2024-10-17,2024-10-20,Resolved,351,5200

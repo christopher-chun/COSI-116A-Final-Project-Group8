@@ -43,6 +43,13 @@ function createSystemHistory() {
         `${Number(system.population_served).toLocaleString()} people reported served · ${system.primary_source} · ${Number(system.violations).toLocaleString()} violations beginning 2021–2025`,
       );
     const status = host.append('p').attr('role', 'status').text('Loading recorded violations…');
+    // Zero-count systems need no download. A jurisdiction can have no detail file at all.
+    if (system.violations === '0') {
+      status.text(
+        'No violations beginning in 2021–2025 are recorded for this system in the supplied extract. This does not establish current water safety.',
+      );
+      return;
+    }
     try {
       const allRecords = (await stateRecords(system.state)).get(system.pwsid) || [];
       if (version !== detailVersion) return;
@@ -54,14 +61,12 @@ function createSystemHistory() {
           BTT.inQuarterRange(quarter, filters.quarters)
         );
       });
-      if (allRecords.length && !records.length) {
-        status.text('No records match the selected types and quarters. Remove a filter to see more.');
+      if (allRecords.length !== Number(system.violations)) {
+        status.text('The detail file and inventory disagree. Refresh before interpreting this history.');
         return;
       }
       if (!records.length) {
-        status.text(
-          'No violations beginning in 2021–2025 are recorded for this system in the supplied extract. This does not establish current water safety.',
-        );
+        status.text('No records match the selected types and quarters. Remove a filter to see more.');
         return;
       }
       const reversed = records.filter((d) => d.end && d.begin && d.end < d.begin).length;

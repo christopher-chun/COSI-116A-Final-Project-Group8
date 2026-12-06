@@ -1,5 +1,0 @@
-pwsid,violation_id,violation_type,category,begin,end,status,rule_code,contaminant_code
-MI0040482,1000313,"Other (public notice, etc.)",Other,2021-05-25,2023-12-18,Resolved,140,0700
-MI0040482,1000312,"Other (public notice, etc.)",Other,2023-07-01,2023-07-23,Resolved,420,7000
-MI0040482,1000314,"Other (public notice, etc.)",Other,2024-07-01,2024-11-26,Resolved,420,7000
-MI0040482,1000315,"Other (public notice, etc.)",Other,2025-07-01,,Unaddressed,420,7000

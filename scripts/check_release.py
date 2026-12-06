@@ -117,13 +117,23 @@ def check_county_directory():
         raise ValueError("County directory counts disagree with the map")
     if any(affected[r["fips"]] != int(r["systems_health_based"]) for r in county_rows):
         raise ValueError("Health-based county counts disagree with the directory")
-    print(f"Reconciled {len(memberships):,} unique county memberships.")
+    atlas = json.loads((DATA / "geo/counties-10m.json").read_text())
+    names = {g["id"]: g["properties"]["name"] for g in atlas["objects"]["counties"]["geometries"]}
+    with (DATA / "states.csv").open() as source:
+        states = {r["state_fips"].zfill(2): r["state"] for r in csv.DictReader(source)}
+    for row in county_rows:
+        code = row["fips"]
+        if names.get(code) != row["county"] or states.get(code[:2]) != row["state"]:
+            raise ValueError(f"County label or state disagrees with map geometry: {code}")
+    for system, code in memberships:
+        if states.get(code[:2]) != systems[system]["state"]:
+            raise ValueError(f"System in the wrong state directory: {system}, {code}")
+    print(f"Reconciled {len(memberships):,} unique county memberships and atlas labels.")
 
 
-def check_data():
-    with (DATA / "systems.csv").open() as source:
-        systems = {row["pwsid"]: int(row["violations"]) for row in csv.DictReader(source)}
-    counts = Counter()
+def check_histories(systems):
+    """Rebuild every quarterly cell from individual records, including unmapped jurisdictions."""
+    counts, quarterly = Counter(), Counter()
     for file in sorted((DATA / "violations").glob("*.csv")):
         keys = set()
         with file.open() as source:
@@ -132,14 +142,39 @@ def check_data():
                 if key in keys or key[0] not in systems:
                     raise ValueError(f"Duplicate or unlinked record in {file.name}: {key}")
                 keys.add(key)
+                system = systems[key[0]]
+                if file.stem != system["state"]:
+                    raise ValueError(f"Wrong history file for {key}: {file.name}")
                 counts[key[0]] += 1
-    if any(counts[key] != expected for key, expected in systems.items()):
+                quarter = row["begin"][:4] + "-Q" + str((int(row["begin"][5:7]) - 1) // 3 + 1)
+                quarterly[file.stem, system["size_class"], quarter, row["violation_type"]] += 1
+    if any(counts[key] != int(row["violations"]) for key, row in systems.items()):
         raise ValueError("System totals disagree with individual records")
     with (DATA / "state_quarter_type.csv").open() as source:
-        if sum(int(row["violations"]) for row in csv.DictReader(source)) != sum(counts.values()):
-            raise ValueError("Quarter totals disagree with individual records")
+        published = {
+            (r["state"], r["size_class"], r["quarter"], r["violation_type"]): int(r["violations"])
+            for r in csv.DictReader(source)
+        }
+    if quarterly != published:
+        raise ValueError("Quarterly cells disagree with individual records")
+    return sum(counts.values())
+
+
+def check_data():
+    with (DATA / "systems.csv").open() as source:
+        systems = {row["pwsid"]: row for row in csv.DictReader(source)}
+    records = check_histories(systems)
+    totals = Counter(r["state"] for r in systems.values())
+    health = Counter(r["state"] for r in systems.values() if int(r["health_based_violations"]) > 0)
     with (DATA / "states.csv").open() as source:
-        states = [row["state_fips"].zfill(2) for row in csv.DictReader(source)]
+        states = []
+        for row in csv.DictReader(source):
+            code = row["state"]
+            if totals[code] != int(row["systems"]) or health[code] != int(
+                row["systems_health_based"]
+            ):
+                raise ValueError(f"State totals disagree with directory: {code}")
+            states.append(row["state_fips"].zfill(2))
     for state in states:
         pack = json.loads((DATA / "geo" / "muni_states" / f"{state}.json").read_text())
         if not pack["features"]:
@@ -149,7 +184,7 @@ def check_data():
             if not info["GEOID"].startswith(state) or not info["COUNTIES"]:
                 raise ValueError(f"Invalid municipal index: {info['GEOID']}")
     print(
-        f"Verified page links, {len(states)} boundary packs, {len(systems):,} systems and {sum(counts.values()):,} records."
+        f"Verified page links, {len(states)} boundary packs, {len(systems):,} systems and {records:,} records."
     )
 
 

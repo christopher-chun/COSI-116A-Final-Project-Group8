@@ -1,103 +1,4 @@
 pwsid,violation_id,violation_type,category,begin,end,status,rule_code,contaminant_code
-FL3640955,20220013445,"Other (public notice, etc.)",Other,2022-07-01,2022-07-21,Resolved,420,7000
-FL3640955,20230013223,"Other (public notice, etc.)",Other,2023-07-01,2023-08-07,Resolved,420,7000
-FL6090875,20240023757,Monitoring & reporting,MR,2022-01-01,2024-08-07,Resolved,350,5000
-FL6090875,20250001192,Monitoring & reporting,MON,2024-11-01,2024-11-30,Archived,111,8000
-FL6090875,20250001223,Monitoring & reporting,MR,2024-11-01,2024-11-30,Archived,140,3014
-FL6090875,20260007517,Monitoring & reporting,MR,2025-12-01,2025-12-31,Archived,140,3014
-FL6090875,20260009216,Monitoring & reporting,MON,2025-12-01,2025-12-31,Archived,111,8000
-FL6144834,20260005370,Monitoring & reporting,MR,2025-01-01,2025-12-31,Resolved,331,1040
-FL6284077,20250027190,"Other (public notice, etc.)",Other,2025-07-01,,Unaddressed,420,7000
-GA1030030,41233,"Other (public notice, etc.)",Other,2021-01-14,2023-04-18,Resolved,410,7500
-GA1030030,41236,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,331,1038
-GA1030080,11030,Monitoring & reporting,MR,2023-10-01,2025-09-11,Resolved,350,5000
-IN5218003,1736,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2005
-IN5218003,1737,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2010
-IN5218003,1738,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2015
-IN5218003,1739,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2020
-IN5218003,1740,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2031
-IN5218003,1743,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2034
-IN5218003,1750,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2042
-IN5218003,1754,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2065
-IN5218003,1755,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2067
-IN5218003,1756,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2105
-IN5218003,1757,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2110
-IN5218003,1758,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2274
-IN5218003,1760,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2326
-IN5218003,1761,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2931
-IN5218003,1762,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2946
-IN5218003,1764,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,331,1040
-IN5218003,1744,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2035
-IN5218003,1746,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2037
-IN5218003,1752,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2050
-IN5218003,1759,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2306
-IN5218003,1742,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2033
-IN5218003,1749,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2041
-IN5218003,1745,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2036
-IN5218003,1748,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2040
-IN5218003,1747,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2039
-IN5218003,1741,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2032
-IN5218003,1753,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2051
-IN5218003,1763,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2959
-IN5218003,1751,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,320,2046
-IN5220027,4515,"Other (public notice, etc.)",Other,2022-10-01,2024-10-11,Resolved,420,7000
-IN5234003,3629,"Other (public notice, etc.)",Other,2022-10-01,2024-10-11,Resolved,420,7000
-IN5234003,3630,"Other (public notice, etc.)",Other,2024-10-07,2025-02-21,Resolved,420,7000
-IN5240012,1643,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,220,2456
-IN5240012,1642,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,220,2950
-IN5240012,1645,Monitoring & reporting,MR,2021-10-01,2025-01-30,Resolved,350,5000
-IN5240012,1644,"Other (public notice, etc.)",Other,2021-10-01,2025-01-30,Resolved,420,7000
-IN5240012,1646,Monitoring & reporting,MON,2022-04-01,2022-04-30,Resolved,111,8000
-IN5240012,1648,Monitoring & reporting,MR,2022-04-01,2022-06-30,Archived,220,2456
-IN5240012,1647,Monitoring & reporting,MR,2022-04-01,2022-06-30,Resolved,220,2950
-IN5240012,1649,"Other (public notice, etc.)",Other,2022-07-01,2025-01-30,Resolved,420,7000
-IN5240012,1652,Monitoring & reporting,MON,2022-09-01,2022-09-30,Resolved,111,8000
-IN5240012,1650,Monitoring & reporting,MR,2022-10-01,2025-01-30,Resolved,350,5000
-IN5240012,1651,"Other (public notice, etc.)",Other,2022-10-01,2025-01-30,Resolved,420,7000
-IN5240012,1653,Monitoring & reporting,MR,2022-10-01,2022-12-31,Resolved,220,2950
-IN5240012,1654,Monitoring & reporting,MR,2022-10-01,2022-12-31,Resolved,220,2456
-IN5240012,1655,Monitoring & reporting,MR,2023-01-01,2025-01-30,Resolved,350,5000
-IN5240012,1657,"Other (public notice, etc.)",Other,2023-07-01,2025-01-30,Resolved,420,7000
-IN5240012,1658,Monitoring & reporting,MON,2023-11-01,2023-11-30,Resolved,111,8000
-IN5240012,1664,Monitoring & reporting,MR,2024-01-01,2025-01-27,Resolved,350,5000
-IN5240012,1659,"Other (public notice, etc.)",Other,2024-07-01,2024-09-24,Resolved,420,7000
-IN5240012,1660,"Other (public notice, etc.)",Other,2024-10-07,,Unaddressed,420,7000
-IN5240012,1663,Monitoring & reporting,RPT,2024-10-17,2024-11-30,Resolved,351,5200
-IN5240012,1662,Health-based,TT,2024-10-17,2024-11-30,Resolved,351,5200
-IN5240012,1666,"Other (public notice, etc.)",Other,2025-01-01,,Unaddressed,410,7500
-IN5240012,1667,"Other (public notice, etc.)",Other,2025-12-02,,Unaddressed,410,7500
-IN5252008,708,Monitoring & reporting,MR,2021-10-01,2022-07-13,Resolved,350,5000
-IN5252008,714,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,331,1040
-IN5252008,711,Monitoring & reporting,MR,2024-10-01,2024-12-31,Resolved,340,4000
-IN5252008,712,Monitoring & reporting,MR,2024-10-01,2024-12-31,Resolved,340,4020
-IN5252008,713,Monitoring & reporting,MR,2024-10-01,2024-12-31,Resolved,340,4030
-IN5252008,710,"Other (public notice, etc.)",Other,2024-10-07,2026-03-13,Resolved,420,7000
-IN5252017,605,Monitoring & reporting,MR,2024-10-01,2024-12-31,Resolved,340,4000
-IN5252017,606,Monitoring & reporting,MR,2024-10-01,2024-12-31,Resolved,340,4020
-IN5252017,607,Monitoring & reporting,MR,2024-10-01,2024-12-31,Resolved,340,4030
-IN5252017,604,"Other (public notice, etc.)",Other,2024-10-07,2026-03-13,Resolved,420,7000
-IN5273001,3311,Monitoring & reporting,MR,2021-10-01,2022-07-07,Resolved,350,5000
-IN5273001,3312,Monitoring & reporting,RPT,2021-12-11,2022-01-05,Resolved,111,8000
-IN5273001,3313,Monitoring & reporting,MR,2023-01-01,2024-11-05,Resolved,350,5000
-IN5273001,3314,Monitoring & reporting,MR,2024-01-01,2024-11-05,Resolved,350,5000
-MI0006435,3000206,Monitoring & reporting,MR,2023-01-01,2025-12-31,Archived,220,2950
-MI0040104,4000201,Monitoring & reporting,MON,2021-08-01,2021-08-31,Resolved,111,8000
-MI0040104,4000202,Health-based,TT,2023-10-03,2023-10-24,Resolved,111,8000
-MI0040419,131,"Other (public notice, etc.)",Other,2021-07-01,2021-11-22,Resolved,420,7000
-MI0040419,134,Monitoring & reporting,RPT,2024-11-11,2024-12-04,Resolved,111,8000
-MI0040446,4000218,Monitoring & reporting,MON,2021-07-01,2021-07-31,Resolved,111,8000
-MI0040446,4000219,Monitoring & reporting,MON,2024-07-01,2024-07-31,Resolved,111,8000
-MI0040446,4000220,"Other (public notice, etc.)",Other,2024-07-01,2024-11-26,Resolved,420,7000
-MI0060937,4008039,Health-based,TT,2021-01-15,2022-05-01,Resolved,210,0400
-MI0060937,4008037,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,332,1005
-MI0060937,4008035,Monitoring & reporting,MR,2021-07-01,2021-09-30,Resolved,340,4010
-MI0060937,4008036,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,332,1005
-MI0060937,4008042,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,210,0999
-MI0060937,4008057,Monitoring & reporting,MR,2022-01-01,2022-03-31,Resolved,210,0999
-MI0060937,4008033,Monitoring & reporting,RPT,2022-03-11,2022-04-06,Resolved,111,8000
-MI0060937,4008055,Monitoring & reporting,MR,2022-04-01,2022-05-04,Resolved,210,0999
-MI0060937,4008058,Monitoring & reporting,MR,2025-01-01,2025-03-31,Resolved,340,4010
-NY0600826,119,Monitoring & reporting,RPT,2024-10-17,2025-06-26,Resolved,351,5200
 OH0100112,8727427,"Other (public notice, etc.)",Other,2021-01-12,2026-06-05,Resolved,420,7000
 OH0100112,8727428,"Other (public notice, etc.)",Other,2022-01-27,2026-06-05,Resolved,420,7000
 OH0100112,8727431,"Other (public notice, etc.)",Other,2022-10-26,2026-06-05,Resolved,420,7000
@@ -405,6 +306,7 @@ OH1100412,8025062,Monitoring & reporting,MR,2025-10-01,,Unaddressed,350,5000
 OH1100712,8058155,"Other (public notice, etc.)",Other,2021-01-08,,Unaddressed,420,7000
 OH1100812,8197236,"Other (public notice, etc.)",Other,2022-07-01,2022-08-30,Resolved,420,7000
 OH1100812,8197237,"Other (public notice, etc.)",Other,2022-12-29,2023-05-12,Resolved,420,7000
+OH1101012,446106,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,220,2456
 OH1101112,8730125,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,331,1040
 OH1101112,8730126,"Other (public notice, etc.)",Other,2021-11-16,,Unaddressed,420,7000
 OH1101112,8730127,"Other (public notice, etc.)",Other,2022-01-01,,Unaddressed,420,7000
@@ -418,6 +320,16 @@ OH1101212,5685841,"Other (public notice, etc.)",Other,2024-12-05,2025-06-04,Reso
 OH1101212,5685845,Monitoring & reporting,RPT,2025-07-02,2025-12-01,Resolved,351,5200
 OH1101312,8730959,"Other (public notice, etc.)",Other,2021-11-16,,Unaddressed,420,7000
 OH1101312,8730963,"Other (public notice, etc.)",Other,2024-12-30,,Unaddressed,420,7000
+OH1200112,8060357,"Other (public notice, etc.)",Other,2021-12-17,,Unaddressed,420,7000
+OH1200112,8060364,"Other (public notice, etc.)",Other,2022-01-01,,Unaddressed,420,7000
+OH1200112,8060363,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,220,2456
+OH1200112,8060362,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,220,2950
+OH1200112,8060372,Health-based,TT,2024-10-17,2025-07-17,Resolved,351,5200
+OH1200112,8060374,Monitoring & reporting,RPT,2024-10-17,2025-07-17,Resolved,351,5200
+OH1200112,8060370,"Other (public notice, etc.)",Other,2024-12-05,2025-07-01,Resolved,420,7000
+OH1200112,8060380,Monitoring & reporting,MR,2025-01-01,2025-12-31,Archived,220,2950
+OH1200112,8060381,Monitoring & reporting,MR,2025-01-01,2025-12-31,Archived,220,2456
+OH1200112,8060382,Monitoring & reporting,MON,2025-08-01,2025-08-31,Resolved,111,8000
 OH1200212,8057220,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,332,1005
 OH1200312,8625217,"Other (public notice, etc.)",Other,2021-07-01,2021-08-23,Resolved,420,7000
 OH1200312,8625223,Monitoring & reporting,RPT,2025-07-02,,Unaddressed,351,5200
@@ -607,6 +519,11 @@ OH1900912,1076028,Monitoring & reporting,MON,2025-06-01,2025-06-30,Archived,111,
 OH1900912,1076031,"Other (public notice, etc.)",Other,2025-10-09,2025-12-04,Resolved,420,7000
 OH1900912,1076032,"Other (public notice, etc.)",Other,2025-10-24,,Unaddressed,410,7500
 OH1901012,8519792,"Other (public notice, etc.)",Other,2024-11-26,2024-12-02,Resolved,420,7000
+OH1901112,8111619,Health-based,TT,2025-07-18,,Addressed,123,0800
+OH1901112,8111620,Health-based,TT,2025-09-09,,Addressed,123,0800
+OH1901212,15,"Other (public notice, etc.)",Other,2021-11-16,,Unaddressed,420,7000
+OH1901212,18,"Other (public notice, etc.)",Other,2024-09-25,,Unaddressed,420,7000
+OH1901212,20,"Other (public notice, etc.)",Other,2025-07-01,,Unaddressed,420,7000
 OH1901312,8112402,Monitoring & reporting,RPT,2025-07-02,2025-12-29,Resolved,351,5200
 OH2000111,8520047,Health-based,MCL,2021-01-01,2021-03-31,Resolved,220,2950
 OH2000111,8520048,Health-based,MCL,2021-04-01,2021-06-30,Resolved,220,2950
@@ -753,15 +670,42 @@ OH2501003,8448930,Health-based,TT,2024-10-17,2025-08-15,Resolved,351,5200
 OH2501003,8448931,Monitoring & reporting,RPT,2024-10-17,2025-08-15,Resolved,351,5200
 OH2501003,8448934,"Other (public notice, etc.)",Other,2025-12-10,,Unaddressed,420,7000
 OH2501303,8447915,Monitoring & reporting,RPT,2025-07-02,2025-12-30,Resolved,351,5200
+OH2501612,8148927,"Other (public notice, etc.)",Other,2021-10-19,2023-06-29,Resolved,420,7000
+OH2501612,8148934,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,331,1040
+OH2501612,8148933,"Other (public notice, etc.)",Other,2022-07-01,2022-08-18,Resolved,420,7000
+OH2501612,8148938,Monitoring & reporting,MON,2023-05-01,2023-05-31,Resolved,111,8000
+OH2501612,8148944,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,220,2950
+OH2501612,8148945,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,220,2456
+OH2501612,8148940,"Other (public notice, etc.)",Other,2024-02-15,2025-03-13,Resolved,410,7500
+OH2501612,8148943,"Other (public notice, etc.)",Other,2024-06-21,2025-03-13,Resolved,410,7500
 OH2501812,1347774,Health-based,TT,2024-10-17,2026-01-09,Resolved,351,5200
 OH2501812,1347778,Monitoring & reporting,RPT,2024-10-17,2026-01-09,Resolved,351,5200
 OH2501812,1347777,"Other (public notice, etc.)",Other,2025-12-10,,Unaddressed,420,7000
+OH2502112,8147835,"Other (public notice, etc.)",Other,2022-01-14,,Addressed,420,7000
+OH2502112,8147836,"Other (public notice, etc.)",Other,2022-08-19,,Addressed,420,7000
+OH2502112,8147837,Health-based,MCL,2022-10-01,2022-12-31,Resolved,332,1005
+OH2502112,8147839,Health-based,MCL,2023-01-01,2023-03-31,Resolved,332,1005
+OH2502112,8147844,Health-based,MCL,2023-04-01,2023-06-30,Resolved,332,1005
+OH2502112,8147845,"Other (public notice, etc.)",Other,2023-07-01,2023-09-22,Resolved,420,7000
+OH2502112,8147846,Health-based,MCL,2023-07-01,2023-09-30,Resolved,332,1005
+OH2502112,8147847,"Other (public notice, etc.)",Other,2023-08-30,,Addressed,420,7000
+OH2502112,8147851,Health-based,MCL,2023-10-01,2023-12-31,Resolved,332,1005
+OH2502112,8147852,"Other (public notice, etc.)",Other,2024-07-01,,Unaddressed,420,7000
+OH2502112,8147855,"Other (public notice, etc.)",Other,2025-10-23,2025-12-17,Resolved,420,7000
 OH2502212,5185512,"Other (public notice, etc.)",Other,2022-12-29,,Unaddressed,420,7000
 OH2502212,5185513,Monitoring & reporting,MR,2024-01-01,2024-06-30,Resolved,350,5000
 OH2502212,5185515,Monitoring & reporting,RPT,2024-10-17,2024-11-20,Resolved,351,5200
 OH2502212,5185516,Health-based,TT,2024-10-17,2024-11-20,Resolved,351,5200
 OH2502212,5185514,"Other (public notice, etc.)",Other,2024-12-30,,Unaddressed,420,7000
 OH2502212,5185517,Monitoring & reporting,RPT,2025-07-02,2025-11-18,Resolved,351,5200
+OH2502912,1360033,Monitoring & reporting,MR,2021-07-01,2021-09-30,Resolved,332,1005
+OH2502912,1360036,"Other (public notice, etc.)",Other,2022-08-22,,Unaddressed,420,7000
+OH2502912,1360050,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,331,1040
+OH2502912,1360047,Monitoring & reporting,MR,2023-07-01,2023-09-30,Resolved,332,1005
+OH2502912,1360046,"Other (public notice, etc.)",Other,2023-07-01,2023-08-31,Resolved,420,7000
+OH2502912,1360051,"Other (public notice, etc.)",Other,2024-07-01,2025-11-04,Resolved,420,7000
+OH2502912,1360052,"Other (public notice, etc.)",Other,2025-02-14,,Unaddressed,410,7500
+OH2502912,1360056,"Other (public notice, etc.)",Other,2025-10-23,2025-11-04,Resolved,420,7000
 OH2503903,8638925,Health-based,TT,2024-10-17,2026-01-09,Resolved,351,5200
 OH2503903,8638927,Monitoring & reporting,RPT,2024-10-17,2026-01-09,Resolved,351,5200
 OH2504012,9662519,"Other (public notice, etc.)",Other,2021-12-02,2022-05-10,Resolved,420,7000
@@ -797,6 +741,8 @@ OH2600311,8761948,Health-based,MCL,2023-10-01,2023-12-31,Resolved,220,2950
 OH2600412,8530447,"Other (public notice, etc.)",Other,2022-01-21,,Unaddressed,420,7000
 OH2600603,8737727,Monitoring & reporting,RPT,2024-10-17,2024-10-18,Resolved,351,5200
 OH2600603,8737728,Health-based,TT,2024-10-17,2024-10-18,Resolved,351,5200
+OH2601212,8531089,"Other (public notice, etc.)",Other,2022-01-03,2025-07-01,Resolved,420,7000
+OH2601212,8531092,Health-based,MCL,2024-04-01,2024-06-30,Resolved,220,2950
 OH2637812,6,Health-based,MCL,2022-04-01,2022-06-30,Resolved,220,2950
 OH2637812,7,Health-based,MCL,2022-07-01,2022-09-30,Resolved,220,2950
 OH2637812,9,Health-based,MCL,2022-10-01,2022-12-31,Resolved,220,2950
@@ -819,6 +765,7 @@ OH2801312,6099627,Health-based,TT,2024-10-17,2024-10-31,Resolved,351,5200
 OH2801312,6099626,Monitoring & reporting,RPT,2024-10-17,2024-10-31,Resolved,351,5200
 OH2801312,6099624,"Other (public notice, etc.)",Other,2024-10-31,,Unaddressed,420,7000
 OH2801312,6099632,"Other (public notice, etc.)",Other,2025-12-15,,Unaddressed,420,7000
+OH2801412,8212635,"Other (public notice, etc.)",Other,2022-08-17,2022-08-25,Resolved,420,7000
 OH2801612,7634215,"Other (public notice, etc.)",Other,2021-10-19,,Unaddressed,420,7000
 OH2801912,8176641,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,220,2456
 OH2801912,8176640,Monitoring & reporting,MR,2021-01-01,2021-03-31,Resolved,220,2950
@@ -1143,6 +1090,7 @@ OH3801512,8095760,Health-based,TT,2024-10-17,2024-10-31,Resolved,351,5200
 OH3900011,8288229,"Other (public notice, etc.)",Other,2023-10-05,,Unaddressed,420,7000
 OH3900011,8288231,Monitoring & reporting,MR,2024-02-01,2024-02-29,Resolved,122,0300
 OH3900011,8288232,Monitoring & reporting,MR,2024-03-01,2024-03-31,Resolved,122,0300
+OH3900112,8557706,"Other (public notice, etc.)",Other,2021-10-25,,Unaddressed,420,7000
 OH3900312,8660219,Monitoring & reporting,MON,2023-02-01,2023-02-28,Resolved,111,8000
 OH3900312,8660225,"Other (public notice, etc.)",Other,2023-10-20,2024-06-27,Resolved,420,7000
 OH3900312,8660236,Health-based,TT,2024-10-17,2025-06-11,Resolved,351,5200
@@ -1302,6 +1250,14 @@ OH4400711,6616787,"Other (public notice, etc.)",Other,2025-07-01,,Unaddressed,42
 OH4400711,6616788,Monitoring & reporting,RPT,2025-07-02,2026-01-20,Resolved,351,5200
 OH4400803,6618921,Health-based,MCL,2024-10-01,2024-12-31,Resolved,220,2950
 OH4401212,8744822,"Other (public notice, etc.)",Other,2021-10-16,,Unaddressed,410,7500
+OH4500212,9677094,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,331,1040
+OH4500212,9677082,"Other (public notice, etc.)",Other,2023-10-19,2025-07-08,Resolved,420,7000
+OH4500212,9677097,Monitoring & reporting,MON,2024-02-01,2024-02-29,Resolved,111,8000
+OH4500212,9677102,"Other (public notice, etc.)",Other,2024-07-01,2025-07-08,Resolved,420,7000
+OH4500212,9677107,"Other (public notice, etc.)",Other,2025-02-14,,Unaddressed,410,7500
+OH4500212,9677108,"Other (public notice, etc.)",Other,2025-03-26,,Unaddressed,410,7500
+OH4500212,9677113,Monitoring & reporting,MR,2025-10-01,2025-12-31,Resolved,333,1010
+OH4500212,9677111,"Other (public notice, etc.)",Other,2025-10-22,2025-11-04,Resolved,420,7000
 OH4500612,240,Health-based,TT,2024-10-17,2025-06-25,Resolved,351,5200
 OH4500612,244,Monitoring & reporting,RPT,2024-10-17,2025-06-25,Resolved,351,5200
 OH4500612,247,Monitoring & reporting,RPT,2025-07-02,2025-07-03,Resolved,351,5200
@@ -1311,6 +1267,12 @@ OH4501512,8308924,Monitoring & reporting,RPT,2025-07-02,2025-11-21,Resolved,351,
 OH4501512,8308925,"Other (public notice, etc.)",Other,2025-11-20,,Unaddressed,420,7000
 OH4502314,6664565,Monitoring & reporting,RPT,2025-07-02,2025-12-02,Resolved,351,5200
 OH4502512,6666148,Monitoring & reporting,RPT,2025-07-02,2025-12-10,Resolved,351,5200
+OH4502812,130,Health-based,TT,2024-10-17,2025-05-09,Resolved,351,5200
+OH4502812,131,Monitoring & reporting,RPT,2024-10-17,2025-05-09,Resolved,351,5200
+OH4502812,126,Monitoring & reporting,MON,2024-11-01,2024-11-30,Archived,111,8000
+OH4502812,132,"Other (public notice, etc.)",Other,2025-07-01,2025-08-20,Resolved,420,7000
+OH4502812,135,Monitoring & reporting,RPT,2025-07-02,2025-11-11,Resolved,351,5200
+OH4502812,137,"Other (public notice, etc.)",Other,2025-12-18,,Unaddressed,410,7500
 OH4503012,131,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,220,2456
 OH4503012,130,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,220,2950
 OH4503012,132,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,220,2950
@@ -1319,10 +1281,23 @@ OH4503012,134,Monitoring & reporting,MON,2023-02-01,2023-02-28,Resolved,111,8000
 OH4503012,137,Monitoring & reporting,RPT,2024-10-17,2025-07-18,Resolved,351,5200
 OH4503012,136,Health-based,TT,2024-10-17,2025-07-18,Resolved,351,5200
 OH4503012,138,Monitoring & reporting,RPT,2025-07-02,2025-12-04,Resolved,351,5200
+OH4503112,8307317,"Other (public notice, etc.)",Other,2023-12-18,2024-02-12,Resolved,420,7000
 OH4504203,6706713,"Other (public notice, etc.)",Other,2021-07-01,,Unaddressed,420,7000
 OH4504203,6706716,"Other (public notice, etc.)",Other,2023-01-05,,Unaddressed,420,7000
 OH4504203,6706718,"Other (public notice, etc.)",Other,2024-07-31,,Unaddressed,420,7000
 OH4504312,6707214,"Other (public notice, etc.)",Other,2021-10-27,,Unaddressed,420,7000
+OH4505512,8308259,"Other (public notice, etc.)",Other,2022-01-05,2025-07-08,Resolved,420,7000
+OH4505512,8308265,"Other (public notice, etc.)",Other,2022-10-26,2025-07-08,Resolved,420,7000
+OH4505512,8308290,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,331,1040
+OH4505512,8308269,Monitoring & reporting,MR,2023-03-09,2023-04-26,Resolved,140,3014
+OH4505512,8308278,Monitoring & reporting,MON,2023-07-01,2023-07-31,Resolved,111,8000
+OH4505512,8308282,"Other (public notice, etc.)",Other,2023-10-19,2025-07-08,Resolved,420,7000
+OH4505512,8308300,"Other (public notice, etc.)",Other,2024-04-26,,Unaddressed,410,7500
+OH4505512,8308301,"Other (public notice, etc.)",Other,2024-07-01,2025-11-04,Resolved,420,7000
+OH4505512,8308303,"Other (public notice, etc.)",Other,2024-08-25,,Unaddressed,410,7500
+OH4505512,8308304,"Other (public notice, etc.)",Other,2025-02-14,,Unaddressed,410,7500
+OH4505512,8308311,Monitoring & reporting,MR,2025-10-01,2025-12-31,Resolved,332,1005
+OH4505512,8308310,"Other (public notice, etc.)",Other,2025-10-22,2025-11-04,Resolved,420,7000
 OH4564712,9,"Other (public notice, etc.)",Other,2024-10-24,,Unaddressed,420,7000
 OH4600112,9700304,"Other (public notice, etc.)",Other,2021-01-08,,Unaddressed,420,7000
 OH4600112,9700306,"Other (public notice, etc.)",Other,2023-10-02,,Unaddressed,420,7000
@@ -1332,10 +1307,24 @@ OH4600112,9700311,Monitoring & reporting,RPT,2025-07-02,,Unaddressed,351,5200
 OH4600812,6682519,"Other (public notice, etc.)",Other,2022-08-17,,Unaddressed,420,7000
 OH4600812,6682523,Health-based,TT,2024-10-17,,Unaddressed,351,5200
 OH4600812,6682522,"Other (public notice, etc.)",Other,2024-12-30,,Unaddressed,420,7000
+OH4601312,8325321,"Other (public notice, etc.)",Other,2021-01-13,,Unaddressed,420,7000
 OH4601512,9694308,Monitoring & reporting,RPT,2025-07-02,2025-12-10,Resolved,351,5200
 OH4601912,8563932,Monitoring & reporting,MON,2021-08-01,2021-08-31,Resolved,111,8000
 OH4601912,8563933,"Other (public notice, etc.)",Other,2021-11-12,,Unaddressed,420,7000
 OH4601912,8563950,"Other (public notice, etc.)",Other,2025-07-01,2025-08-28,Resolved,420,7000
+OH4602012,8325618,"Other (public notice, etc.)",Other,2021-12-15,2022-06-26,Resolved,420,7000
+OH4602012,8325624,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,331,1040
+OH4602012,8325621,"Other (public notice, etc.)",Other,2022-08-17,2023-06-30,Resolved,420,7000
+OH4602012,8325628,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,220,2950
+OH4602012,8325629,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,220,2456
+OH4602012,8325634,"Other (public notice, etc.)",Other,2023-12-29,2026-06-24,Resolved,420,7000
+OH4602012,8325638,"Other (public notice, etc.)",Other,2024-02-15,2026-06-24,Resolved,410,7500
+OH4602012,8325651,Monitoring & reporting,RPT,2024-10-17,2026-06-05,Resolved,351,5200
+OH4602012,8325642,Health-based,TT,2024-10-17,2026-06-05,Resolved,351,5200
+OH4602012,8325648,Monitoring & reporting,MR,2025-01-01,2025-12-31,Archived,220,2950
+OH4602012,8325649,Monitoring & reporting,MR,2025-01-01,2025-12-31,Archived,220,2456
+OH4602012,8325643,Monitoring & reporting,MON,2025-04-01,2025-04-30,Resolved,111,8000
+OH4602012,8325647,Monitoring & reporting,MON,2025-11-01,2025-11-30,Resolved,111,8000
 OH4602112,7884724,"Other (public notice, etc.)",Other,2021-10-19,,Unaddressed,420,7000
 OH4602112,7884726,"Other (public notice, etc.)",Other,2022-08-19,,Unaddressed,420,7000
 OH4602112,7884742,Health-based,TT,2024-10-17,2025-06-30,Resolved,351,5200
@@ -1363,6 +1352,14 @@ OH4602712,9701732,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,220,2
 OH4602712,9701738,Health-based,TT,2024-10-17,,Unaddressed,351,5200
 OH4602712,9701737,"Other (public notice, etc.)",Other,2024-11-20,2025-03-26,Resolved,410,7500
 OH4602712,9701735,"Other (public notice, etc.)",Other,2024-12-30,,Unaddressed,420,7000
+OH4634612,8234130,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,220,2950
+OH4634612,8234131,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,220,2456
+OH4634612,8234129,Monitoring & reporting,MON,2023-08-01,2023-08-31,Resolved,111,8000
+OH4634612,8234137,"Other (public notice, etc.)",Other,2024-10-03,,Unaddressed,410,7500
+OH4634612,8234143,Monitoring & reporting,RPT,2024-10-17,2026-03-23,Resolved,351,5200
+OH4634612,8234139,Health-based,TT,2024-10-17,2026-03-23,Resolved,351,5200
+OH4634612,8234138,"Other (public notice, etc.)",Other,2024-11-20,2025-03-26,Resolved,410,7500
+OH4634612,8234136,"Other (public notice, etc.)",Other,2024-12-30,,Unaddressed,420,7000
 OH4700003,6934813,"Other (public notice, etc.)",Other,2021-07-01,2021-08-24,Resolved,420,7000
 OH4700311,8008223,Monitoring & reporting,RPT,2025-07-02,2025-12-30,Resolved,351,5200
 OH4700411,6936314,Monitoring & reporting,MR,2023-03-01,2023-03-31,Resolved,122,0300
@@ -1390,6 +1387,22 @@ OH4701511,7655142,Monitoring & reporting,MR,2025-12-01,2025-12-31,Archived,122,0
 OH4701803,6959511,Monitoring & reporting,MON,2022-06-01,2022-06-30,Resolved,111,8000
 OH4701803,6959513,Monitoring & reporting,MR,2023-07-01,2023-12-31,Resolved,350,5000
 OH4701803,6959514,Monitoring & reporting,MR,2024-01-01,2024-06-30,Resolved,350,5000
+OH4737516,10,Monitoring & reporting,MR,2022-10-01,2022-12-31,Resolved,220,2456
+OH4737516,9,Monitoring & reporting,MR,2022-10-01,2022-12-31,Resolved,220,2950
+OH4737516,7,Monitoring & reporting,MR,2023-01-01,2023-03-31,Resolved,220,2950
+OH4737516,8,Monitoring & reporting,MR,2023-01-01,2023-03-31,Resolved,220,2456
+OH4737516,24,"Other (public notice, etc.)",Other,2024-05-15,,Unaddressed,410,7500
+OH4737516,25,"Other (public notice, etc.)",Other,2024-05-15,,Unaddressed,410,7500
+OH4737516,23,"Other (public notice, etc.)",Other,2024-07-01,,Unaddressed,420,7000
+OH4737516,27,Monitoring & reporting,MR,2024-10-01,2024-12-31,Resolved,220,2456
+OH4737516,26,Monitoring & reporting,MR,2024-10-01,2024-12-31,Resolved,220,2950
+OH4737516,28,Monitoring & reporting,MR,2024-10-01,,Unaddressed,350,5000
+OH4737516,30,"Other (public notice, etc.)",Other,2025-07-01,2025-08-20,Resolved,420,7000
+OH4737516,32,Monitoring & reporting,RPT,2025-07-02,,Unaddressed,351,5200
+OH4737516,33,"Other (public notice, etc.)",Other,2025-12-17,,Unaddressed,420,7000
+OH4800112,8233467,"Other (public notice, etc.)",Other,2022-01-03,,Unaddressed,420,7000
+OH4800112,8233472,Monitoring & reporting,MR,2024-04-01,2024-06-30,Resolved,220,2950
+OH4800112,8233473,Monitoring & reporting,MR,2024-04-01,2024-06-30,Resolved,220,2456
 OH4800911,8334327,"Other (public notice, etc.)",Other,2024-12-30,2025-07-08,Resolved,420,7000
 OH4800911,8334329,Monitoring & reporting,RPT,2025-07-02,2026-01-30,Resolved,351,5200
 OH4801012,8336226,Monitoring & reporting,RPT,2025-07-02,2025-09-17,Resolved,351,5200
@@ -1408,6 +1421,9 @@ OH4900212,8671728,"Other (public notice, etc.)",Other,2022-01-07,,Unaddressed,42
 OH4900212,8671730,Monitoring & reporting,MR,2023-01-01,2023-06-30,Resolved,350,5000
 OH4900212,8671732,Monitoring & reporting,MR,2024-07-01,2024-12-31,Archived,350,5000
 OH4900212,8671731,"Other (public notice, etc.)",Other,2024-12-20,2025-05-16,Resolved,420,7000
+OH4900512,8568453,"Other (public notice, etc.)",Other,2023-10-19,,Unaddressed,420,7000
+OH4900512,8568455,"Other (public notice, etc.)",Other,2024-07-01,2025-01-14,Resolved,420,7000
+OH4900512,8568458,"Other (public notice, etc.)",Other,2025-12-11,,Unaddressed,420,7000
 OH4900712,8347820,"Other (public notice, etc.)",Other,2022-01-01,2024-06-13,Resolved,420,7000
 OH4900712,8347819,Health-based,MCL,2022-07-01,2022-07-28,Resolved,111,8000
 OH4900712,8347821,Monitoring & reporting,MR,2023-07-21,2023-07-31,Resolved,140,3014
@@ -1446,10 +1462,23 @@ OH4901512,8351513,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,220,2
 OH4901512,8351514,Monitoring & reporting,MR,2024-07-01,2024-09-30,Resolved,332,1005
 OH4901512,8351516,Monitoring & reporting,MR,2025-04-01,2025-06-30,Resolved,332,1005
 OH4901512,8351518,"Other (public notice, etc.)",Other,2025-12-11,2026-01-05,Resolved,420,7000
+OH4901612,8350331,"Other (public notice, etc.)",Other,2021-07-01,2021-07-15,Resolved,420,7000
+OH4901612,8350353,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,331,1040
+OH4901612,8350364,Health-based,TT,2022-10-12,2024-04-16,Resolved,140,0700
+OH4901612,8350349,"Other (public notice, etc.)",Other,2022-10-26,2025-04-24,Resolved,420,7000
+OH4901612,8350352,Monitoring & reporting,MON,2022-12-01,2022-12-31,Resolved,111,8000
+OH4901612,8350357,"Other (public notice, etc.)",Other,2022-12-01,2025-04-24,Resolved,410,7500
+OH4901612,8350358,"Other (public notice, etc.)",Other,2023-07-01,2025-04-24,Resolved,420,7000
+OH4901612,8350360,Monitoring & reporting,MON,2023-09-01,2023-09-30,Resolved,111,8000
+OH4901612,8350367,"Other (public notice, etc.)",Other,2024-04-25,2025-04-14,Resolved,410,7500
+OH4901612,8350368,"Other (public notice, etc.)",Other,2024-07-01,2025-04-24,Resolved,420,7000
+OH4901612,8350372,"Other (public notice, etc.)",Other,2024-10-25,2025-04-24,Resolved,410,7500
+OH4901612,8350371,Monitoring & reporting,MON,2024-11-01,2024-11-30,Resolved,111,8000
 OH4902012,3145821,Monitoring & reporting,RPT,2024-10-17,2026-03-23,Resolved,351,5200
 OH4902012,3145820,Health-based,TT,2024-10-17,2026-03-23,Resolved,351,5200
 OH5000503,6162617,"Other (public notice, etc.)",Other,2021-01-04,,Unaddressed,420,7000
 OH5000503,6162618,"Other (public notice, etc.)",Other,2021-10-26,2022-05-26,Resolved,420,7000
+OH5000612,3187221,"Other (public notice, etc.)",Other,2025-07-01,2025-08-20,Resolved,420,7000
 OH5000912,8114261,"Other (public notice, etc.)",Other,2022-07-01,2025-10-20,Resolved,420,7000
 OH5000912,8114263,"Other (public notice, etc.)",Other,2023-10-03,2025-10-20,Resolved,420,7000
 OH5000912,8114265,Monitoring & reporting,MON,2024-08-01,2024-08-31,Resolved,111,8000
@@ -1457,6 +1486,7 @@ OH5000912,8114266,"Other (public notice, etc.)",Other,2024-12-30,2025-10-20,Reso
 OH5000912,8114267,"Other (public notice, etc.)",Other,2025-07-01,2025-10-20,Resolved,420,7000
 OH5000912,8114268,Monitoring & reporting,RPT,2025-07-02,2025-10-22,Resolved,351,5200
 OH5000912,8114269,"Other (public notice, etc.)",Other,2025-12-11,,Unaddressed,420,7000
+OH5001212,9709509,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,220,2456
 OH5001611,9710521,"Other (public notice, etc.)",Other,2021-12-02,,Unaddressed,420,7000
 OH5001812,8358628,Health-based,TT,2024-10-17,2026-01-11,Resolved,351,5200
 OH5001812,8358631,Monitoring & reporting,RPT,2024-10-17,2026-01-11,Resolved,351,5200
@@ -1468,15 +1498,30 @@ OH5001911,9712471,Monitoring & reporting,MR,2023-08-01,2023-08-31,Archived,122,0
 OH5001911,9712472,Monitoring & reporting,MR,2023-09-01,2023-09-30,Archived,122,0300
 OH5001911,9712486,Monitoring & reporting,MR,2023-09-01,2023-09-30,Archived,121,0200
 OH5001911,9712488,"Other (public notice, etc.)",Other,2025-07-01,,Unaddressed,420,7000
+OH5002112,8673256,Monitoring & reporting,MR,2023-01-01,2023-06-30,Resolved,350,5000
+OH5002112,8673257,Monitoring & reporting,MR,2023-07-01,2023-12-31,Resolved,350,5000
+OH5002112,8673258,"Other (public notice, etc.)",Other,2025-02-16,2025-03-31,Resolved,410,7500
+OH5002112,8673259,"Other (public notice, etc.)",Other,2025-02-16,2025-03-31,Resolved,410,7500
+OH5002112,8673261,Health-based,TT,2025-12-16,2026-02-11,Resolved,140,0700
 OH5002303,823,Monitoring & reporting,RPT,2025-07-02,2025-11-25,Resolved,351,5200
+OH5002812,7965319,Monitoring & reporting,MR,2023-01-01,2023-03-31,Resolved,220,2950
+OH5002812,7965322,Monitoring & reporting,MR,2023-01-01,2023-06-30,Resolved,350,5000
+OH5002812,7965320,Monitoring & reporting,MR,2023-01-01,2023-03-31,Resolved,220,2456
+OH5002812,7965323,Monitoring & reporting,MR,2023-07-01,2023-12-31,Resolved,350,5000
+OH5002812,7965324,"Other (public notice, etc.)",Other,2024-05-15,2024-08-23,Resolved,410,7500
+OH5002812,7965325,"Other (public notice, etc.)",Other,2025-02-16,2025-03-31,Resolved,410,7500
+OH5002812,7965326,"Other (public notice, etc.)",Other,2025-02-16,2025-03-31,Resolved,410,7500
+OH5002812,7965329,Health-based,TT,2025-12-16,2026-02-11,Resolved,140,0700
 OH5054212,631,"Other (public notice, etc.)",Other,2022-07-01,2022-08-22,Resolved,420,7000
 OH5054212,634,"Other (public notice, etc.)",Other,2023-01-17,2025-06-22,Resolved,420,7000
 OH5054212,641,"Other (public notice, etc.)",Other,2023-10-20,2025-06-22,Resolved,420,7000
 OH5054212,647,Monitoring & reporting,MR,2025-07-01,2026-06-30,Resolved,350,5000
 OH5054212,650,Monitoring & reporting,RPT,2025-07-02,,Unaddressed,351,5200
+OH5100212,5242032,Monitoring & reporting,MON,2025-08-01,2025-08-31,Resolved,111,8000
 OH5100312,6167387,"Other (public notice, etc.)",Other,2022-01-27,,Unaddressed,420,7000
 OH5100312,6167392,"Other (public notice, etc.)",Other,2022-07-01,2022-08-31,Resolved,420,7000
 OH5100312,6167397,"Other (public notice, etc.)",Other,2022-12-29,,Unaddressed,420,7000
+OH5200012,9723937,"Other (public notice, etc.)",Other,2024-12-05,,Unaddressed,420,7000
 OH5200212,3382829,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,220,2950
 OH5200212,3382830,"Other (public notice, etc.)",Other,2024-07-01,2024-08-22,Resolved,420,7000
 OH5200212,3382832,Health-based,TT,2024-10-17,2024-12-31,Resolved,351,5200
@@ -1635,6 +1680,10 @@ OH5702812,157,Health-based,TT,2024-10-17,2025-06-24,Resolved,351,5200
 OH5702812,159,Monitoring & reporting,RPT,2024-10-17,2025-06-24,Resolved,351,5200
 OH5702812,160,Monitoring & reporting,RPT,2025-07-02,2025-12-22,Resolved,351,5200
 OH5703012,9738639,"Other (public notice, etc.)",Other,2025-07-01,2025-08-20,Resolved,420,7000
+OH5703715,7521818,Monitoring & reporting,MON,2021-10-01,2021-10-31,Resolved,111,8000
+OH5703715,7521823,"Other (public notice, etc.)",Other,2022-12-03,,Unaddressed,410,7500
+OH5703715,7521832,Health-based,TT,2024-10-17,2025-11-25,Resolved,351,5200
+OH5703715,7521834,Monitoring & reporting,RPT,2024-10-17,2025-11-25,Resolved,351,5200
 OH5750618,5,"Other (public notice, etc.)",Other,2024-07-01,,Unaddressed,420,7000
 OH5750618,10,Monitoring & reporting,RPT,2024-10-17,2025-06-27,Resolved,351,5200
 OH5750618,6,Health-based,TT,2024-10-17,2025-06-27,Resolved,351,5200
@@ -1752,6 +1801,11 @@ OH6205111,7969911,"Other (public notice, etc.)",Other,2024-12-30,,Unaddressed,42
 OH6300012,8582535,"Other (public notice, etc.)",Other,2023-12-18,,Unaddressed,420,7000
 OH6300012,8582536,"Other (public notice, etc.)",Other,2024-07-01,2024-12-18,Resolved,420,7000
 OH6300012,8582537,"Other (public notice, etc.)",Other,2024-12-13,2024-12-19,Resolved,420,7000
+OH6300212,8687520,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,220,2950
+OH6300212,8687521,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,220,2456
+OH6300212,8687523,"Other (public notice, etc.)",Other,2023-11-22,,Unaddressed,410,7500
+OH6300212,8687522,"Other (public notice, etc.)",Other,2023-12-27,,Unaddressed,420,7000
+OH6300212,8687525,Monitoring & reporting,RPT,2025-07-02,2025-12-04,Resolved,351,5200
 OH6300312,8582230,"Other (public notice, etc.)",Other,2021-10-19,,Unaddressed,420,7000
 OH6300312,8582238,Health-based,TT,2023-07-01,2023-07-26,Resolved,140,0700
 OH6300312,8582239,Health-based,TT,2023-07-01,2023-07-26,Resolved,140,0700
@@ -1791,6 +1845,15 @@ OH6400411,8254539,Health-based,MCL,2024-10-01,2024-12-31,Resolved,220,2950
 OH6400503,4035304,"Other (public notice, etc.)",Other,2021-10-27,,Unaddressed,420,7000
 OH6400503,4035306,"Other (public notice, etc.)",Other,2023-01-05,,Unaddressed,420,7000
 OH6400503,4035312,"Other (public notice, etc.)",Other,2024-12-30,,Unaddressed,420,7000
+OH6400812,4036154,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,331,1040
+OH6400812,4036143,Monitoring & reporting,MON,2023-07-01,2023-07-31,Resolved,111,8000
+OH6400812,4036142,"Other (public notice, etc.)",Other,2023-07-01,2023-08-31,Resolved,420,7000
+OH6400812,4036145,Monitoring & reporting,MON,2023-08-01,2023-08-31,Resolved,111,8000
+OH6400812,4036157,"Other (public notice, etc.)",Other,2024-07-01,2025-11-04,Resolved,420,7000
+OH6400812,4036158,Monitoring & reporting,MR,2024-09-01,2024-10-16,Resolved,140,3014
+OH6400812,4036159,"Other (public notice, etc.)",Other,2025-02-14,,Unaddressed,410,7500
+OH6400812,4036165,Monitoring & reporting,MR,2025-10-01,2025-12-31,Resolved,332,1005
+OH6400812,4036162,"Other (public notice, etc.)",Other,2025-10-24,2025-11-04,Resolved,420,7000
 OH6400912,4038214,"Other (public notice, etc.)",Other,2023-07-01,2023-08-31,Resolved,420,7000
 OH6400912,4038222,Monitoring & reporting,MON,2024-09-01,2024-09-30,Resolved,111,8000
 OH6400912,4038229,Monitoring & reporting,RPT,2024-10-17,2025-10-16,Resolved,351,5200
@@ -1829,7 +1892,27 @@ OH6500012,8441927,"Other (public notice, etc.)",Other,2023-05-23,2025-06-30,Reso
 OH6500012,8441928,"Other (public notice, etc.)",Other,2023-10-17,2025-06-30,Resolved,420,7000
 OH6500012,8441930,"Other (public notice, etc.)",Other,2024-12-19,2025-06-30,Resolved,420,7000
 OH6500012,8441931,"Other (public notice, etc.)",Other,2025-11-05,2026-06-30,Resolved,420,7000
+OH6500312,4059282,"Other (public notice, etc.)",Other,2022-08-22,2025-06-26,Resolved,420,7000
+OH6500312,4059287,"Other (public notice, etc.)",Other,2023-07-01,2023-08-31,Resolved,420,7000
+OH6500312,4059291,Health-based,TT,2024-04-01,,Addressed,350,5000
+OH6500312,4059292,"Other (public notice, etc.)",Other,2024-07-01,2025-06-26,Resolved,420,7000
+OH6500312,4059294,"Other (public notice, etc.)",Other,2024-08-23,,Addressed,410,7500
+OH6500312,4059295,Monitoring & reporting,MR,2024-10-01,2024-12-31,Resolved,332,1005
+OH6500712,8444427,"Other (public notice, etc.)",Other,2021-07-01,2024-06-30,Resolved,420,7000
+OH6500712,8444428,"Other (public notice, etc.)",Other,2021-12-21,2024-06-30,Resolved,420,7000
+OH6500712,8444431,"Other (public notice, etc.)",Other,2022-07-01,2024-06-30,Resolved,420,7000
+OH6500712,8444434,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,220,2950
+OH6500712,8444435,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,220,2456
+OH6500712,8444436,Monitoring & reporting,MON,2025-07-01,2025-07-31,Archived,111,8000
+OH6500712,8444437,Monitoring & reporting,RPT,2025-07-02,2025-10-08,Resolved,351,5200
 OH6500812,8442729,"Other (public notice, etc.)",Other,2022-01-01,,Unaddressed,420,7000
+OH6501512,6184528,Monitoring & reporting,MR,2021-10-01,2023-12-31,Resolved,350,5000
+OH6501512,6184559,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,350,5000
+OH6501512,6184577,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,220,2456
+OH6501512,6184576,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,220,2950
+OH6501512,6184569,"Other (public notice, etc.)",Other,2024-01-20,,Unaddressed,410,7500
+OH6501512,6184580,Monitoring & reporting,RPT,2025-07-02,2025-10-23,Resolved,351,5200
+OH6501512,6184579,Health-based,TT,2025-08-15,,Unaddressed,123,0800
 OH6501712,4078816,Monitoring & reporting,MR,2022-07-01,2022-09-30,Resolved,332,1005
 OH6501712,4078823,Monitoring & reporting,MON,2024-06-01,2024-06-30,Resolved,111,8000
 OH6501712,4078846,Monitoring & reporting,RPT,2024-10-17,2025-02-05,Resolved,351,5200
@@ -1840,11 +1923,23 @@ OH6501712,4078838,"Other (public notice, etc.)",Other,2024-12-30,,Unaddressed,42
 OH6501712,4078854,Monitoring & reporting,MR,2025-07-01,,Unaddressed,350,5000
 OH6501712,4078859,Monitoring & reporting,RPT,2025-07-02,2025-10-10,Resolved,351,5200
 OH6501712,4078870,"Other (public notice, etc.)",Other,2025-11-14,,Unaddressed,410,7500
+OH6501812,8254826,Monitoring & reporting,MR,2022-10-01,2023-12-31,Resolved,350,5000
+OH6501812,8254830,"Other (public notice, etc.)",Other,2023-11-02,,Unaddressed,410,7500
+OH6501812,8254831,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,220,2950
+OH6501812,8254832,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,220,2456
+OH6501812,8254835,Monitoring & reporting,RPT,2025-07-02,2025-10-23,Resolved,351,5200
+OH6501812,8254834,Health-based,TT,2025-08-15,,Unaddressed,123,0800
 OH6502112,8388367,"Other (public notice, etc.)",Other,2022-10-26,2023-06-23,Resolved,420,7000
 OH6502112,8388374,Monitoring & reporting,RPT,2024-10-17,2025-02-06,Resolved,351,5200
 OH6502112,8388375,Health-based,TT,2024-10-17,2025-02-06,Resolved,351,5200
 OH6502112,8388378,Monitoring & reporting,RPT,2025-07-02,2025-09-23,Resolved,351,5200
 OH6502112,8388379,Monitoring & reporting,MON,2025-10-01,2025-10-31,Archived,111,8000
+OH6502412,8451036,"Other (public notice, etc.)",Other,2021-07-01,,Unaddressed,420,7000
+OH6502412,8451037,"Other (public notice, etc.)",Other,2021-12-21,,Unaddressed,420,7000
+OH6502412,8451050,"Other (public notice, etc.)",Other,2022-07-01,,Unaddressed,420,7000
+OH6502412,8451051,Monitoring & reporting,MR,2022-10-01,2023-12-31,Resolved,350,5000
+OH6502412,8451077,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,220,2456
+OH6502412,8451076,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,220,2950
 OH6502512,8448370,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,331,1040
 OH6502812,960,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,331,1040
 OH6502812,965,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,331,1040
@@ -1854,6 +1949,9 @@ OH6503012,4097358,Monitoring & reporting,MON,2024-05-01,2024-05-31,Resolved,111,
 OH6503012,4097363,"Other (public notice, etc.)",Other,2024-07-01,2025-06-27,Resolved,420,7000
 OH6503012,4097367,Monitoring & reporting,RPT,2024-10-17,2024-10-18,Resolved,351,5200
 OH6503012,4097368,Health-based,TT,2024-10-17,2024-10-18,Resolved,351,5200
+OH6503312,7353037,"Other (public notice, etc.)",Other,2023-11-16,2024-01-17,Resolved,420,7000
+OH6503312,7353053,"Other (public notice, etc.)",Other,2024-12-18,,Unaddressed,420,7000
+OH6503312,7353057,Monitoring & reporting,MR,2025-07-01,2025-09-30,Resolved,332,1005
 OH6503412,8447116,Monitoring & reporting,MON,2021-05-01,2021-05-31,Resolved,111,8000
 OH6503412,8447117,"Other (public notice, etc.)",Other,2021-07-01,2021-09-07,Resolved,420,7000
 OH6503412,8447139,Health-based,TT,2024-10-17,2024-10-18,Resolved,351,5200
@@ -1892,6 +1990,8 @@ OH6602412,8135356,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,331,1
 OH6602412,8135361,"Other (public notice, etc.)",Other,2024-09-12,,Unaddressed,420,7000
 OH6602412,8135363,"Other (public notice, etc.)",Other,2025-02-14,,Unaddressed,410,7500
 OH6602412,8135366,"Other (public notice, etc.)",Other,2025-11-19,,Unaddressed,420,7000
+OH6700322,433,Health-based,TT,2022-10-29,,Unaddressed,140,0700
+OH6700322,434,"Other (public notice, etc.)",Other,2024-12-18,2025-02-24,Resolved,420,7000
 OH6700412,7353246,Health-based,TT,2022-08-21,2025-01-03,Resolved,140,0700
 OH6700412,7353245,Monitoring & reporting,MR,2024-10-01,2025-12-31,Resolved,350,5000
 OH6700612,7976332,"Other (public notice, etc.)",Other,2024-12-05,,Unaddressed,420,7000
@@ -1920,6 +2020,13 @@ OH6703012,8389629,"Other (public notice, etc.)",Other,2023-07-01,2023-09-11,Reso
 OH6703312,8451327,"Other (public notice, etc.)",Other,2022-07-01,2022-08-23,Resolved,420,7000
 OH6703312,8451328,"Other (public notice, etc.)",Other,2022-09-21,,Unaddressed,420,7000
 OH6703312,8451331,"Other (public notice, etc.)",Other,2025-07-01,,Unaddressed,420,7000
+OH6704212,4216204,"Other (public notice, etc.)",Other,2021-07-01,2022-07-01,Resolved,420,7000
+OH6704212,4216210,"Other (public notice, etc.)",Other,2023-07-01,2024-03-18,Resolved,420,7000
+OH6704212,4216217,"Other (public notice, etc.)",Other,2024-07-01,,Unaddressed,420,7000
+OH6704212,4216219,Monitoring & reporting,MR,2024-10-01,2026-06-30,Resolved,350,5000
+OH6704212,4216222,"Other (public notice, etc.)",Other,2025-07-01,,Unaddressed,420,7000
+OH6704712,8451225,"Other (public notice, etc.)",Other,2021-07-01,2021-08-24,Resolved,420,7000
+OH6704712,8451229,"Other (public notice, etc.)",Other,2024-07-01,2024-08-15,Resolved,420,7000
 OH6704812,4219035,"Other (public notice, etc.)",Other,2022-08-19,,Unaddressed,420,7000
 OH6704812,4219039,"Other (public notice, etc.)",Other,2024-01-25,2024-06-27,Resolved,420,7000
 OH6704812,4219042,"Other (public notice, etc.)",Other,2025-07-01,,Unaddressed,420,7000
@@ -2059,6 +2166,8 @@ OH7003712,8694452,"Other (public notice, etc.)",Other,2024-12-30,,Unaddressed,42
 OH7005032,4542722,"Other (public notice, etc.)",Other,2024-02-02,2024-06-30,Resolved,420,7000
 OH7005112,5266725,"Other (public notice, etc.)",Other,2021-07-01,2026-06-30,Resolved,420,7000
 OH7005112,5266727,"Other (public notice, etc.)",Other,2024-02-02,2026-06-30,Resolved,420,7000
+OH7006012,8695272,Monitoring & reporting,MR,2025-01-01,2025-12-31,Archived,220,2950
+OH7006012,8695273,Monitoring & reporting,MR,2025-01-01,2025-12-31,Archived,220,2456
 OH7100012,8143725,"Other (public notice, etc.)",Other,2025-12-17,2026-06-29,Resolved,420,7000
 OH7100112,8485016,Monitoring & reporting,RPT,2025-07-02,2025-10-24,Resolved,351,5200
 OH7100912,4658912,"Other (public notice, etc.)",Other,2022-07-01,2022-09-27,Resolved,420,7000
@@ -2227,6 +2336,16 @@ OH7601503,8508116,"Other (public notice, etc.)",Other,2021-09-29,,Addressed,420,
 OH7601503,8508118,"Other (public notice, etc.)",Other,2023-01-06,2023-02-27,Resolved,420,7000
 OH7601503,8508119,"Other (public notice, etc.)",Other,2023-12-29,,Unaddressed,420,7000
 OH7601503,8508121,"Other (public notice, etc.)",Other,2024-12-23,2025-02-19,Resolved,420,7000
+OH7601912,8497630,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,340,4030
+OH7601912,8497629,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,340,4020
+OH7601912,8497632,"Other (public notice, etc.)",Other,2021-09-18,2024-06-28,Resolved,410,7500
+OH7601912,8497631,"Other (public notice, etc.)",Other,2021-12-15,2022-06-29,Resolved,420,7000
+OH7601912,8497636,Monitoring & reporting,MR,2022-07-01,2022-09-30,Resolved,340,4030
+OH7601912,8497635,"Other (public notice, etc.)",Other,2022-08-23,2024-07-01,Resolved,420,7000
+OH7601912,8497640,"Other (public notice, etc.)",Other,2023-07-01,2024-07-01,Resolved,420,7000
+OH7601912,8497644,Monitoring & reporting,MR,2024-01-01,2024-03-31,Resolved,340,4030
+OH7601912,8497643,Monitoring & reporting,MR,2024-01-01,2024-03-31,Resolved,340,4020
+OH7601912,8497655,"Other (public notice, etc.)",Other,2025-11-06,,Unaddressed,410,7500
 OH7602012,8699939,Monitoring & reporting,RPT,2025-07-02,,Unaddressed,351,5200
 OH7602212,7690217,Monitoring & reporting,MR,2022-10-01,2025-12-31,Resolved,350,5000
 OH7602512,7690930,"Other (public notice, etc.)",Other,2022-09-21,,Unaddressed,420,7000
@@ -2304,6 +2423,9 @@ OH7701812,5259075,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,220,2
 OH7701812,5259076,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,220,2456
 OH7701812,5259081,"Other (public notice, etc.)",Other,2024-10-31,2025-06-27,Resolved,420,7000
 OH7702212,5267926,Monitoring & reporting,RPT,2025-07-02,,Unaddressed,351,5200
+OH7702512,9770224,"Other (public notice, etc.)",Other,2021-07-01,2021-08-24,Resolved,420,7000
+OH7702512,9770233,Monitoring & reporting,MON,2023-05-01,2023-05-31,Resolved,111,8000
+OH7702512,9770235,"Other (public notice, etc.)",Other,2024-07-01,,Unaddressed,420,7000
 OH7703212,8601422,"Other (public notice, etc.)",Other,2021-07-01,,Unaddressed,420,7000
 OH7703212,8601423,"Other (public notice, etc.)",Other,2022-07-01,,Unaddressed,420,7000
 OH7703212,8601427,Monitoring & reporting,MON,2023-05-01,2023-05-31,Resolved,111,8000
@@ -2315,6 +2437,11 @@ OH7703212,8601437,"Other (public notice, etc.)",Other,2024-08-28,2025-09-29,Reso
 OH7703212,8601438,"Other (public notice, etc.)",Other,2024-12-23,,Unaddressed,420,7000
 OH7703212,8601442,Monitoring & reporting,MON,2025-02-01,2025-02-28,Resolved,111,8000
 OH7703212,8601443,"Other (public notice, etc.)",Other,2025-04-03,2025-09-29,Resolved,410,7500
+OH7703812,5321329,Monitoring & reporting,MR,2021-04-01,2021-06-30,Resolved,220,2950
+OH7703812,5321330,Monitoring & reporting,MR,2021-10-01,2021-12-31,Resolved,220,2456
+OH7703812,5321332,"Other (public notice, etc.)",Other,2022-07-01,2022-08-12,Resolved,420,7000
+OH7703812,5321336,"Other (public notice, etc.)",Other,2022-08-17,2023-01-10,Resolved,410,7500
+OH7703812,5321343,"Other (public notice, etc.)",Other,2025-07-01,2025-08-20,Resolved,420,7000
 OH7704012,8727379,"Other (public notice, etc.)",Other,2023-11-16,,Unaddressed,420,7000
 OH7704012,8727383,Monitoring & reporting,RPT,2024-10-17,2025-06-18,Resolved,351,5200
 OH7704012,8727382,Health-based,TT,2024-10-17,2025-06-18,Resolved,351,5200
@@ -2368,6 +2495,11 @@ OH7801415,5687214,Monitoring & reporting,RPT,2025-07-02,2025-11-11,Resolved,351,
 OH7802403,7599618,"Other (public notice, etc.)",Other,2021-01-19,,Unaddressed,420,7000
 OH7802512,9787634,Monitoring & reporting,MR,2025-07-04,2025-07-07,Resolved,140,3014
 OH7802711,7400712,"Other (public notice, etc.)",Other,2021-10-27,,Unaddressed,420,7000
+OH7802912,5700511,Monitoring & reporting,MR,2023-01-01,2023-12-31,Resolved,331,1040
+OH7802912,5700509,"Other (public notice, etc.)",Other,2023-07-01,2023-08-18,Resolved,420,7000
+OH7802912,5700515,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,220,2456
+OH7802912,5700514,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,220,2950
+OH7802912,5700513,Monitoring & reporting,MR,2024-10-01,2025-12-31,Resolved,350,5000
 OH7803712,8609661,"Other (public notice, etc.)",Other,2024-07-01,2024-08-29,Resolved,420,7000
 OH7803712,8609663,"Other (public notice, etc.)",Other,2025-10-29,,Unaddressed,420,7000
 OH7803811,8599112,Monitoring & reporting,MR,2023-07-01,2023-12-31,Resolved,350,5000
@@ -2415,6 +2547,8 @@ OH7901512,6765672,Monitoring & reporting,MR,2024-07-01,2024-12-31,Archived,350,5
 OH7901512,6765671,Monitoring & reporting,MR,2025-01-01,2025-06-30,Archived,350,5000
 OH7901512,6765673,Monitoring & reporting,RPT,2025-07-02,2026-06-17,Resolved,351,5200
 OH7902103,5812915,"Other (public notice, etc.)",Other,2021-11-25,,Unaddressed,410,7500
+OH8000012,8620529,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,220,2950
+OH8000012,8620530,Monitoring & reporting,MR,2021-01-01,2021-12-31,Resolved,220,2456
 OH8000314,8171635,Monitoring & reporting,RPT,2025-07-02,2025-11-19,Resolved,351,5200
 OH8000412,5863839,"Other (public notice, etc.)",Other,2022-12-29,2025-06-30,Resolved,420,7000
 OH8000412,5863842,Monitoring & reporting,MR,2023-01-01,2023-03-31,Resolved,340,4030
@@ -2466,6 +2600,12 @@ OH8200512,7602124,"Other (public notice, etc.)",Other,2025-07-01,,Unaddressed,42
 OH8300012,8626485,Monitoring & reporting,MR,2023-01-01,2023-03-31,Resolved,331,1040
 OH8300012,8626488,Monitoring & reporting,MR,2024-01-01,2024-12-31,Resolved,220,2456
 OH8300012,8626487,"Other (public notice, etc.)",Other,2024-05-22,2024-09-03,Resolved,410,7500
+OH8300212,8761455,"Other (public notice, etc.)",Other,2021-10-27,,Unaddressed,420,7000
+OH8300212,8761461,"Other (public notice, etc.)",Other,2023-10-02,,Unaddressed,420,7000
+OH8300212,8761464,Health-based,TT,2024-10-17,,Unaddressed,351,5200
+OH8300212,8761467,Monitoring & reporting,MON,2025-06-01,2025-06-30,Resolved,111,8000
+OH8300212,8761470,Monitoring & reporting,MON,2025-07-01,2025-07-31,Resolved,111,8000
+OH8300212,8761471,"Other (public notice, etc.)",Other,2025-07-01,,Unaddressed,420,7000
 OH8300412,6393132,Monitoring & reporting,MON,2023-05-01,2023-05-31,Resolved,111,8000
 OH8300412,6393137,"Other (public notice, etc.)",Other,2024-12-30,2025-06-01,Resolved,420,7000
 OH8300512,5968020,"Other (public notice, etc.)",Other,2022-08-17,,Unaddressed,420,7000
@@ -2647,6 +2787,7 @@ OH8600912,8724224,Health-based,TT,2024-10-17,2024-10-18,Resolved,351,5200
 OH8600912,8724223,Monitoring & reporting,RPT,2024-10-17,2024-10-18,Resolved,351,5200
 OH8601012,8649126,Monitoring & reporting,MR,2022-01-01,2022-06-30,Resolved,350,5000
 OH8601012,8649127,Health-based,TT,2022-07-01,2022-12-31,Resolved,350,5000
+OH8601112,8724322,Monitoring & reporting,RPT,2025-07-02,2025-10-29,Resolved,351,5200
 OH8601312,8724430,Monitoring & reporting,RPT,2025-07-02,2025-12-02,Resolved,351,5200
 OH8601712,8613410,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,220,2456
 OH8601712,8613409,Monitoring & reporting,MR,2022-01-01,2022-12-31,Resolved,220,2950
@@ -2692,50 +2833,3 @@ OH8753213,35,"Other (public notice, etc.)",Other,2024-07-01,2024-08-21,Resolved,
 OH8800012,8186011,"Other (public notice, etc.)",Other,2021-10-21,,Unaddressed,420,7000
 OH8800012,8186016,Monitoring & reporting,RPT,2025-07-02,2026-06-22,Resolved,351,5200
 OH8800312,7621115,Monitoring & reporting,RPT,2025-07-02,2025-12-29,Resolved,351,5200
-PA2400042,2226365,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2034
-PA2400042,2226367,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2036
-PA2400042,2226368,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2037
-PA2400042,2226369,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2040
-PA2400042,2226370,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2041
-PA2400042,2226371,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2042
-PA2400042,2226372,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2046
-PA2400042,2226373,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2050
-PA2400042,2226374,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2051
-PA2400042,2226375,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2063
-PA2400042,2226376,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2065
-PA2400042,2226379,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2110
-PA2400042,2226380,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2274
-PA2400042,2226381,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2306
-PA2400042,2226382,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2326
-PA2400042,2226383,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2383
-PA2400042,2226386,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2959
-PA2400042,2226358,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2005
-PA2400042,2226360,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2015
-PA2400042,2226362,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2031
-PA2400042,2226377,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2067
-PA2400042,2226361,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2020
-PA2400042,2226384,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2931
-PA2400042,2226366,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2035
-PA2400042,2226359,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2010
-PA2400042,2226378,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2105
-PA2400042,2226385,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2946
-PA2400042,2226364,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2033
-PA2400042,2226363,Monitoring & reporting,MR,2022-01-01,2022-10-14,Resolved,320,2032
-PA2400042,2224424,Monitoring & reporting,MR,2022-05-01,2022-05-31,Resolved,210,0999
-PA2400042,2224426,Monitoring & reporting,MR,2022-05-01,2022-05-31,Resolved,140,0700
-PA2400042,2232914,Monitoring & reporting,MON,2022-07-01,2022-07-31,Resolved,111,8000
-PA2400042,2232915,"Other (public notice, etc.)",Other,2022-07-01,2022-11-15,Resolved,420,7000
-PA2400042,2300194,"Other (public notice, etc.)",Other,2022-10-01,2023-01-04,Resolved,420,7000
-PA2400042,2333614,"Other (public notice, etc.)",Other,2023-08-11,2023-10-23,Resolved,410,7500
-PA2400042,2413657,Monitoring & reporting,MR,2024-02-01,2024-02-29,Resolved,210,0999
-PA2400042,2413659,Monitoring & reporting,MR,2024-02-01,2024-02-29,Resolved,140,0700
-PA2400042,2500128,Monitoring & reporting,MR,2024-10-01,2024-10-31,Resolved,210,0999
-PA2400042,2500130,Monitoring & reporting,MR,2024-10-01,2024-10-31,Resolved,140,0700
-PA2400042,2502359,Monitoring & reporting,MON,2024-11-01,2024-11-30,Resolved,111,8000
-PA2400042,2514845,"Other (public notice, etc.)",Other,2025-03-11,,Unaddressed,410,7500
-PA2400042,2514843,"Other (public notice, etc.)",Other,2025-03-11,,Unaddressed,410,7500
-PA2400042,2521062,Monitoring & reporting,MR,2025-06-01,2025-06-30,Resolved,210,0999
-PA2400042,2521064,Monitoring & reporting,MR,2025-06-01,2025-06-30,Resolved,140,0700
-PA2400042,2525894,Monitoring & reporting,MR,2025-07-01,2025-07-31,Archived,140,0700
-PA2400042,2602419,"Other (public notice, etc.)",Other,2025-11-11,,Unaddressed,410,7500
-PA2400042,2604105,"Other (public notice, etc.)",Other,2025-12-11,,Unaddressed,410,7500

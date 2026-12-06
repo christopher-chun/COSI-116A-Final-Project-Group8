@@ -1,3 +1,0 @@
-pwsid,violation_id,violation_type,category,begin,end,status,rule_code,contaminant_code
-VT0020568,341,Monitoring & reporting,MR,2022-06-01,2023-10-16,Resolved,350,5000
-VT0020568,342,"Other (public notice, etc.)",Other,2023-07-01,2025-05-02,Resolved,420,7000

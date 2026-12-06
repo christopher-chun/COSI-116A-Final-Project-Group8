@@ -68,6 +68,34 @@ async function checkCountyDirectory(page) {
   await page.locator('#map-reset').click();
 }
 
+async function checkServiceGeography(page) {
+  const input = page.locator('#system-query');
+  // The contact address in these inventory records is outside the verified service state.
+  for (const [id, state, county] of [
+    ['PA4410169', 'PA', 'Lycoming County'],
+    ['MN1030010', 'MN', 'Becker County'],
+    ['VT0005625', 'VT', 'Orleans County'],
+    ['MI0040333', 'MI', 'Mason County'],
+  ]) {
+    await input.fill(id);
+    await input.press('Enter');
+    assert.equal(await page.locator('#state-picker').inputValue(), state);
+    assert.equal(await page.locator('.crumb-county').innerText(), county);
+    if (id === 'VT0005625' || id === 'MI0040333') {
+      assert.match(await page.locator('#system-records').innerText(), /No violations beginning/);
+    }
+  }
+  await page.selectOption('#state-picker', 'NY');
+  assert.equal(await input.inputValue(), '');
+  assert.doesNotMatch(await page.locator('#search-message').innerText(), /Selected/);
+  await page.locator('.counties path[data-fips="36081"]').press('Enter');
+  await page.locator('#county-directory summary').click();
+  const directory = page.locator('.county-systems button');
+  assert.equal(await directory.count(), 1);
+  assert.match(await directory.first().innerText(), /NY7003493/);
+  await page.locator('#map-reset').click();
+}
+
 async function checkGuidedComparison(page, summary) {
   const picker = page.locator('#state-picker');
   assert.equal(await picker.locator('option').count(), 52);
@@ -197,6 +225,9 @@ async function checkSystemHistory(page, summary) {
   assert.equal(await page.locator('.counties path:not([data-fips^="27"])').count(), 0);
   assert.equal(await page.locator('.crumb-muni').innerText(), 'Brook Park city');
   assert.equal(await page.locator('.muni-system-item').count(), 1);
+  await page.getByRole('button', { name: /^Health-based,/ }).press('Enter');
+  await page.getByRole('button', { name: 'Remove Health-based', exact: true }).click();
+  await page.waitForFunction(() => document.querySelectorAll('.records-table tbody tr').length === 7);
   const record = page.locator('.record-id').first();
   await record.click();
   assert.equal(
@@ -242,6 +273,7 @@ async function check() {
     assert.equal(await page.locator('.counties path').count(), 0);
 
     await checkCountyDirectory(page);
+    await checkServiceGeography(page);
     await checkGuidedComparison(page, summary);
     await checkLinkedCharts(page, summary);
     await checkSystemHistory(page, summary);

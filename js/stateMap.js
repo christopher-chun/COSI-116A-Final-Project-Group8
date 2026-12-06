@@ -527,7 +527,7 @@ function stateMap() {
         if (!target) return;
         if (city) selectMunicipality(city, countyFeature, false);
         else
-          d3.select('#selection-status').text(
+          d3.select('#map-progress').text(
             `Showing ${countyFeature.properties.name} County. No unique municipal boundary matched ${target.name}.`,
           );
       });
@@ -737,7 +737,7 @@ function stateMap() {
         selectCounty(county, place || target);
       } else {
         clearCounty();
-        d3.select('#selection-status').text(
+        d3.select('#map-progress').text(
           `No county or municipal boundary is available for ${target.name}.`,
         );
       }
@@ -832,7 +832,7 @@ function stateMap() {
       .attr('class', 'legend-label legend-county-note hidden')
       .attr('x', 492)
       .attr('y', 50)
-      .text('Zoomed in: counties use the same colors. Gray = no systems listed.');
+      .text('Zoomed in: counties use the same colors. Gray = no verified match.');
   }
 
   // Getter-setters
