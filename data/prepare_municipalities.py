@@ -16,6 +16,21 @@ def rounded_coordinates(coords):
     return [rounded_coordinates(part) for part in coords]
 
 
+def county_membership(attrs, geometry, state, counties, county_ids, tree):
+    """Use explicit subdivision IDs, or intersect place interiors with nearby counties."""
+    if "COUSUBFP" in attrs:
+        return [state + attrs["COUNTYFP"]]
+    if "PLACEFP" not in attrs:
+        raise ValueError(f"Not a Census place or county subdivision: {attrs['GEOID']}")
+    # A shared edge alone does not count. Test the original geometry before simplification.
+    footprint = make_valid(geometry)
+    return sorted(
+        county_ids[i]
+        for i in tree.query(footprint)
+        if footprint.relate_pattern(counties[i], "2********")
+    )
+
+
 def prepare_pack(state, county_zip, boundary_zips):
     counties = []
     county_ids = []
@@ -36,25 +51,22 @@ def prepare_pack(state, county_zip, boundary_zips):
                     continue
                 geoid = attrs["GEOID"]
                 geometry = shape(row.shape.__geo_interface__)
-                if "COUSUBFP" in attrs:
-                    membership = [state + attrs["COUNTYFP"]]
-                elif "PLACEFP" in attrs:
-                    # A common edge is insufficient. The interior of a cross-county
-                    # place must overlap each county before simplification.
-                    footprint = make_valid(geometry)
-                    membership = sorted(county_ids[i] for i in tree.query(footprint)
-                                        if footprint.relate_pattern(counties[i], "2********"))
-                else:
-                    raise ValueError(f"Expected Census place or county subdivision in {source}")
+                membership = county_membership(attrs, geometry, state, counties, county_ids, tree)
                 if not membership or geoid in features:
                     raise ValueError(f"Missing county membership or duplicate feature: {geoid}")
                 simplified = mapping(geometry.simplify(0.00025, preserve_topology=True))
                 features[geoid] = {
                     "type": "Feature",
-                    "properties": {"GEOID": geoid, "NAME": attrs["NAMELSAD"],
-                                   "BASENAME": attrs["NAME"], "COUNTIES": membership},
-                    "geometry": {"type": simplified["type"],
-                                 "coordinates": rounded_coordinates(simplified["coordinates"])},
+                    "properties": {
+                        "GEOID": geoid,
+                        "NAME": attrs["NAMELSAD"],
+                        "BASENAME": attrs["NAME"],
+                        "COUNTIES": membership,
+                    },
+                    "geometry": {
+                        "type": simplified["type"],
+                        "coordinates": rounded_coordinates(simplified["coordinates"]),
+                    },
                 }
     if not features:
         raise ValueError(f"No municipal geometry for state {state}")

@@ -6,11 +6,14 @@ The entry point is `visualization.js`. It loads the EPA summaries, system index 
 | --- | --- |
 | `visualization.js` | Owns the shared filters, reset control and removable filter chips. Adapts state selections from the map. |
 | `dashboardCore.js` | Defines categories and color scales, aggregates size and quarter totals, measures chart containers, and positions chart tooltips. |
-| `stateMap.js` | Draws the state and county maps, the municipal boundaries and lookup panel. Resolves city and utility searches, zoom, breadcrumbs and the county directory. |
+| `stateMap.js` | Draws the map layers and handles geographic selections, zoom, breadcrumbs and the county directory. |
+| `municipalIndex.js` | Matches EPA and Census place names, loads boundary packs and indexes features by county. |
+| `mapDetails.js` | Builds map tooltips and the municipal panel. The copy action uses the displayed totals. |
 | `sizeChart.js` | Calculates the share of systems in each population band with a health-based record. Size choices filter the linked record counts. |
-| `quarterChart.js` | Draws the stacked time series, marks the earliest peak in the selected interval and reports the total. |
-| `sprintViews.js` | Implements category bars, the quarter brush and menus, and the system timeline. |
-| `systemSearch.js` | Ranks municipality and system matches. Loads state record files, displays paged results, and links timeline marks to individual table rows. |
+| `quarterChart.js` | Draws the stacked time series, synchronizes the brush and quarter menus, and marks the earliest peak in the selected interval. |
+| `typeChart.js` | Compares categories without hiding unselected alternatives. |
+| `systemSearch.js` | Ranks municipalities and systems, handles keyboard navigation and sends the chosen result to the map. |
+| `systemHistory.js` | Loads state records on demand, paginates results and links timeline marks to individual table rows. |
 | `reportImages.js` | Retries report images and the video poster from the repository if the preview host fails to serve them. |
 
 ## Selection and data flow
@@ -21,7 +24,9 @@ State and size selections narrow the category and quarterly counts. The state ma
 
 ## Rendering and latency
 
-The national view draws state geometry first. County paths are created when a selected state or a zoomed viewport needs them. Projected path strings are reused on return visits. State municipal layers load on demand. The search index is shared with the map, and detailed records are grouped by system when their state file first loads. A request version prevents a late response from replacing a more recent selection.
+The category and time charts share one aggregation per state and size selection. The controller replaces changed filter arrays, so a quarter or category change can reuse those counts. The time chart masks categories in a copy to preserve the comparison chart’s totals. CSS custom properties in `style.css` define the palettes used by the D3 scales.
+
+The national view draws state geometry first. County paths are created when a selected state or a zoomed viewport needs them. Projected path strings are reused on return visits. State municipal layers load on demand. Each request is shared with the state prefetch, and its results are indexed by county. A failed request can be retried on the next visit. The search index is shared with the map, and detailed records are grouped by system when their state file first loads. A request version prevents a late response from replacing a more recent selection.
 
 Chart scales and ticks adapt to measured panel width. Resizing repositions the existing brush and retains its selected quarter range. On phones, the time axis labels years while the quarter menus and individual marks retain exact quarters. A timeline disconnects its resize observer when the selected system or records page changes. Search suggestions and the paginated history follow the page’s vertical scroll. Wide tables can scroll horizontally within their labelled region. Selecting a utility zooms its geography and offers links to the history and map without moving the page. A municipality result opens the map directly. Plain wheel and one-finger gestures scroll over the map. Ctrl+wheel, pinch and the zoom buttons change its scale.
 

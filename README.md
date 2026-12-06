@@ -34,6 +34,18 @@ COSI 116A, Fall 2026, Brandeis University. Project Team 8: Adam Gould, Chris Chu
 
 Run `python3 scripts/check_release.py` from the repository root. It checks the required 200 words of prose in each of the six report sections, verifies local page links and assets, reconciles every county’s directory and health-based system count, loads each state boundary pack, and reconciles individual violation records with the system and quarterly totals. To check the interface in Chrome or Firefox, choose **Explore Brook Park** for the seven-record example, reset the filters, then select **Health-based** and the four quarters of 2021. Both the drag brush and the quarter menus update the selection.
 
+### Code conventions
+
+Use camelCase for JavaScript names and snake_case for Python. Retain EPA field names at the data boundary so joins are easy to trace to the source. Put visual colors in `style.css`. D3 chooses the applicable data category or share threshold. The [module guide](js/README.md) explains which view owns each interaction.
+
+The browser checks wait for visible chart output. They also verify that the legend and both aggregate charts use the same category colors and that selecting a category preserves comparison counts. Run the formatting checks below with Prettier 3 and Ruff installed. Files in `lib/` are upstream releases and should stay unchanged.
+
+```sh
+prettier --check --single-quote --print-width 105 index.html style.css js/*.js scripts/*.cjs
+ruff format --check --line-length 100 data/*.py scripts/*.py
+ruff check data/*.py scripts/*.py
+```
+
 ### Browser checks
 
 With the local server running, use Node.js 22 or newer and Playwright for the optional browser checks. These commands install the test tools in a temporary directory. They do not change the dashboard’s runtime dependencies.

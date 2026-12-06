@@ -7,9 +7,9 @@ async function checkLookupScrolling(page) {
   await input.fill('Lake');
   // The open lookup stays between the map and history, even across the desktop breakpoint.
   for (const width of [1280, 851, 850, 600, 390]) {
-    await page.setViewportSize({width, height:844});
+    await page.setViewportSize({ width, height: 844 });
     const geometry = await page.evaluate(() => {
-      const rect = id => document.getElementById(id).getBoundingClientRect();
+      const rect = (id) => document.getElementById(id).getBoundingClientRect();
       const lookup = rect('find');
       const history = rect('history');
       const mapBottom = rect('explore').bottom;
@@ -18,7 +18,7 @@ async function checkLookupScrolling(page) {
       window.scrollBy(0, 250);
       return {
         ordered: lookup.top >= mapBottom && lookup.bottom <= history.top,
-        drift: Math.abs(rect('find').top + scrollY - searchTop)
+        drift: Math.abs(rect('find').top + scrollY - searchTop),
       };
     });
     assert.ok(geometry.ordered, 'The search row must fit between the map and the history');
@@ -26,31 +26,146 @@ async function checkLookupScrolling(page) {
   }
   await input.scrollIntoViewIfNeeded();
   const list = page.locator('.search-results');
-  assert.ok(await list.locator('button').count() > 5);
-  assert.ok(await list.evaluate(node => node.scrollHeight <= node.clientHeight + 1));
+  assert.ok((await list.locator('button').count()) > 5);
+  assert.ok(await list.evaluate((node) => node.scrollHeight <= node.clientHeight + 1));
 
   // This system spans multiple 25-record pages in the published EPA snapshot.
   await input.fill('055294305');
   await input.press('Enter');
   await page.waitForFunction(() => document.querySelectorAll('.records-table tbody tr').length === 25);
-  assert.ok(await input.evaluate(node => {
-    const box = node.getBoundingClientRect();
-    return box.top >= 0 && box.bottom <= innerHeight;
-  }), 'Choosing a utility should leave its search controls in view');
-  await page.getByRole('link', {name:'View system history'}).click();
+  assert.ok(
+    await input.evaluate((node) => {
+      const box = node.getBoundingClientRect();
+      return box.top >= 0 && box.bottom <= innerHeight;
+    }),
+    'Choosing a utility should leave its search controls in view',
+  );
+  await page.getByRole('link', { name: 'View system history' }).click();
   const history = page.locator('#system-records');
-  assert.ok(await history.evaluate(node => node.scrollHeight <= node.clientHeight + 1));
+  assert.ok(await history.evaluate((node) => node.scrollHeight <= node.clientHeight + 1));
   const timeline = history.locator('.timeline');
   await timeline.scrollIntoViewIfNeeded();
   const box = await timeline.boundingBox();
   await page.mouse.move(box.x + box.width / 2, Math.min(700, box.y + box.height / 2));
   const before = await page.evaluate(() => scrollY);
   await page.mouse.wheel(0, 180);
-  await page.waitForFunction(y => scrollY > y + 60, before);
-  await page.getByRole('button', {name:'Next 25'}).click();
+  await page.waitForFunction((y) => scrollY > y + 60, before);
+  await page.getByRole('button', { name: 'Next 25' }).click();
   assert.match(await history.locator('[role=status]').innerText(), /Showing 26–50/);
   assert.equal(await page.locator('caption:focus').count(), 1);
   await page.locator('#map-reset').click();
+}
+
+async function checkCountyDirectory(page) {
+  // The EPA lists this utility in two counties. The directory must include the secondary one.
+  const arkansas = page.locator('.state[aria-label^="Arkansas:"]');
+  await arkansas.focus();
+  assert.match(await page.locator('.map-tooltip').innerText(), /Arkansas/);
+  await arkansas.press('Enter');
+  await page.locator('.counties path[data-fips="05089"]').press('Enter');
+  await page.locator('#county-directory summary').click();
+  assert.equal(await page.locator('.county-systems button').filter({ hasText: 'AR0000065' }).count(), 1);
+  await page.locator('#map-reset').click();
+}
+
+async function checkLinkedCharts(page, summary) {
+  // Every type should have the same color in the legend, time series and category bars.
+  const palette = await page.evaluate(() =>
+    Array.from(document.querySelectorAll('.category rect'), (bar) => {
+      const selector = '[data-category="' + bar.dataset.category + '"]';
+      const swatch = document.querySelector('.quarter-legend ' + selector);
+      const stack = document.querySelector('.quarter-layer' + selector + ' rect');
+      return [
+        getComputedStyle(bar).fill,
+        getComputedStyle(swatch).backgroundColor,
+        getComputedStyle(stack).fill,
+      ];
+    }),
+  );
+  assert.equal(new Set(palette.map(([color]) => color)).size, 3);
+  for (const [bar, legend, stack] of palette) {
+    assert.equal(bar, legend);
+    assert.equal(bar, stack);
+  }
+  // The time chart masks categories. Its cached totals must remain intact for the other views.
+  const health = page.getByRole('button', { name: /^Health-based,/ });
+  const monitoring = page.getByRole('button', { name: /^Monitoring & reporting,/ });
+  const allMonitoring = await monitoring.getAttribute('aria-label');
+  await health.press('Enter');
+  assert.equal(await monitoring.getAttribute('aria-label'), allMonitoring);
+  await monitoring.press('Shift+Enter');
+  assert.equal(await health.getAttribute('aria-pressed'), 'true');
+  assert.equal(await monitoring.getAttribute('aria-pressed'), 'true');
+  await monitoring.press('Shift+Enter');
+  assert.equal(await monitoring.getAttribute('aria-pressed'), 'false');
+  await page.getByLabel('Through', { exact: true }).selectOption('2021-Q4');
+  assert.match(await summary.innerText(), /6,738/);
+  for (const width of [390, 320, 768, 1280]) {
+    await page.setViewportSize({ width, height: 850 });
+    // Wait for the resize observer before inspecting actual rendered dimensions.
+    await page.waitForFunction(() =>
+      ['#size-chart', '#type-chart', '#quarter-chart'].every((id) => {
+        const host = document.querySelector(id);
+        const svg = host.querySelector('svg');
+        return (
+          host.scrollWidth <= host.clientWidth + 1 && svg.viewBox.baseVal.width <= host.clientWidth + 1
+        );
+      }),
+    );
+    assert.equal(await page.getByLabel('Through', { exact: true }).inputValue(), '2021-Q4');
+    assert.match(await page.locator('.quarter-peak text').textContent(), /2021-Q[1-4]/);
+    assert.match(await summary.innerText(), /6,738/);
+  }
+
+  const brush = page.locator('.quarter-brush .overlay');
+  await brush.scrollIntoViewIfNeeded();
+  const box = await brush.boundingBox();
+  await page.mouse.move(box.x + box.width * 0.55, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.75, box.y + box.height / 2, { steps: 6 });
+  await page.mouse.up();
+  assert.notEqual(await page.getByLabel('From', { exact: true }).inputValue(), '2021-Q1');
+
+  await page.locator('#map-reset').click();
+}
+
+async function checkSystemHistory(page, summary) {
+  const search = page.locator('#system-query');
+  await search.fill('Brook Park');
+  await search.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Escape');
+  assert.equal(await search.evaluate((node) => node === document.activeElement), true);
+  assert.equal(await page.locator('.search-results button').count(), 0);
+  await search.fill('MN1580017');
+  await search.press('Enter');
+  await page.waitForFunction(
+    () =>
+      document.querySelector('.muni-sidebar.visible .muni-name')?.textContent === 'Brook Park city' &&
+      document.querySelectorAll('.records-table tbody tr').length === 7,
+  );
+  assert.equal(await page.locator('.counties path:not([data-fips^="27"])').count(), 0);
+  assert.equal(await page.locator('.crumb-muni').innerText(), 'Brook Park city');
+  assert.equal(await page.locator('.muni-system-item').count(), 1);
+  const record = page.locator('.record-id').first();
+  await record.click();
+  assert.equal(
+    await page.locator('.interval[aria-pressed="true"] text').textContent(),
+    await record.textContent(),
+  );
+  await page.locator('.interval[aria-pressed="true"]').press('Enter');
+  assert.equal(await page.locator('.record-active').count(), 0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForFunction(() => {
+    const timeline = document.querySelector('.timeline');
+    return (
+      timeline.scrollWidth <= timeline.clientWidth + 1 &&
+      document.documentElement.scrollWidth <= innerWidth
+    );
+  });
+  assert.equal(await page.locator('.interval').count(), 7);
+  await page.locator('#map-reset').click();
+  assert.match(await summary.innerText(), /348,448/);
 }
 
 async function check() {
@@ -59,80 +174,38 @@ async function check() {
   if (!engine) throw new Error('Use chromium or firefox');
   const browser = await engine.launch({ executablePath: process.env.BROWSER_EXECUTABLE || undefined });
   try {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 850 }, reducedMotion: 'reduce' });
+    const page = await browser.newPage({
+      viewport: { width: 1280, height: 850 },
+      reducedMotion: 'reduce',
+    });
     const errors = [];
-    page.on('pageerror', error => errors.push(error.message));
-    page.on('console', entry => { if (entry.type() === 'error') errors.push(entry.text()); });
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (entry) => {
+      if (entry.type() === 'error') errors.push(entry.text());
+    });
     await page.goto(process.env.DASHBOARD_URL || 'http://127.0.0.1:8000/');
     const summary = page.locator('#quarter-summary');
-    await page.waitForFunction(() => window.behindTheTap);
+    // Wait for real chart output so the release needs no global test API.
+    await summary.locator('strong').waitFor();
+    assert.equal(await page.evaluate(() => 'behindTheTap' in window), false);
     assert.match(await summary.innerText(), /348,448/);
     assert.equal(await page.locator('.counties path').count(), 0);
 
-    // The EPA lists this utility in two counties. The directory must include the secondary one.
-    await page.locator('.state[aria-label^="Arkansas:"]').press('Enter');
-    await page.locator('.counties path[data-fips="05089"]').press('Enter');
-    await page.locator('#county-directory summary').click();
-    assert.equal(await page.locator('.county-systems button').filter({hasText:'AR0000065'}).count(), 1);
-    await page.locator('#map-reset').click();
-
-    await page.getByRole('button', { name: /^Health-based,/ }).press('Enter');
-    await page.getByLabel('Through', { exact: true }).selectOption('2021-Q4');
-    assert.match(await summary.innerText(), /6,738/);
-    for (const width of [390, 320, 768, 1280]) {
-      await page.setViewportSize({ width, height: 850 });
-      // Wait for the resize observer before inspecting actual rendered dimensions.
-      await page.waitForFunction(() => ['#size-chart', '#type-chart', '#quarter-chart'].every(id => {
-        const host = document.querySelector(id);
-        const svg = host.querySelector('svg');
-        return host.scrollWidth <= host.clientWidth + 1 && svg.viewBox.baseVal.width <= host.clientWidth + 1;
-      }));
-      assert.equal(await page.getByLabel('Through', { exact: true }).inputValue(), '2021-Q4');
-      assert.match(await page.locator('.quarter-peak text').textContent(), /2021-Q[1-4]/);
-      assert.match(await summary.innerText(), /6,738/);
-    }
-
-    const brush = page.locator('.quarter-brush .overlay');
-    await brush.scrollIntoViewIfNeeded();
-    const box = await brush.boundingBox();
-    await page.mouse.move(box.x + box.width * 0.55, box.y + box.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(box.x + box.width * 0.75, box.y + box.height / 2, { steps: 6 });
-    await page.mouse.up();
-    assert.notEqual(await page.getByLabel('From', { exact: true }).inputValue(), '2021-Q1');
-
-    await page.locator('#map-reset').click();
-    const search = page.locator('#system-query');
-    await search.fill('Brook Park');
-    await search.press('ArrowDown');
-    await page.keyboard.press('ArrowDown');
-    await page.keyboard.press('Escape');
-    assert.equal(await search.evaluate(node => node === document.activeElement), true);
-    assert.equal(await page.locator('.search-results button').count(), 0);
-    await search.fill('MN1580017');
-    await search.press('Enter');
-    await page.waitForFunction(() => document.querySelector('.muni-sidebar.visible .muni-name')?.textContent === 'Brook Park city'
-      && document.querySelectorAll('.records-table tbody tr').length === 7);
-    assert.equal(await page.locator('.counties path:not([data-fips^="27"])').count(), 0);
-    const record = page.locator('.record-id').first();
-    await record.click();
-    assert.equal(await page.locator('.interval[aria-pressed="true"] text').textContent(), await record.textContent());
-    await page.locator('.interval[aria-pressed="true"]').press('Enter');
-    assert.equal(await page.locator('.record-active').count(), 0);
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.waitForFunction(() => {
-      const timeline = document.querySelector('.timeline');
-      return timeline.scrollWidth <= timeline.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth;
-    });
-    assert.equal(await page.locator('.interval').count(), 7);
-    await page.locator('#map-reset').click();
-    assert.match(await summary.innerText(), /348,448/);
+    await checkCountyDirectory(page);
+    await checkLinkedCharts(page, summary);
+    await checkSystemHistory(page, summary);
     await checkLookupScrolling(page);
     assert.deepEqual(errors, []);
-    console.log(name + ' passed chart resize, quarter brush, keyboard search, city drilldown, system history, scrolling, pagination and reset.');
+    process.stdout.write(
+      name +
+        ' passed chart resize, quarter brush, keyboard search, city drilldown, system history, scrolling, pagination and reset.\n',
+    );
   } finally {
     await browser.close();
   }
 }
 
-check().catch(error => { console.error(error); process.exitCode = 1; });
+check().catch((error) => {
+  process.stderr.write(String(error.stack || error) + '\n');
+  process.exitCode = 1;
+});

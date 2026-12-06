@@ -12,7 +12,14 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 
 
-REPORT_SECTIONS = ("motivation", "walkthrough", "data-analysis", "task-analysis", "design", "conclusion")
+REPORT_SECTIONS = (
+    "motivation",
+    "walkthrough",
+    "data-analysis",
+    "task-analysis",
+    "design",
+    "conclusion",
+)
 
 
 class PageLinks(HTMLParser):
@@ -50,10 +57,13 @@ class PageLinks(HTMLParser):
 def check_page():
     page = PageLinks()
     page.feed((ROOT / "index.html").read_text())
+    check_dashboard_assets(page.references)
     for section, paragraphs in page.prose.items():
         words = len(re.findall(r"\b[\w]+(?:[’'-][\w]+)*\b", "".join(paragraphs)))
         if words < 200:
-            raise ValueError(f"Report section {section} has {words} prose words; expected at least 200")
+            raise ValueError(
+                f"Report section {section} has {words} prose words; expected at least 200"
+            )
         print(f"{section}: {words} prose words")
     for reference in page.references:
         link = urlsplit(reference)
@@ -63,6 +73,28 @@ def check_page():
             raise ValueError(f"Missing local asset: {link.path}")
         if not link.path and link.fragment and unquote(link.fragment) not in page.ids:
             raise ValueError(f"Missing section: {link.fragment}")
+
+
+def check_dashboard_assets(references):
+    """Catch missing script tags, stale module listings and undefined palette references."""
+    modules = {path.name for path in (ROOT / "js").glob("*.js")}
+    guide = (ROOT / "js" / "README.md").read_text()
+    listed = set(re.findall(r"^\| `([\w-]+\.js)`", guide, re.MULTILINE))
+    if modules != listed:
+        raise ValueError(f"Module guide differs from source files: {sorted(modules ^ listed)}")
+
+    linked = {ref[3:] for ref in references if ref.startswith("js/")}
+    if linked != modules:
+        raise ValueError(f"Check script references in index.html: {sorted(modules ^ linked)}")
+
+    stylesheet = (ROOT / "style.css").read_text()
+    defined = set(re.findall(r"(--[\w-]+)\s*:", stylesheet))
+    for module in sorted(modules):
+        source = (ROOT / "js" / module).read_text()
+        required = set(re.findall(r"var\((--[\w-]+)", source))
+        if missing := required - defined:
+            raise ValueError(f"{module} references missing CSS properties: {sorted(missing)}")
+    print(f"Verified {len(modules)} dashboard modules and their stylesheet references.")
 
 
 def check_county_directory():
@@ -76,7 +108,9 @@ def check_county_directory():
                 raise ValueError(f"Invalid secondary membership: {pair}")
             memberships.add(pair)
     totals = Counter(fips for _, fips in memberships)
-    affected = Counter(fips for pwsid, fips in memberships if int(systems[pwsid]["health_based_violations"]) > 0)
+    affected = Counter(
+        fips for pwsid, fips in memberships if int(systems[pwsid]["health_based_violations"]) > 0
+    )
     with (DATA / "counties.csv").open() as source:
         county_rows = list(csv.DictReader(source))
     if totals != {r["fips"]: int(r["systems"]) for r in county_rows}:
@@ -114,7 +148,9 @@ def check_data():
             info = feature["properties"]
             if not info["GEOID"].startswith(state) or not info["COUNTIES"]:
                 raise ValueError(f"Invalid municipal index: {info['GEOID']}")
-    print(f"Verified page links, {len(states)} boundary packs, {len(systems):,} systems and {sum(counts.values()):,} records.")
+    print(
+        f"Verified page links, {len(states)} boundary packs, {len(systems):,} systems and {sum(counts.values()):,} records."
+    )
 
 
 if __name__ == "__main__":
