@@ -35,6 +35,14 @@ function typeChart(summarize, dispatcher) {
         for (const type of BTT.types) totals.set(type, totals.get(type) + row[type]);
       }
     }
+    // Category selection only highlights bars. Compare against all categories in this period.
+    const total = d3.sum(totals.values());
+    const health = totals.get('Health-based');
+    d3.select('#type-finding').text(
+      total
+        ? `Health-based records account for ${health.toLocaleString()} of ${total.toLocaleString()} violations (${((100 * health) / total).toFixed(1)}%) across all categories in this period.`
+        : 'No violations began in this period for the selected systems.',
+    );
     const scale = d3
       .scaleLinear()
       .domain([0, d3.max(totals.values()) || 1])

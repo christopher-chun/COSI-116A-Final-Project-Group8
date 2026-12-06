@@ -69,7 +69,7 @@ function createSystemHistory() {
         host
           .append('p')
           .text(
-            `${reversed} record(s) have an end date before the begin date in the source. Dates are preserved for review.`,
+            `${reversed === 1 ? 'One record has' : reversed + ' records have'} an end date before the start date. The table preserves both dates.`,
           );
       displayRecords(host, status, records);
     } catch {

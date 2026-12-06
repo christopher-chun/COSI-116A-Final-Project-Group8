@@ -101,6 +101,18 @@ function stateMap() {
       .classed('state-map', true);
 
     drawLegend(svg);
+    const picker = d3.select('#state-picker');
+    picker
+      .selectAll('option.state-option')
+      .data(d3.sort(data, (row) => row.state_name))
+      .join('option')
+      .attr('class', 'state-option')
+      .attr('value', (row) => row.state)
+      .text((row) => row.state_name);
+    picker.on('change', (event) => {
+      const state = event.target.value;
+      setSelection(state ? [state] : []);
+    });
 
     const { showTooltip, hideTooltip, moveTooltip, stateTooltip, countyTooltip, muniTooltip } =
       createMapTooltips({ systemsByCounty, byFips, isPanelOpen: () => Boolean(selectedMuni) });
@@ -463,8 +475,12 @@ function stateMap() {
     }
     function render() {
       renderCountyDirectory();
+      picker.property('value', selected.size === 1 ? [...selected][0] : '');
+      picker.select('option').text(selected.size > 1 ? 'Clear state comparison' : 'United States');
+      d3.select('#mobile-key').property('hidden', Boolean(selectedCounty));
       const any = selected.size > 0;
       statePaths
+        .attr('aria-pressed', (d) => selected.has(d.data.state))
         .classed('selected', (d) => selected.has(d.data.state))
         .classed('dimmed', (d) => any && !selected.has(d.data.state));
       // Counties replace the state fill for the selected states
@@ -777,6 +793,12 @@ function stateMap() {
       .attr('y', 12)
       .text('Share of community water systems with a health-based violation, 2021–2025');
     const labels = ['under 10%', '10–<20%', '20–<30%', '30–<40%', '40% or more'];
+    // SVG text scales with the map. A separate HTML key keeps the thresholds legible on phones.
+    d3.select('.map-bands')
+      .selectAll('span')
+      .data(labels)
+      .join('span')
+      .text((label) => label);
     const step = g
       .selectAll('g.step')
       .data(blues)
@@ -804,7 +826,7 @@ function stateMap() {
       .attr('class', 'legend-label')
       .attr('x', 20)
       .attr('y', 11)
-      .text('2026 report (state level)');
+      .text('2026 cyberattack report (state level)');
 
     g.append('text')
       .attr('class', 'legend-label legend-county-note hidden')

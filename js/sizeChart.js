@@ -50,12 +50,12 @@ function sizeChart(dispatcher) {
         d3
           .axisLeft(y)
           .tickSize(0)
-          .tickFormat((d, i) => (compact ? bands[i] : d)),
+          .tickFormat((d, i) => (compact ? bands[i] : i === 4 ? 'Very large (>100,000)' : d)),
       );
       axisTitle
         .attr('x', w / 2)
         .attr('text-anchor', 'middle')
-        .text('Systems with a health-based violation (%)');
+        .text(compact ? 'Share of systems (%)' : 'Systems with a health-based violation (%)');
       chart.update(filters);
     });
     dispatcher.on('selectionUpdated.size', (selection) => chart.update(selection));
@@ -64,6 +64,7 @@ function sizeChart(dispatcher) {
   chart.update = (selection) => {
     filters = selection;
     const values = BTT.sizeSummary(rows, selection);
+    describeSizeComparison(values);
     const bars = root
       .selectAll('.size-mark')
       .data(values, (d) => d.size)
@@ -120,5 +121,31 @@ function sizeChart(dispatcher) {
       )
       .on('mouseleave blur', BTT.hideTip);
   };
+  // Use fixed endpoints so the comparison stays meaningful as the state filter changes.
+  function describeSizeComparison(values) {
+    const smallest = values[0],
+      largest = values[4];
+    const finding = d3.select('#size-finding');
+    if (!smallest.systems || !largest.systems) {
+      finding.text(
+        'One end of the size range has no systems here. A missing bar carries no percentage.',
+      );
+      return;
+    }
+    const result = (group) =>
+      group.health.toLocaleString() +
+      ' of ' +
+      group.systems.toLocaleString() +
+      ' (' +
+      group.percent.toFixed(1) +
+      '%)';
+    finding.text(
+      'Up to 500 people served · ' +
+        result(smallest) +
+        '. Over 100,000 people served · ' +
+        result(largest) +
+        '.',
+    );
+  }
   return chart;
 }

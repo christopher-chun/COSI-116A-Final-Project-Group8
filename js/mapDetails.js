@@ -65,8 +65,8 @@ function createMapTooltips({ systemsByCounty, byFips, isPanelOpen }) {
   // ---- Tooltips ---------------------------------------------------------------------------
   function violationShares(d) {
     return (
-      `<div class="tt-row"><span>With a health-based violation</span><b>${d.pct_health_based}%</b></div>` +
-      `<div class="tt-row"><span>With any violation</span><b>${d.pct_any_violation}%</b></div>`
+      `<div class="tt-row"><span>With a health-based violation</span><b>${fmtInt(d.systems_health_based)} (${d.pct_health_based}%)</b></div>` +
+      `<div class="tt-row"><span>With any violation</span><b>${fmtInt(d.systems_any_violation)} (${d.pct_any_violation}%)</b></div>`
     );
   }
   function stateTooltip(d) {

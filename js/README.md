@@ -6,7 +6,7 @@ The entry point is `visualization.js`. It loads the EPA summaries, system index 
 | --- | --- |
 | `visualization.js` | Owns the shared filters, reset control and removable filter chips. Adapts state selections from the map. |
 | `dashboardCore.js` | Defines categories and color scales, aggregates size and quarter totals, measures chart containers, and positions chart tooltips. |
-| `stateMap.js` | Draws the map layers and handles geographic selections, zoom, breadcrumbs and the county directory. |
+| `stateMap.js` | Draws the map layers and synchronizes the state menu, geographic selections, zoom, breadcrumbs and the county directory. |
 | `municipalIndex.js` | Matches EPA and Census place names, loads boundary packs and indexes features by county. |
 | `mapDetails.js` | Builds map tooltips and the municipal panel. The copy action uses the displayed totals. |
 | `sizeChart.js` | Calculates the share of systems in each population band with a health-based record. Size choices filter the linked record counts. |
@@ -14,7 +14,7 @@ The entry point is `visualization.js`. It loads the EPA summaries, system index 
 | `typeChart.js` | Compares categories without hiding unselected alternatives. |
 | `systemSearch.js` | Ranks municipalities and systems, handles keyboard navigation and sends the chosen result to the map. |
 | `systemHistory.js` | Loads state records on demand, paginates results and links timeline marks to individual table rows. |
-| `reportImages.js` | Retries report images and the video poster from the repository if the preview host fails to serve them. |
+| `reportImages.js` | Connects the four chapter buttons to the video and identifies the playing chapter. Retries report images and the video poster from the repository if the preview host fails to serve them. |
 
 ## Selection and data flow
 

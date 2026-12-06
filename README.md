@@ -22,7 +22,7 @@ From the repository root, run `python3 -m http.server 8000` and open [localhost:
 
 ## Read the views
 
-The map and size chart measure the share of systems with at least one health-based violation over the full five years. The category and quarter charts count individual records. Select Health-based and set Through to 2021-Q4 to see 6,738 national starts in 2021. Reset and search for Brook Park (MN1580017) to examine seven individual records. The site includes a walkthrough, design sketches, limitations, credits and the embedded demo.
+The map and size chart measure the share of systems with at least one health-based violation over the full five years. The category and quarter charts count individual records. Use **Jump to a state** to explore a location without targeting a small region on the map. The notes beneath the bars update with the counts behind each percentage. **Show U.S. health-based records for 2021** clears earlier selections and shows 6,738 national starts. To repeat it by hand, reset all filters, select Health-based and set Through to 2021-Q4. Reset and search for Brook Park (MN1580017) to examine seven individual records. The site includes a walkthrough, design sketches, limitations, credits and the embedded demo.
 
 ## Report and evidence
 
@@ -59,3 +59,5 @@ NODE_PATH="$qa_dir/node_modules" node scripts/check_dashboard.cjs firefox
 ```
 
 Set `DASHBOARD_URL` to test another server. To use an installed Chrome binary, set `BROWSER_EXECUTABLE` to its absolute path and use the `chromium` argument. The test exercises the actual brush and keyboard controls, preserves a selected interval across viewport widths from 320 to 1280 pixels, checks city zoom and seven Brook Park records, links a table ID to its timeline mark, and verifies reset and browser errors. It also checks that expanded search results stay above the history at five screen widths, and exercises vertical scrolling and pagination on a system with more than 50 records.
+
+The browser check also exercises the state menu, guided national comparison and reset. With H.264 support it seeks forward and backward through all four demo chapters. On servers without byte ranges the first jump downloads a local copy of the video for the duration of the page visit.

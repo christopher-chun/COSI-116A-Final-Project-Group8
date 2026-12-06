@@ -68,6 +68,56 @@ async function checkCountyDirectory(page) {
   await page.locator('#map-reset').click();
 }
 
+async function checkGuidedComparison(page, summary) {
+  const picker = page.locator('#state-picker');
+  assert.equal(await picker.locator('option').count(), 52);
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.ok(await page.locator('#mobile-key').isVisible());
+  await picker.selectOption('MN');
+  assert.equal(await page.locator('.crumb-state').innerText(), 'Minnesota');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+
+  // A guided national comparison must clear the previous geography, even on a phone.
+  await page.locator('#show-example').click();
+  assert.equal(await picker.inputValue(), '');
+  assert.match(await summary.innerText(), /6,738/);
+  await page.locator('#clear-charts').click();
+  assert.match(await summary.innerText(), /348,448/);
+  assert.match(await page.locator('#size-finding').innerText(), /5,928 of 26,269 .*73 of 487/);
+  assert.match(await page.locator('#type-finding').innerText(), /of 348,448/);
+  assert.equal(await page.locator('.demo-chapters button').count(), 4);
+  assert.equal(await page.locator('.transcript h3').count(), 4);
+  await page.setViewportSize({ width: 1280, height: 850 });
+}
+
+async function checkChapters(page) {
+  // Some open-source browser builds omit the H.264 decoder.
+  const playable = await page
+    .locator('video')
+    .evaluate((video) => video.canPlayType('video/mp4; codecs="avc1.42E01E"'));
+  if (!playable) return;
+  const chapters = page.locator('.demo-chapters button');
+  // Jump in both directions, including on servers without byte-range support.
+  for (const index of [0, 3, 1, 2]) {
+    const chapter = chapters.nth(index);
+    const start = Number(await chapter.getAttribute('data-start'));
+    await chapter.click();
+    await page.waitForFunction((time) => {
+      const video = document.querySelector('video');
+      const current = document.querySelector('.demo-chapters [aria-current="true"]');
+      return (
+        current &&
+        Number(current.dataset.start) === time &&
+        !video.paused &&
+        !video.seeking &&
+        video.currentTime >= time &&
+        video.currentTime < time + 5
+      );
+    }, start);
+  }
+  await page.locator('video').evaluate((video) => video.pause());
+}
+
 async function checkLinkedCharts(page, summary) {
   // Every type should have the same color in the legend, time series and category bars.
   const palette = await page.evaluate(() =>
@@ -192,9 +242,11 @@ async function check() {
     assert.equal(await page.locator('.counties path').count(), 0);
 
     await checkCountyDirectory(page);
+    await checkGuidedComparison(page, summary);
     await checkLinkedCharts(page, summary);
     await checkSystemHistory(page, summary);
     await checkLookupScrolling(page);
+    await checkChapters(page);
     assert.deepEqual(errors, []);
     process.stdout.write(
       name +

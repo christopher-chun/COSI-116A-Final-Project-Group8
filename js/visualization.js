@@ -73,14 +73,20 @@
           .attr('aria-label', (d) => 'Remove ' + d.label)
           .text((d) => d.label)
           .on('click', (e, d) => d.remove());
-        d3.select('#map-reset').property('disabled', !chips.length);
+        d3.selectAll('#map-reset,#clear-charts').property('disabled', !chips.length);
       }
 
       dispatcher.on('filterChanged.controller', update);
       mapEvents.on('selectionUpdated.controller', (states) => update({ states, pwsid: null }));
-      d3.select('#map-reset').on('click', () => {
+      d3.selectAll('#map-reset,#clear-charts').on('click', () => {
         d3.select('#system-query').property('value', '');
         update(emptyFilters());
+      });
+      // The worked example must start nationwide even after a system lookup.
+      d3.select('#show-example').on('click', () => {
+        d3.select('#system-query').property('value', '');
+        update({ ...emptyFilters(), types: ['Health-based'], quarters: ['2021-Q1', '2021-Q4'] });
+        document.querySelector('#quarter-controls').scrollIntoView({ block: 'start' });
       });
       update({});
     })
