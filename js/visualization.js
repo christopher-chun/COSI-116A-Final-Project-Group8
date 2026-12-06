@@ -10,9 +10,14 @@
     d3.csv('data/state_size.csv', d3.autoType),
     d3.csv('data/state_quarter_type.csv', d3.autoType),
     d3.csv('data/systems.csv'),
-    d3.json('data/municipalities.json')
+    d3.json('data/municipalities.json'),
+    d3.csv('data/additional_counties.csv')
   ])
-  .then(([states, counties, us, sizes, quarters, systems, munisData]) => {
+  .then(([states, counties, us, sizes, quarters, systems, munisData, additionalCounties]) => {
+    const extraBySystem = d3.rollup(additionalCounties, rows => rows.map(row => row.fips), row => row.pwsid);
+    for (const system of systems) {
+      if (extraBySystem.has(system.pwsid)) system.additionalCounties = extraBySystem.get(system.pwsid);
+    }
     // The map's state-array API is adapted here to the full shared filter object.
     const mapEvents = d3.dispatch('selectionUpdated');
     const map = stateMap()

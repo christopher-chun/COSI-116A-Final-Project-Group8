@@ -3,9 +3,9 @@
 const BTT = (() => {
   const sizes = ['Very small (1-500)', 'Small (501-3,300)', 'Medium (3,301-10,000)', 'Large (10,001-100,000)', 'Very large (100,000+)', 'Unknown'];
   const types = ['Health-based', 'Monitoring & reporting', 'Other (public notice, etc.)'];
-  const colors = ['#8064a2', '#278b87', '#8b8b8b'];
+  const colors = ['var(--category-health)', 'var(--category-monitoring)', 'var(--category-other)'];
   const quarters = Array.from({length:20}, (_,i) => `${2021+Math.floor(i/4)}-Q${i%4+1}`);
-  const blue = d3.scaleThreshold().domain([10,20,30,40]).range(['#cde2fb','#86b6ef','#3987e5','#1c5cab','#0d366b']);
+  const blue = d3.scaleThreshold().domain([10,20,30,40]).range(['var(--share-1)', 'var(--share-2)', 'var(--share-3)', 'var(--share-4)', 'var(--share-5)']);
   const stateMatch = (d, f) => !f.states.length || f.states.includes(d.state);
   function sizeSummary(rows, f) {
     return sizes.map(size => {

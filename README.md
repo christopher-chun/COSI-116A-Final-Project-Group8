@@ -32,7 +32,7 @@ COSI 116A, Fall 2026, Brandeis University. Project Team 8: Adam Gould, Chris Chu
 
 ## Verify a release
 
-Run `python3 scripts/check_release.py` from the repository root. It checks the required 200 words of prose in each of the six report sections, verifies local page links and assets, loads each state boundary pack, and reconciles individual violation records with the system and quarterly totals. To check the interface in Chrome or Firefox, choose **Explore Brook Park** for the seven-record example, reset the filters, then select **Health-based** and the four quarters of 2021. Both the drag brush and the quarter menus update the selection.
+Run `python3 scripts/check_release.py` from the repository root. It checks the required 200 words of prose in each of the six report sections, verifies local page links and assets, reconciles every county’s directory and health-based system count, loads each state boundary pack, and reconciles individual violation records with the system and quarterly totals. To check the interface in Chrome or Firefox, choose **Explore Brook Park** for the seven-record example, reset the filters, then select **Health-based** and the four quarters of 2021. Both the drag brush and the quarter menus update the selection.
 
 ### Browser checks
 

@@ -65,6 +65,27 @@ def check_page():
             raise ValueError(f"Missing section: {link.fragment}")
 
 
+def check_county_directory():
+    with (DATA / "systems.csv").open() as source:
+        systems = {r["pwsid"]: r for r in csv.DictReader(source)}
+    memberships = {(s["pwsid"], s["county_fips"]) for s in systems.values() if s["county_fips"]}
+    with (DATA / "additional_counties.csv").open() as source:
+        for row in csv.DictReader(source):
+            pair = row["pwsid"], row["fips"]
+            if pair[0] not in systems or pair in memberships:
+                raise ValueError(f"Invalid secondary membership: {pair}")
+            memberships.add(pair)
+    totals = Counter(fips for _, fips in memberships)
+    affected = Counter(fips for pwsid, fips in memberships if int(systems[pwsid]["health_based_violations"]) > 0)
+    with (DATA / "counties.csv").open() as source:
+        county_rows = list(csv.DictReader(source))
+    if totals != {r["fips"]: int(r["systems"]) for r in county_rows}:
+        raise ValueError("County directory counts disagree with the map")
+    if any(affected[r["fips"]] != int(r["systems_health_based"]) for r in county_rows):
+        raise ValueError("Health-based county counts disagree with the directory")
+    print(f"Reconciled {len(memberships):,} unique county memberships.")
+
+
 def check_data():
     with (DATA / "systems.csv").open() as source:
         systems = {row["pwsid"]: int(row["violations"]) for row in csv.DictReader(source)}
@@ -98,4 +119,5 @@ def check_data():
 
 if __name__ == "__main__":
     check_page()
+    check_county_directory()
     check_data()

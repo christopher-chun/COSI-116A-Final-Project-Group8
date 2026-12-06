@@ -646,6 +646,22 @@ figcaption { font-size: .86em; color: #44545b; margin-top: .4rem; }
 
 /* Civic atlas: original colorscheme with crisp corners & 2-col layout */
 :root {
+  --share-1: #cde2fb;
+  --share-2: #86b6ef;
+  --share-3: #3987e5;
+  --share-4: #1c5cab;
+  --share-5: #0d366b;
+  --category-health: #8064a2;
+  --category-monitoring: #278b87;
+  --category-other: #8b8b8b;
+  --map-no-data: #e8e8e8;
+  --map-incident: #eb6834;
+  --map-light: #ffffff;
+  --map-dark: #0b0b0b;
+  --boundary-line: #0369a1;
+  --boundary-outline: #1e3a8a;
+  --boundary-selected: #0284c7;
+  --pin-highlight: #fbbf24;
   --ink: #143a3a;
   --sea: #095e61;
   --line: #cbdbd7;
@@ -767,19 +783,16 @@ article video { display:block; background:#113e42; }
  .panel h2 {font-size:13pt;} .guide,.status,.report-byline,figcaption {font-size:8.5pt;} .guide {margin:4pt 0;}
  .panel h2,.panel p {break-inside:avoid;} #system-search {min-height:0;} #state-map {max-width:5.3in;}
  #size-chart .chart-svg,#type-chart svg,#quarter-chart .chart-svg,.timeline svg { min-width:0; }
- #history {break-before:page;}
+ #find, #compare {break-before:page;}
  article.content-column {max-width:none; padding:0; margin:0; border:0; break-before:page;}
  article h1 {font-size:19pt; margin:.4em 0 .2em;} article p {line-height:1.42;}
- #demo-video {break-before:auto;} #walkthrough,#data-analysis,#design,#conclusion {break-before:page;}
+ #demo-video {break-before:auto;} #walkthrough,#data-analysis,#task-analysis,#design,#tableau-sketch,#conclusion {break-before:page;}
 }
 
 .state-map .semantic-counties .state { pointer-events:none; }
 
 @media print {
-  .walkthrough-figures { display:block; }
-  .walkthrough-figures figure { padding:4pt; margin:0 0 7pt; }
-  .walkthrough-figures img { max-height:2.2in; object-fit:contain; }
-  .walkthrough-figures figure:first-child img { max-height:3in; }
+  .walkthrough-figures figure { padding:4pt; }
   .demo-poster img { display:block; width:auto; max-width:100%; height:2.8in; }
   @page { @bottom-right { content:counter(page); color:#48655f; font:9pt Arial,sans-serif; } }
 }
@@ -832,4 +845,26 @@ article video { display:block; background:#113e42; }
   #size-chart svg { max-height:2.05in; }
   #type-chart svg { max-height:1.25in; }
   #quarter-chart svg { max-height:2.45in; }
+}
+
+.muni-system-item[aria-pressed="true"] { border-color:var(--sea); background:#eef5f1; }
+.health-count { background:#eef1f0; color:#394a47; font-size:.72rem; padding:1px 5px; border-radius:3px; }
+.health-count.has-records { background:#f1ebf6; color:#593873; }
+
+.task-summary { width:100%; border-collapse:collapse; font-size:.9em; }
+.task-summary caption { text-align:left; font-weight:650; margin:1em 0 .4em; }
+.task-summary th,.task-summary td { text-align:left; vertical-align:top; padding:.4em; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+.task-summary th { background:#f1f6f3; }
+@media print {
+  .task-summary { font-size:10pt; break-inside:avoid; }
+  .sketch-choices img, #tableau-sketch img { max-height:4.2in; object-position:center; }
+}
+
+.walkthrough-figures { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.walkthrough-figures figure { margin:0; }
+@media screen and (max-width:740px) { .walkthrough-figures { grid-template-columns:1fr; } }
+@media print {
+  .walkthrough-figures { break-before:page; gap:8pt; }
+  .walkthrough-figures figure { margin:0; }
+  .walkthrough-figures img { max-height:1.85in; }
 }

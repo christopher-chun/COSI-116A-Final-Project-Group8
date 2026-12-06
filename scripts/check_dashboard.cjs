@@ -69,6 +69,13 @@ async function check() {
     assert.match(await summary.innerText(), /348,448/);
     assert.equal(await page.locator('.counties path').count(), 0);
 
+    // The EPA lists this utility in two counties. The directory must include the secondary one.
+    await page.locator('.state[aria-label^="Arkansas:"]').press('Enter');
+    await page.locator('.counties path[data-fips="05089"]').press('Enter');
+    await page.locator('#county-directory summary').click();
+    assert.equal(await page.locator('.county-systems button').filter({hasText:'AR0000065'}).count(), 1);
+    await page.locator('#map-reset').click();
+
     await page.getByRole('button', { name: /^Health-based,/ }).press('Enter');
     await page.getByLabel('Through', { exact: true }).selectOption('2021-Q4');
     assert.match(await summary.innerText(), /6,738/);

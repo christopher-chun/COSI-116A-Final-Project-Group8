@@ -12,7 +12,7 @@ The first step retains active community water systems in the latest inventory qu
 ### Sources
 
 - **EPA Safe Drinking Water Act data (SDWIS), via ECHO data downloads, 2026 Q3 snapshot.** Active community water systems (49,342) and every distinct violation that began 2021–2025 (348,448). https://echo.epa.gov/tools/data-downloads/sdwa-download-summary
-- **Reported 2026 water-system cyberattacks.** A small table compiled by our team from news coverage (state, short note, attributed news outlet). A state without a reported attack is *not* a safe state; it means we found no public report.
+- **Reported 2026 water-system cyberattacks.** A small table compiled by our team from news coverage (state, short note, attributed news outlet). A blank state means there is no entry in this five-state file. Coverage is incomplete. [CBS News, August 6, 2026](https://www.cbsnews.com/news/more-states-water-systems-cyberattacks-iran-backed-hackers/) names all five states. [ABC News, August 5, 2026](https://abcnews.com/US/2-new-jersey-municipal-water-systems-targeted-cyberattacks/story?id=135383816) covers New Jersey.
 
 ### Violation types
 
@@ -45,7 +45,7 @@ The first step retains active community water systems in the latest inventory qu
 | systems_health_based, pct_health_based | Of those, systems with a health-based violation 2021–2025, and their share (%) |
 | systems_any_violation, pct_any_violation | Of those, systems with any violation 2021–2025, and their share (%) |
 
-Built from the raw `SDWA_GEOGRAPHIC_AREAS.csv` rows with `AREA_TYPE_CODE = CN`. 48,971 of the 49,342 systems list at least one county. About 1% of system–county rows (551 systems) have county codes that do not match a real county; they are kept in the file but do not appear on the map. Many counties have only a few systems, so their percentages swing a lot.
+Built from the raw `SDWA_GEOGRAPHIC_AREAS.csv` rows with `AREA_TYPE_CODE = CN`. The 50-state and DC county table links 48,365 distinct systems to 48,634 system–county memberships. Of these memberships, 551 have codes without a matching shape in the bundled map. The table retains these rows. Many counties have only a few systems, so their percentages swing a lot.
 
 #### `state_size.csv` — size bar chart
 state, size_class, systems, systems_health_based
@@ -54,7 +54,11 @@ state, size_class, systems, systems_health_based
 state, size_class, quarter (`YYYY-Qn`, quarter the violation began), violation_type, violations
 
 #### `systems.csv` — search index (49,342 rows)
-pwsid, name, state, size_class, population_served, primary_source, violations, health_based_violations, county_fips (first county the system lists), city_served (the sole in-state city reported in EPA geographic-area CT records, blank otherwise)
+pwsid, name, state, size_class, population_served, primary_source, violations, health_based_violations, county_fips (lowest reported county FIPS, used as the default map destination), city_served (the sole in-state city reported in EPA geographic-area CT records, blank otherwise)
+
+#### `additional_counties.csv` — secondary county memberships
+
+Each row pairs a system ID with another county FIPS it serves. The directory combines these rows with the default county in `systems.csv`. The 2026 Q3 extract includes 269 additional memberships for 148 systems. A system appears once in each county it serves and once in national system totals.
 
 #### `violations/<ST>.csv` — one file per state, loaded only when a system is selected
 pwsid, violation_id, violation_type, category, begin, end, status, rule_code, contaminant_code

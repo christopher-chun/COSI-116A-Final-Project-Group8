@@ -92,7 +92,11 @@ def write_counties(systems, geo, out):
     c["pct_health_based"] = (100 * c.systems_health_based / c.systems).round(1)
     c["pct_any_violation"] = (100 * c.systems_any_violation / c.systems).round(1)
     c.to_csv(os.path.join(out, "counties.csv"), index=False)
-    first = geo.sort_values("fips").drop_duplicates("PWSID").set_index("PWSID")["fips"]
+    memberships = geo.sort_values(["PWSID", "fips"])[["PWSID", "fips"]]
+    secondary = memberships.duplicated("PWSID")
+    memberships.loc[secondary].rename(columns={"PWSID": "pwsid"}).to_csv(
+        os.path.join(out, "additional_counties.csv"), index=False)
+    first = memberships.loc[~secondary].set_index("PWSID")["fips"]
     return len(c), first
 
 

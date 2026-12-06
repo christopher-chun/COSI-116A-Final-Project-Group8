@@ -37,7 +37,7 @@ function sizeChart() {
       .attr('x',0).attr('width',x.range()[1]+45).attr('y',d=>y(d.size)-4).attr('height',y.step()).attr('fill','transparent');
     bars.selectAll('.size-bar').data(d=>[d]).join('rect').attr('class','size-bar').attr('x',m.left).attr('y',d=>y(d.size))
       .attr('width',d=>d.percent===null?0:x(d.percent)-m.left).attr('height',y.bandwidth()).attr('fill',d=>BTT.blue(d.percent))
-      .attr('stroke',d=>f.sizes.includes(d.size)?'#111':'none').attr('stroke-width',2);
+      .attr('stroke',d=>f.sizes.includes(d.size)?'var(--map-dark)':'none').attr('stroke-width',2);
     bars.selectAll('text').data(d=>[d]).join('text').attr('x',d=>x(d.percent||0)+6).attr('y',d=>y(d.size)+y.bandwidth()/2).attr('dy','.35em')
       .text(d=>d.percent===null?'No systems':d.percent.toFixed(1)+'%');
     function choose(event,d){const sizes=event.shiftKey?new Set(f.sizes):new Set(); if(f.sizes.includes(d.size)) sizes.delete(d.size);else sizes.add(d.size); dispatcher.call('filterChanged',chart,{sizes:[...sizes],pwsid:null});}
