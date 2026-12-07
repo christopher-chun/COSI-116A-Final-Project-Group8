@@ -84,7 +84,7 @@ function createMapTooltips({ systemsByCounty, byFips, isPanelOpen }) {
 
   function countyTooltip(f) {
     const st = byFips.get(f.state);
-    const name = `${f.properties.name}${st ? ', ' + st.state : ''}`;
+    const name = `${BTT.countyLabel(f)}${st ? ', ' + st.state : ''}`;
     if (!f.data) {
       return `<div class="tt-title">${esc(name)}</div><div class="tt-note">No verified county match in this extract. The local utility may still have records.</div>`;
     }
@@ -106,7 +106,7 @@ function createMapTooltips({ systemsByCounty, byFips, isPanelOpen }) {
     const st = byFips.get(countyFeature.state);
     return (
       `<div class="tt-title">${esc(muniName)}</div>` +
-      `<div class="tt-note">${esc(countyFeature.properties.name)} County${st ? ', ' + st.state : ''}</div>` +
+      `<div class="tt-note">${esc(BTT.countyLabel(countyFeature))}${st ? ', ' + st.state : ''}</div>` +
       `<div class="tt-hint">Click to zoom in and view drinking water details on the side</div>`
     );
   }
@@ -149,6 +149,11 @@ function createMunicipalPanel({ svg, byFips, findCensusMuni, getSystemsForMuni, 
   const fmtInt = d3.format(',');
   const sidebar = d3.select('#municipality-sidebar');
   let copyText = '';
+  let selectedId = null;
+  function updateSelectedSystem(id) {
+    selectedId = id;
+    sidebar.selectAll('.muni-system-item').attr('aria-pressed', (system) => system.pwsid === id);
+  }
   // The service population and Census population cover different geographies.
   function showMunicipalitySidebar(muniFeature, countyFeature) {
     if (sidebar.empty()) return;
@@ -171,9 +176,7 @@ function createMunicipalPanel({ svg, byFips, findCensusMuni, getSystemsForMuni, 
     sidebar.select('.muni-type-tag').text(typeLabel);
     sidebar
       .select('.muni-geo')
-      .text(
-        `${countyFeature.properties.name} County, ${stData ? stData.state_name : countyFeature.state}`,
-      );
+      .text(`${BTT.countyLabel(countyFeature)}, ${stData ? stData.state_name : countyFeature.state}`);
 
     sidebar.select('.val-systems').text(fmtInt(systems.length));
     sidebar
@@ -185,16 +188,23 @@ function createMunicipalPanel({ svg, byFips, findCensusMuni, getSystemsForMuni, 
       .text(systems.length ? `${fmtInt(totalViolations)} total records` : 'No municipal match');
 
     renderPopulation(sidebar, census, muniFeature);
+    const reported = systems.filter((s) => s.city_served).length;
+    const evidence = [
+      reported && `${reported} by EPA city served`,
+      reported < systems.length && `${systems.length - reported} by utility name in this county`,
+    ]
+      .filter(Boolean)
+      .join(', ');
     sidebar
       .select('.lookup-note')
       .text(
         systems.length
-          ? 'Matches use the EPA city served or a place name in the utility label. Confirm service at an address with your utility.'
+          ? `Matched ${evidence}. Confirm service at your address with the utility.`
           : 'No system could be linked to this municipality. The county directory below the map lists other possible utilities.',
       );
     renderSystemChoices(sidebar, systems);
     // Copy the exact totals on screen, including the distinction between zero and no match.
-    const location = `${muniName} (${countyFeature.properties.name}, ${stData?.state || ''})`;
+    const location = `${muniName} (${BTT.countyLabel(countyFeature)}, ${stData?.state || ''})`;
     copyText = systems.length
       ? [
           location,
@@ -214,15 +224,15 @@ function createMunicipalPanel({ svg, byFips, findCensusMuni, getSystemsForMuni, 
       const population = census.p23 > 0 ? census.p23 : census.p20;
       sidebar.select('.val-census-pop').text(population > 0 ? fmtInt(population) : '—');
       const growth = sidebar.select('.val-census-growth');
-      if (census.p23 > 0 && census.p20 > 0 && Number.isFinite(census.growth)) {
-        const rate = census.growth;
+      if (census.p23 > 0 && census.p20 > 0) {
+        const rate = Math.round(1000 * (census.p23 / census.p20 - 1)) / 10;
         const trend = rate > 0 ? 'trend-up' : rate < 0 ? 'trend-down' : 'trend-flat';
         growth.text('');
         growth
           .append('span')
           .attr('class', trend)
           .text((rate > 0 ? '+' : '') + rate + '%');
-        growth.append('span').text(' vs 2020');
+        growth.append('span').text(' · 2023 vs 2020');
       } else {
         growth.text(
           population > 0
@@ -234,12 +244,18 @@ function createMunicipalPanel({ svg, byFips, findCensusMuni, getSystemsForMuni, 
       }
       sidebar
         .select('.val-census-density')
-        .text(census.density > 0 ? fmtInt(Math.round(census.density)) + '/mi²' : '—');
+        .text(
+          population > 0 && census.aland > 0
+            ? fmtInt(Math.round(population / census.aland)) + '/mi²'
+            : '—',
+        );
       sidebar.select('.val-census-area').text(census.aland != null ? census.aland + ' sq mi land' : '—');
     } else {
       const fallbackPop = muniFeature.properties.POPULATION;
       sidebar.select('.val-census-pop').text(fallbackPop ? fmtInt(fallbackPop) : '—');
-      sidebar.select('.val-census-growth').text('Census 2023 boundary');
+      sidebar
+        .select('.val-census-growth')
+        .text(fallbackPop ? 'Boundary estimate' : 'No population estimate available');
       sidebar.select('.val-census-density').text('—');
       sidebar.select('.val-census-area').text('—');
     }
@@ -260,7 +276,7 @@ function createMunicipalPanel({ svg, byFips, findCensusMuni, getSystemsForMuni, 
         .data(systems)
         .join('div')
         .attr('class', 'muni-system-item')
-        .attr('aria-pressed', 'false')
+        .attr('aria-pressed', (system) => system.pwsid === selectedId)
         .attr('tabindex', 0)
         .attr('role', 'button')
         .on(
@@ -268,8 +284,6 @@ function createMunicipalPanel({ svg, byFips, findCensusMuni, getSystemsForMuni, 
           BTT.onActivate((event) => event.currentTarget.click()),
         )
         .on('click', (event, s) => {
-          container.selectAll('.muni-system-item').attr('aria-pressed', 'false');
-          d3.select(event.currentTarget).attr('aria-pressed', 'true');
           onSelect(s);
         });
 
@@ -277,6 +291,14 @@ function createMunicipalPanel({ svg, byFips, findCensusMuni, getSystemsForMuni, 
         const item = d3.select(this);
         const topRow = item.append('div').attr('class', 'muni-system-name');
         topRow.append('span').text(s.name);
+        item
+          .append('div')
+          .attr('class', 'muni-system-meta')
+          .text(
+            s.city_served
+              ? 'EPA city served · ' + s.city_served
+              : 'Utility name match within this county',
+          );
         const hv = +s.health_based_violations;
         topRow
           .append('span')
@@ -309,5 +331,5 @@ function createMunicipalPanel({ svg, byFips, findCensusMuni, getSystemsForMuni, 
       setTimeout(() => label.text('Copy Info'), 2000);
     });
 
-  return { showMunicipalitySidebar, hideSidebar };
+  return { showMunicipalitySidebar, hideSidebar, updateSelectedSystem };
 }

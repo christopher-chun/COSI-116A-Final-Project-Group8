@@ -1,6 +1,21 @@
 // The preview host can fail to serve individual image requests. Retry the same
 // repository asset directly from GitHub, once, including the poster of the demo.
 (() => {
+  const motivation = document.querySelector('.motivation-panel');
+  const openMotivation = () => {
+    if (location.hash === '#motivation') motivation.open = true;
+  };
+  openMotivation();
+  window.addEventListener('hashchange', openMotivation);
+  let wasOpen;
+  window.addEventListener('beforeprint', () => {
+    wasOpen = motivation.open;
+    motivation.open = true;
+  });
+  window.addEventListener('afterprint', () => {
+    motivation.open = wasOpen;
+  });
+
   const source =
     'https://raw.githubusercontent.com/christopher-chun/COSI-116A-Final-Project-Group8/main/';
   for (const image of document.querySelectorAll('article img[src^="images/"]')) {

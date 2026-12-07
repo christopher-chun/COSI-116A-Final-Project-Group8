@@ -1,11 +1,12 @@
 /* exported systemSearch */
 /* global d3, createSystemHistory */
-function systemSearch(map, dispatcher) {
+function systemSearch(map, dispatcher, stateRows) {
   const rows = map.systemsData();
   let input,
     results,
     message,
     filters = { states: [], sizes: [] };
+  let activePlace = false;
   const systemHistory = createSystemHistory();
   const systemsById = new Map(rows.map((row) => [row.pwsid, row]));
   // Normalize once, leaving the raw EPA fields untouched for display and download.
@@ -15,9 +16,15 @@ function systemSearch(map, dispatcher) {
     id: system.pwsid.toLowerCase(),
   }));
   const states = new Set(rows.map((row) => row.state));
+  const fullNames = new Map(stateRows.map((row) => [row.state_name.toLowerCase(), row.state]));
+  const stateSuffix = new RegExp(
+    '^(.+?)(?:,\\s*|\\s+)(' + [...fullNames.keys(), '[a-z]{2}'].join('|') + ')$',
+    'i',
+  );
   const cityHint = 'Type at least two characters. Add a state to narrow the results.';
 
   function showSystem(system) {
+    activePlace = false;
     input.property('value', system.name);
     results.selectAll('*').remove();
     message.text(`Selected ${system.name} (${system.pwsid}). See its history below.`);
@@ -30,6 +37,7 @@ function systemSearch(map, dispatcher) {
       input.property('value', target.fullname);
       message.text(`Map lookup for ${target.fullname}, ${target.state}.`);
     }
+    activePlace = !target.pwsid;
     map.locateResult(target);
     // A utility has two destinations. Keep the lookup in place until the reader chooses one.
     if (target.pwsid) input.node().focus({ preventScroll: true });
@@ -39,15 +47,27 @@ function systemSearch(map, dispatcher) {
   function render() {
     results.selectAll('*').remove();
     const raw = input.property('value').trim();
-    const qualified = raw.match(/^(.+?)(?:,\s*|\s+)([a-z]{2})$/i);
+    // A comma always qualifies the state. Without one, an exact place such as
+    // West New York takes precedence over partial matches for "West" in NY.
+    const candidate = raw.match(stateSuffix);
+    const exactPlace =
+      candidate &&
+      !raw.includes(',') &&
+      map.findPlaces(raw, []).some((place) => rank(place, raw.toLowerCase()) === 3);
+    const qualified = exactPlace ? null : candidate;
+    const suffix = qualified?.[2].toLowerCase();
     const state =
-      qualified && states.has(qualified[2].toUpperCase()) ? qualified[2].toUpperCase() : null;
+      fullNames.get(suffix) || (states.has(suffix?.toUpperCase()) ? suffix.toUpperCase() : null);
     const query = (state ? qualified[1].trim() : raw).toLowerCase();
     if (query.length < 2) {
       message.text(cityHint);
       return [];
     }
-    const { choices, expand } = findMatches(query, state);
+    let { choices, expand } = findMatches(query, state);
+    // A final two-letter token can also be part of a utility name.
+    if (state && !choices.length && !raw.includes(',')) {
+      ({ choices, expand } = findMatches(raw.toLowerCase(), null));
+    }
     showMatches(choices, expand);
     // A plain Enter must not jump to one of several equally plausible systems.
     const best = choices.filter(
@@ -56,6 +76,8 @@ function systemSearch(map, dispatcher) {
     return best.length ? best : choices;
   }
   function findMatches(query, state) {
+    const exact = systemsById.get(query.toUpperCase());
+    if (exact && (!state || exact.state === state)) return { choices: [exact], expand: false };
     const scope = state ? [state] : filters.states;
     const matchingSystems = [];
     for (const { system, name, id } of index) {
@@ -146,19 +168,31 @@ function systemSearch(map, dispatcher) {
       };
       items[next[event.key]].focus();
     });
-    input.on('input', render).on('keydown', (event) => {
-      if (event.key === 'Escape') return dismiss(event);
-      if (event.key !== 'Enter' && event.key !== 'ArrowDown') return;
-      event.preventDefault();
-      const matches = render();
-      if (event.key === 'Enter' && matches.length === 1) choose(matches[0]);
-      else if (matches.length) {
-        message.text(
-          'Choose the intended place or system. The state and county distinguish similar results.',
-        );
-        results.select('button').node().focus();
-      }
+    dispatcher.on('placeDismissed.search', () => {
+      // A map action may change the town without changing the state filter.
+      if (!activePlace) return;
+      activePlace = false;
+      input.property('value', '');
+      render();
     });
+    input
+      .on('input', () => {
+        activePlace = false;
+        render();
+      })
+      .on('keydown', (event) => {
+        if (event.key === 'Escape') return dismiss(event);
+        if (event.key !== 'Enter' && event.key !== 'ArrowDown') return;
+        event.preventDefault();
+        const matches = render();
+        if (event.key === 'Enter' && matches.length === 1) choose(matches[0]);
+        else if (matches.length) {
+          message.text(
+            'Choose the intended place or system. The state and county distinguish similar results.',
+          );
+          results.select('button').node().focus();
+        }
+      });
     d3.select('#brook-park-example').on('click', () => {
       dispatcher.call('filterChanged', chart, { sizes: [], types: [], quarters: null });
       choose(systemsById.get('MN1580017'));

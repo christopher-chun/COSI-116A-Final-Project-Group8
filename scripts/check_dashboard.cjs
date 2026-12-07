@@ -96,6 +96,65 @@ async function checkServiceGeography(page) {
   await page.locator('#map-reset').click();
 }
 
+async function checkMunicipalRoutes(page) {
+  const query = page.locator('#system-query');
+  for (const [name, county] of [
+    ['Houston, Texas', 'Harris County'],
+    ['Dallas, Texas', 'Dallas County'],
+    ['Austin, Texas', 'Travis County'],
+    ['Waltham, Massachusetts', 'Middlesex County'],
+    ['West New York', 'Hudson County'],
+    ['Hull, MA', 'Plymouth County'],
+    ['Brook Park, Minnesota', 'Pine County'],
+  ]) {
+    const reset = page.locator('#map-reset');
+    if (await reset.isEnabled()) await reset.click();
+    await query.fill(name);
+    await query.press('Enter');
+    await page.locator('.muni-sidebar.visible').waitFor({ timeout: 5000 });
+    assert.equal(await page.locator('.crumb-county').innerText(), county, name);
+  }
+  await page.selectOption('#place-picker', { label: 'Arlone township' });
+  assert.equal(await query.inputValue(), '');
+  assert.doesNotMatch(await page.locator('#search-message').innerText(), /Brook Park/);
+  await page.setViewportSize({ width: 320, height: 780 });
+  for (const select of await page.locator('.location-bar select').all()) {
+    assert.ok((await select.boundingBox()).width > 200);
+  }
+  await page.setViewportSize({ width: 1280, height: 850 });
+  await page.locator('#brook-park-example').click();
+  await page.locator('.records-table tbody tr').first().waitFor();
+  await page.locator('.muni-system-item[aria-pressed="true"]').waitFor({ timeout: 5000 });
+  await page.getByRole('button', { name: 'Remove MN1580017' }).click();
+  assert.equal(await page.locator('.muni-system-item[aria-pressed="true"]').count(), 0);
+  await page.locator('.muni-system-item').first().click();
+  await page.locator('#county-directory summary').click();
+  await page.locator('.county-systems button').filter({ hasText: 'MN1580004' }).click();
+  await page.locator('#county-directory summary').click();
+  assert.match(await page.locator('#system-records').innerText(), /MN1580004/);
+  assert.doesNotMatch(
+    await page
+      .locator('.muni-sidebar.visible')
+      .allInnerTexts()
+      .then((texts) => texts.join(' ')),
+    /MN1580017/,
+  );
+  await page.locator('#brook-park-example').click();
+  await page.locator('.muni-system-item[aria-pressed="true"]').waitFor({ timeout: 5000 });
+  await page.selectOption('#place-picker', { label: 'Arlone township' });
+  assert.equal(await page.locator('.records-table tbody tr').count(), 0);
+  for (const [state, id, expected] of [
+    ['LA', '22071', 'Orleans Parish'],
+    ['NV', '32510', 'Carson City'],
+  ]) {
+    await page.selectOption('#state-picker', state);
+    await page.selectOption('#county-picker', id);
+    assert.equal(await page.locator('.crumb-county').innerText(), expected);
+    assert.equal(await page.locator('.counties path[tabindex="0"]').count(), 0);
+  }
+  await page.locator('#map-reset').click();
+}
+
 async function checkGuidedComparison(page, summary) {
   const picker = page.locator('#state-picker');
   assert.equal(await picker.locator('option').count(), 52);
@@ -274,6 +333,7 @@ async function check() {
 
     await checkCountyDirectory(page);
     await checkServiceGeography(page);
+    await checkMunicipalRoutes(page);
     await checkGuidedComparison(page, summary);
     await checkLinkedCharts(page, summary);
     await checkSystemHistory(page, summary);

@@ -23,6 +23,15 @@ const BTT = (() => {
     .scaleThreshold()
     .domain([10, 20, 30, 40])
     .range(['var(--share-1)', 'var(--share-2)', 'var(--share-3)', 'var(--share-4)', 'var(--share-5)']);
+  function countyLabel(feature) {
+    const name = feature.properties.name;
+    if (feature.state === '11' || feature.state === '02') return name;
+    if (feature.state === '22') return name + ' Parish';
+    if (Number(feature.id.slice(2)) >= 500 && ['24', '29', '32', '51'].includes(feature.state)) {
+      return / city$/i.test(name) ? name : name + ' city';
+    }
+    return name + ' County';
+  }
   // A Shift-click changes one choice without dropping the other selected categories.
   function toggleChoice(current, value, additive) {
     const next = new Set(additive ? current : []);
@@ -119,6 +128,7 @@ const BTT = (() => {
     categoryKey,
     quarters,
     blue,
+    countyLabel,
     toggleChoice,
     onActivate,
     inQuarterRange,

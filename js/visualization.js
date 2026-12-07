@@ -1,6 +1,6 @@
 /* global d3, BTT, stateMap, sizeChart, quarterChart, typeChart, systemSearch */
 (() => {
-  const dispatcher = d3.dispatch('selectionUpdated', 'filterChanged');
+  const dispatcher = d3.dispatch('selectionUpdated', 'filterChanged', 'placeDismissed');
   const emptyFilters = () => ({ states: [], sizes: [], types: [], quarters: null, pwsid: null });
   let filters = emptyFilters();
 
@@ -13,8 +13,9 @@
     d3.csv('data/systems.csv'),
     d3.json('data/municipalities.json'),
     d3.csv('data/additional_counties.csv'),
+    d3.json('data/geo/municipal-routes.json'),
   ])
-    .then(([states, counties, us, sizes, quarters, systems, munisData, additionalCounties]) => {
+    .then(([states, counties, us, sizes, quarters, systems, munisData, additionalCounties, routes]) => {
       const extraBySystem = d3.rollup(
         additionalCounties,
         (rows) => rows.map((row) => row.fips),
@@ -30,18 +31,28 @@
         .filterDispatcher(dispatcher)
         .countyData(new Map(counties.map((d) => [String(d.fips).padStart(5, '0'), d])))
         .systemsData(systems)
-        .municipalitiesData(munisData);
+        .municipalitiesData({ ...munisData, routes });
       map('#state-map', states, us);
 
       sizeChart(dispatcher)('#size-chart', sizes);
       const summarize = BTT.createQuarterSummary(quarters);
       quarterChart(dispatcher)('#quarter-chart', summarize);
       typeChart(summarize, dispatcher);
-      systemSearch(map, dispatcher)('#system-search');
+      systemSearch(map, dispatcher, states)('#system-search');
 
+      const sizeBySystem = new Map(systems.map((row) => [row.pwsid, row.size_class]));
       const stateCodes = new Set(states.map((row) => row.state));
       function update(patch) {
         filters = { ...filters, ...patch };
+        // County and municipal directories include every size. An explicit choice
+        // takes priority over an earlier size filter that excludes this utility.
+        if (
+          filters.pwsid &&
+          filters.sizes.length &&
+          !filters.sizes.includes(sizeBySystem.get(filters.pwsid))
+        ) {
+          filters.sizes = [];
+        }
         if ('states' in patch) map.updateSelection(filters.states.filter((s) => stateCodes.has(s)));
         // Patches replace arrays instead of mutating them, keeping unchanged summaries reusable.
         dispatcher.call('selectionUpdated', null, filters);

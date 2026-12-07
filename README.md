@@ -32,6 +32,8 @@ COSI 116A, Fall 2026, Brandeis University. Project Team 8: Adam Gould, Chris Chu
 
 ## Verify a release
 
+Run `node scripts/build_place_routes.cjs --check` to validate the published municipal destinations against the Census index and boundary files. See the [geography rebuild steps](data/README.md#counties-and-municipalities) for the matching rules.
+
 Run `python3 scripts/check_release.py` from the repository root. It checks the required 200 words of prose in each of the six report sections, verifies local page links and assets, reconciles every county’s directory and health-based system count, loads each state boundary pack, checks county names against the map, and reconciles all 348,448 individual rows with their state history files and state-by-size-by-quarter-by-category counts. To check the interface in Chrome or Firefox, choose **Explore Brook Park** for the seven-record example, reset the filters, then select **Health-based** and the four quarters of 2021. Both the drag brush and the quarter menus update the selection.
 
 ### Code conventions

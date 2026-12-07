@@ -114,9 +114,33 @@ function stateMap() {
       setSelection(state ? [state] : []);
     });
 
+    const countyPicker = d3.select('#county-picker');
+    const placePicker = d3.select('#place-picker');
+    countyPicker.on('change', (event) => {
+      const county = countiesById.get(event.target.value);
+      if (county) selectCounty(county);
+      else clearCounty();
+    });
+    placePicker.on('change', function () {
+      const feature = d3.select(this.selectedOptions[0]).datum();
+      if (feature) selectMunicipality(feature, selectedCounty);
+      else clearMunicipality();
+    });
+    function fillMenu(menu, options, value, label) {
+      menu.property('hidden', !options.length);
+      menu
+        .selectAll('option.choice')
+        .data(options)
+        .join('option')
+        .attr('class', 'choice')
+        .attr('value', value)
+        .text(label);
+      menu.property('value', '');
+    }
+
     const { showTooltip, hideTooltip, moveTooltip, stateTooltip, countyTooltip, muniTooltip } =
       createMapTooltips({ systemsByCounty, byFips, isPanelOpen: () => Boolean(selectedMuni) });
-    const { showMunicipalitySidebar, hideSidebar } = createMunicipalPanel({
+    const { showMunicipalitySidebar, hideSidebar, updateSelectedSystem } = createMunicipalPanel({
       svg,
       byFips,
       findCensusMuni,
@@ -125,6 +149,9 @@ function stateMap() {
         filterDispatcher.call('filterChanged', chart, { states: [system.state], pwsid: system.pwsid }),
     });
 
+    filterDispatcher.on('selectionUpdated.municipality', (selection) =>
+      updateSelectedSystem(selection.pwsid),
+    );
     // The zoom behavior lives on this group, so pointer positions are in map coordinates.
     const area = svg.append('g').attr('class', 'map-area').attr('transform', `translate(0,${top})`);
     area
@@ -180,7 +207,7 @@ function stateMap() {
             .append('path')
             .attr('data-fips', (d) => d.id)
             .attr('role', 'button')
-            .attr('aria-label', (d) => d.properties.name + ' County')
+            .attr('aria-label', (d) => BTT.countyLabel(d))
             .on(
               'keydown',
               BTT.onActivate((event, county) => selectCounty(county)),
@@ -204,7 +231,7 @@ function stateMap() {
             }),
         )
         .classed('visible', true)
-        .attr('tabindex', 0);
+        .attr('tabindex', -1);
     }
 
     // Municipal boundaries and the selection beacon share the county transform.
@@ -300,6 +327,9 @@ function stateMap() {
       .on('zoom', ({ transform }) => {
         g.attr('transform', transform);
         const k = transform.k;
+        // Keyboard users reach every county and town through the menus, without
+        // tabbing through hundreds of clipped SVG paths at high zoom.
+        statePaths.attr('tabindex', !selected.size && k <= 1 ? 0 : -1);
         labels.style('font-size', `${12 / k}px`);
         // Scale each symbol around its own anchor, never around the map origin.
         attacks.attr('transform', `scale(${1 / k})`);
@@ -434,6 +464,19 @@ function stateMap() {
       }
 
       selected = nextStates;
+      const options = states
+        .filter((f) => selected.has(f.data.state))
+        .flatMap((f) => countiesByState.get(f.id) || []);
+      fillMenu(
+        countyPicker,
+        d3.sort(options, BTT.countyLabel),
+        (d) => d.id,
+        (d) => {
+          const region = selected.size > 1 ? ', ' + byFips.get(d.state).state : '';
+          const share = d.data ? d.data.pct_health_based + '%' : 'no match';
+          return BTT.countyLabel(d) + region + ' · ' + share;
+        },
+      );
       // Prefetch state municipal boundary packs as soon as states are selected
       selected.forEach((stAbbr) => {
         const stRow = byState.get(stAbbr);
@@ -455,9 +498,7 @@ function stateMap() {
         const rows = systemsByCounty.get(selectedCounty.id) || [];
         directory
           .select('summary')
-          .text(
-            selectedCounty.properties.name + ' County · ' + fmtInt(rows.length) + ' indexed systems',
-          );
+          .text(BTT.countyLabel(selectedCounty) + ' · ' + fmtInt(rows.length) + ' indexed systems');
         directory
           .select('.county-systems')
           .selectAll('button')
@@ -467,6 +508,9 @@ function stateMap() {
           .text((row) => row.name + ' · ' + row.pwsid)
           .on('click', (event, row) => {
             filterDispatcher.call('filterChanged', chart, { states: [row.state], pwsid: row.pwsid });
+            // Retain the county the reader chose, even for multi-county systems.
+            const place = row.city_served ? servedPlace(row) : null;
+            selectCounty(selectedCounty, place?.destinations.includes(selectedCounty.id) ? place : row);
             document.querySelector('#history').scrollIntoView();
           });
       } else {
@@ -497,7 +541,13 @@ function stateMap() {
     function selectCounty(countyFeature, target = null) {
       // A county can also be reached by wheel or button zoom before a state click.
       const state = byFips.get(countyFeature.state);
-      if (state && !selected.has(state.state)) setSelection(new Set([state.state]));
+      if (state && (selected.size !== 1 || !selected.has(state.state))) setSelection([state.state]);
+      if (!target) {
+        filterDispatcher.call('placeDismissed', chart);
+        filterDispatcher.call('filterChanged', chart, { pwsid: null });
+      }
+      countyPicker.property('value', countyFeature.id);
+      placePicker.property('hidden', true);
       const version = ++navigationVersion;
       d3.select('#map-progress').text('Loading municipalities…');
       selectedCounty = countyFeature;
@@ -510,10 +560,12 @@ function stateMap() {
       updateBreadcrumbs();
 
       const countyFips = String(countyFeature.id).padStart(5, '0');
-      return loadMunicipalities(countyFips, countyFeature).then((features) => {
+      return loadMunicipalities(countyFips).then((features) => {
         if (version !== navigationVersion || selectedCounty !== countyFeature) return;
         d3.select('#map-progress').text('');
-        let city = target && matchPlace(features, target);
+        // An explicit but conflicting EPA city must not be silently replaced with
+        // a name-only match from a different service area.
+        let city = target && !target.city_served && matchPlace(features, target);
         if (!city && target?.coordinates && projection(target.coordinates)) {
           // Some county packs lack the municipality polygon. Use its gazetteer point.
           city = placePoint(target);
@@ -528,7 +580,7 @@ function stateMap() {
         if (city) selectMunicipality(city, countyFeature, false);
         else
           d3.select('#map-progress').text(
-            `Showing ${countyFeature.properties.name} County. No unique municipal boundary matched ${target.name}.`,
+            `Showing ${BTT.countyLabel(countyFeature)}. No unique municipal boundary matched ${target.name}.`,
           );
       });
     }
@@ -536,6 +588,8 @@ function stateMap() {
     function clearCounty({ retainZoom = false } = {}) {
       clearMunicipality();
       selectedCounty = null;
+      countyPicker.property('value', '');
+      placePicker.property('hidden', true);
       muniGroup.selectAll('*').remove();
       muniBeaconGroup.selectAll('*').remove();
       render();
@@ -544,10 +598,12 @@ function stateMap() {
     }
 
     function clearMunicipality() {
+      filterDispatcher.call('placeDismissed', chart);
       d3.select('#map-progress').text('');
       navigationVersion++;
       hideTooltip();
       selectedMuni = null;
+      placePicker.property('value', '');
       hideSidebar();
       muniBeaconGroup.selectAll('*').remove();
       markSelectedMunicipality(null);
@@ -577,7 +633,7 @@ function stateMap() {
         selectMunicipality(place, countyFeature);
       }
       marks
-        .attr('tabindex', 0)
+        .attr('tabindex', -1)
         .attr('role', 'button')
         .attr('aria-label', (place) => place.properties.NAME)
         .on('mouseenter focus', (event, place) => showTooltip(event, muniTooltip(place, countyFeature)))
@@ -594,6 +650,12 @@ function stateMap() {
       const fips = String(countyFeature.id).padStart(5, '0');
 
       indexMunicipalSystems(features, fips);
+      fillMenu(
+        placePicker,
+        d3.sort(features, (f) => f.properties.NAME),
+        (f) => f.properties.GEOID || f.id,
+        (f) => f.properties.NAME,
+      );
       const polyFeatures = features.filter((f) => !f.properties || !f.properties.isPointFeature);
       const pointFeatures = features.filter((f) => f.properties && f.properties.isPointFeature);
 
@@ -680,6 +742,7 @@ function stateMap() {
       navigationVersion++;
       hideTooltip();
       selectedMuni = muniFeature;
+      placePicker.property('value', muniFeature.properties.GEOID || muniFeature.id);
 
       markSelectedMunicipality(muniFeature);
       zoomToMuni(muniFeature);
@@ -689,7 +752,8 @@ function stateMap() {
 
       // A search already dispatched the system ID. Do not echo that selection back.
       if (broadcast && filterDispatcher) {
-        filterDispatcher.call('filterChanged', chart, { states: Array.from(selected) });
+        filterDispatcher.call('placeDismissed', chart);
+        filterDispatcher.call('filterChanged', chart, { states: Array.from(selected), pwsid: null });
       }
     }
 
@@ -706,7 +770,7 @@ function stateMap() {
       const state = selected.size === 1 ? [...selected][0] : null;
       const labels = [
         state && (byState.get(state)?.state_name || state),
-        state && selectedCounty && selectedCounty.properties.name + ' County',
+        state && selectedCounty && BTT.countyLabel(selectedCounty),
         state && selectedMuni && (selectedMuni.properties.NAME || selectedMuni.properties.BASENAME),
       ];
       const depth = labels.filter(Boolean).length;

@@ -46,8 +46,11 @@
         <div class="cover-inner">
           <div>
             <p class="print-only">Project Assignment 8 · Final Implementation and Delivery</p>
-            <p class="overline">Project Team 8 · COSI 116A Fall 2026</p>
-            <h1 id="project-title">Behind the Tap</h1>
+            <h1 id="project-title">
+              <span class="overline">Project Team 8: </span>Behind the Tap<span class="course-label"
+                >, COSI 116A F26</span
+              >
+            </h1>
             <p class="deck">
               Find the utility on your water bill, check its EPA records, and compare drinking-water
               violations across communities.
@@ -77,6 +80,49 @@
           </dl>
         </div>
       </section>
+      <details class="motivation-panel">
+        <summary>
+          <h1 id="motivation">Motivation<span> Why we built this dashboard</span></h1>
+        </summary>
+        <p>
+          The resident we interviewed remembered the day a water line broke. The water looked yellow and
+          smelled of iron. Service returned within a day, but he could not find an explanation afterward.
+          He also did not know which system supplied his home. That experience shaped our starting
+          question. If someone has a concern about their water, what can they learn from the public
+          record, and what information would they need to ask a utility a more specific question?
+        </p>
+        <p>
+          Behind the Tap gives residents and local reporters a way to read five years of federal
+          compliance records. A resident with a utility name from a bill can search for that system and
+          inspect dated entries. A reporter can start with a broader question, such as whether a larger
+          share of small systems had a health-based violation, and check the counts behind the
+          comparison. Both readers can follow a record back to a system ID and violation ID.
+        </p>
+        <p>
+          The interview also revealed a gap between what people want and what historical data can
+          deliver. The participant wanted immediate notifications. Our records describe violations
+          beginning between 2021 and 2025. A current advisory has to come from the relevant utility or
+          public authority. The state-level reports marked in orange belong to a separate 2026
+          collection. An orange triangle marks one of five states in our news file. A blank state means
+          the file has no entry there. The 2024 EPA review covered large water systems, and the 2026
+          reporting describes selected incidents. Neither source measures the frequency of attacks across
+          every community.
+          <a
+            href="https://www.epa.gov/office-inspector-general/report-management-implication-report-cybersecurity-concerns-related"
+            >EPA Inspector General background</a
+          >
+          ·
+          <a
+            href="https://www.cbsnews.com/news/more-states-water-systems-cyberattacks-iran-backed-hackers/"
+            >CBS News, August 6, 2026</a
+          >
+          ·
+          <a
+            href="https://abcnews.com/US/2-new-jersey-municipal-water-systems-targeted-cyberattacks/story?id=135383816"
+            >ABC News on the New Jersey reports</a
+          >.
+        </p>
+      </details>
       <!-- Visualization: each view draws into its own container -->
       <div class="vis-holder">
         <div class="dashboard">
@@ -91,7 +137,17 @@
               ><select id="state-picker">
                 <option value="">United States</option>
               </select>
-              <!-- Breadcrumb Navigation for 3-Tier Drilldown -->
+              <select
+                id="county-picker"
+                aria-label="County or equivalent and share with a health-based violation"
+                hidden
+              >
+                <option value="">Choose a county or equivalent</option>
+              </select>
+              <select id="place-picker" aria-label="Choose a municipality" hidden>
+                <option value="">Choose a municipality</option>
+              </select>
+              <a href="#find" class="skip">Skip map shapes and search by name</a>
               <div id="map-breadcrumbs" class="map-breadcrumbs">
                 <span class="crumb crumb-us active" role="button" tabindex="0">United States</span>
                 <span class="crumb-sep" hidden>›</span>
@@ -287,6 +343,7 @@
       <article class="content-column" id="report">
         <nav class="report-nav" aria-label="Report sections">
           <a href="#motivation">Motivation</a>
+          <a href="#explore">Visualization</a>
           <a href="#demo-video">Demo</a>
           <a href="#walkthrough">Explanation</a>
           <a href="#data-analysis">Data</a>
@@ -295,46 +352,6 @@
           <a href="#conclusion">Conclusion</a>
           <a href="#acknowledgments">Acknowledgments</a>
         </nav>
-        <h1 id="motivation">Motivation</h1>
-        <p>
-          The resident we interviewed remembered the day a water line broke. The water looked yellow and
-          smelled of iron. Service returned within a day, but he could not find an explanation afterward.
-          He also did not know which system supplied his home. That experience shaped our starting
-          question. If someone has a concern about their water, what can they learn from the public
-          record, and what information would they need to ask a utility a more specific question?
-        </p>
-        <p>
-          Behind the Tap gives residents and local reporters a way to read five years of federal
-          compliance records. A resident with a utility name from a bill can search for that system and
-          inspect dated entries. A reporter can start with a broader question, such as whether a larger
-          share of small systems had a health-based violation, and check the counts behind the
-          comparison. Both readers can follow a record back to a system ID and violation ID.
-        </p>
-        <p>
-          The interview also revealed a gap between what people want and what historical data can
-          deliver. The participant wanted immediate notifications. Our records describe violations
-          beginning between 2021 and 2025. A current advisory has to come from the relevant utility or
-          public authority. The state-level reports marked in orange belong to a separate 2026
-          collection. An orange triangle marks one of five states in our news file. A blank state means
-          the file has no entry there. The 2024 EPA review covered large water systems, and the 2026
-          reporting describes selected incidents. Neither source measures the frequency of attacks across
-          every community.
-          <a
-            href="https://www.epa.gov/office-inspector-general/report-management-implication-report-cybersecurity-concerns-related"
-            >EPA Inspector General background</a
-          >
-          ·
-          <a
-            href="https://www.cbsnews.com/news/more-states-water-systems-cyberattacks-iran-backed-hackers/"
-            >CBS News, August 6, 2026</a
-          >
-          ·
-          <a
-            href="https://abcnews.com/US/2-new-jersey-municipal-water-systems-targeted-cyberattacks/story?id=135383816"
-            >ABC News on the New Jersey reports</a
-          >.
-        </p>
-
         <h1 id="demo-video">Demo video</h1>
 
         <video
@@ -354,6 +371,22 @@
           <a href="files/behind-the-tap.mp4" download>Download the demo</a>
         </p>
 
+        <div class="print-only">
+          <h2>Follow the demonstration</h2>
+          <p><strong>0:00 · Miles Laker</strong> reads the national map and zooms into Minnesota.</p>
+          <p>
+            <strong>0:45 · Saviah Shabazz</strong> compares system sizes and explains why one utility can
+            account for several violations.
+          </p>
+          <p>
+            <strong>1:33 · Chris Chun</strong> filters the national records to 2021 and opens the Pine
+            County directory.
+          </p>
+          <p>
+            <strong>2:18 · Adam Gould</strong> locates Brook Park and connects a timeline interval to the
+            corresponding EPA record.
+          </p>
+        </div>
         <nav class="demo-chapters" aria-label="Play a section of the demo">
           <button type="button" data-start="0"><span>0:00 · Miles</span>National map</button
           ><button type="button" data-start="45.25"><span>0:45 · Saviah</span>System sizes</button
@@ -731,8 +764,31 @@
           vs. 15.0% of systems serving &gt;100,000 people; 6,738 health-based violations began in 2021.
         </div>
         <h1 id="acknowledgments">Acknowledgments</h1>
-
         <ul>
+          <li>
+            We adapted the
+            <a href="https://github.com/COSI116A-Brandeis-Infovis/COSI-116A-Final-Project-Template"
+              >Brandeis COSI 116A project template</a
+            >
+            and retained the
+            <a
+              href="https://github.com/christopher-chun/COSI-116A-Final-Project-Group8/blob/main/LICENSE"
+              >BSD 3-Clause license</a
+            >
+            credited to Northeastern’s 2019 DS 4200 student authors.
+          </li>
+          <li>
+            The five state markers use
+            <a
+              href="https://www.cbsnews.com/news/more-states-water-systems-cyberattacks-iran-backed-hackers/"
+              >CBS News reporting from August 6, 2026</a
+            >.
+            <a
+              href="https://abcnews.com/US/2-new-jersey-municipal-water-systems-targeted-cyberattacks/story?id=135383816"
+              >ABC News</a
+            >
+            provides the New Jersey details. We compiled the incident table separately from the EPA data.
+          </li>
           <li>
             <a href="https://d3js.org/">D3: Data-Driven Documents</a> by Mike Bostock (v7, included in
             <code>lib/</code>).
@@ -748,9 +804,13 @@
             <a
               href="https://github.com/christopher-chun/COSI-116A-Final-Project-Group8/blob/main/data/README.md#counties-and-municipalities"
               >versioned Census geography files</a
-            >. The lookup uses an EPA-reported city served, where unambiguous, or a place name in the
-            utility label within the indexed county. These boundaries identify municipalities and do not
-            establish a utility’s service territory.
+            >. The index stores 2020 population and 2023 estimates where available. See the
+            <a href="https://www.census.gov/programs-surveys/popest/data/tables.2023.html"
+              >Census Bureau’s 2023 population tables</a
+            >
+            for context. The lookup uses an EPA-reported city served, where unambiguous, or a place name
+            in the utility label within the indexed county. These boundaries identify municipalities and
+            do not establish a utility’s service territory.
           </li>
           <li>
             The team created the hand sketches reproduced from Assignment 3, the Tableau prototype,

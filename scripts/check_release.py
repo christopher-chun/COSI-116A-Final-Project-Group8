@@ -48,6 +48,8 @@ class PageLinks(HTMLParser):
             self.prose[self.section].append(data)
 
     def handle_endtag(self, tag):
+        if tag == "details" and self.section == "motivation":
+            self.section = None
         if tag == "p":
             self.in_paragraph = False
             if self.section in self.prose:

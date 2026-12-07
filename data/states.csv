@@ -9,7 +9,7 @@ CT,Connecticut,09,9,3,474,2726989,164,34.6,311,65.6,No,,
 DC,District of Columbia,11,8,5,4,669534,2,50.0,3,75.0,No,,
 DE,Delaware,10,9,4,204,1025658,12,5.9,53,26.0,No,,
 FL,Florida,12,8,7,1593,22112177,123,7.7,1093,68.6,No,,
-GA,Georgia,13,7,6,1743,10631360,103,5.9,1023,58.7,Yes,Clayton County Water Authority: pressure drop and boil-water advisory,CBS News (Aug 2026)
+GA,Georgia,13,7,6,1743,10631360,103,5.9,1023,58.7,Yes,Clayton County Water Authority: pressure drop and boil-water advisory,"CBS News (Aug 6, 2026)"
 HI,Hawaii,15,0,7,118,1507181,2,1.7,13,11.0,No,,
 IA,Iowa,19,4,3,1082,3043606,50,4.6,441,40.8,No,,
 ID,Idaho,16,1,2,771,1585579,177,23.0,533,69.1,No,,
@@ -21,8 +21,8 @@ LA,Louisiana,22,4,6,898,5248290,462,51.4,611,68.0,No,,
 MA,Massachusetts,25,9,2,528,10829918,64,12.1,231,43.8,No,,
 MD,Maryland,24,8,4,460,5531909,137,29.8,302,65.7,No,,
 ME,Maine,23,10,0,386,691894,65,16.8,269,69.7,No,,
-MI,Michigan,26,6,2,1376,7428120,252,18.3,875,63.6,Yes,Water systems reported affected; operating safely per officials,CBS News (Aug 2026)
-MN,Minnesota,27,4,2,969,4694451,67,6.9,367,37.9,Yes,More than 30 community water systems reported affected,CBS News; state officials (Aug 2026)
+MI,Michigan,26,6,2,1376,7428120,252,18.3,875,63.6,Yes,Water systems reported affected,"CBS News (Aug 6, 2026)"
+MN,Minnesota,27,4,2,969,4694451,67,6.9,367,37.9,Yes,More than 30 community water systems reported affected,"CBS News (Aug 6, 2026)"
 MO,Missouri,29,4,4,1434,5712206,201,14.0,1084,75.6,No,,
 MS,Mississippi,28,5,6,1011,3205473,265,26.2,752,74.4,No,,
 MT,Montana,30,2,2,804,794404,86,10.7,481,59.8,No,,
@@ -30,7 +30,7 @@ NC,North Carolina,37,6,5,1978,9718775,408,20.6,1384,70.0,No,,
 ND,North Dakota,38,3,2,305,706282,19,6.2,145,47.5,No,,
 NE,Nebraska,31,3,4,583,1707033,74,12.7,215,36.9,No,,
 NH,New Hampshire,33,10,1,706,922880,126,17.8,287,40.7,No,,
-NJ,New Jersey,34,8,3,555,8903838,130,23.4,453,81.6,Yes,Two municipal water systems targeted; no service disruption,"ABC7 / NJ officials (Aug 5, 2026)"
+NJ,New Jersey,34,8,3,555,8903838,130,23.4,453,81.6,Yes,Two municipal water systems targeted; no service disruption,"ABC News (Aug 5, 2026)"
 NM,New Mexico,35,2,5,620,1994915,325,52.4,521,84.0,No,,
 NV,Nevada,32,1,3,212,3131418,57,26.9,145,68.4,No,,
 NY,New York,36,8,2,2246,18296611,208,9.3,1207,53.7,No,,
@@ -40,7 +40,7 @@ OR,Oregon,41,0,3,947,3756831,237,25.0,835,88.2,No,,
 PA,Pennsylvania,42,7,3,1849,11466690,477,25.8,1652,89.3,No,,
 RI,Rhode Island,44,10,3,88,1065084,20,22.7,70,79.5,No,,
 SC,South Carolina,45,7,5,559,4778679,76,13.6,238,42.6,No,,
-SD,South Dakota,46,3,3,463,880763,70,15.1,169,36.5,Yes,Water systems reported affected,CBS News; NBC News (Aug 2026)
+SD,South Dakota,46,3,3,463,880763,70,15.1,169,36.5,Yes,Water systems reported affected,"CBS News (Aug 6, 2026)"
 TN,Tennessee,47,5,5,445,7927701,49,11.0,295,66.3,No,,
 TX,Texas,48,3,7,4757,33224489,1517,31.9,3285,69.1,No,,
 UT,Utah,49,1,4,515,3731243,87,16.9,360,69.9,No,,

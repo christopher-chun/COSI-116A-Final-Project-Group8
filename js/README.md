@@ -22,6 +22,8 @@ Views emit a partial `filterChanged` event. The controller merges it and broadca
 
 State and size selections narrow the category and quarterly counts. The state map and size chart retain their full-period denominators. Category bars remain visible for comparison. The time chart retains every quarter and dims periods outside the selection. Selecting a system opens its detail view while the aggregate charts retain geographic context. Timeline and table highlights use the violation ID within the selected system and reset on pagination or filtering.
 
+The county and municipality menus provide a keyboard path through the same features as the map. A `placeDismissed` event clears the last completed place lookup when someone changes towns within a state. Unfinished search text stays in place. Directory selections use the currently viewed county, and the sidebar reads the selected ID from the same filter snapshot as the history.
+
 ## Rendering and latency
 
 The category and time charts share one aggregation per state and size selection. The controller replaces changed filter arrays, so a quarter or category change can reuse those counts. The time chart masks categories in a copy to preserve the comparison chart’s totals. CSS custom properties in `style.css` define the palettes used by the D3 scales.

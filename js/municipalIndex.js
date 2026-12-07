@@ -1,16 +1,25 @@
 /* exported createMunicipalIndex */
-/* global d3 */
+/* global d3, BTT */
 // Census names and EPA service areas are different datasets. Keep matching rules independent
 // of SVG state so the search menu, map and sidebar agree about ambiguous town names.
 function createMunicipalIndex({ counties, byFips, systemsData, systemsByCounty, munisData }) {
   const countyKey = (name) => normalize(name).replace(/ (county|parish|borough|census area)$/, '');
   const cols = munisData.cols || [];
+  // Repair only valid UTF-8 byte pairs that were read as Latin-1 in the
+  // historical gazetteer. Keep already accented and other Unicode names intact.
+  const repairName = (value) =>
+    value?.replace(/[\u00c2-\u00df][\u0080-\u00bf]/g, (pair) =>
+      String.fromCharCode(((pair.charCodeAt(0) & 31) << 6) | (pair.charCodeAt(1) & 63)),
+    );
   const allMunicipalities = munisData.data.map((row) => {
     const obj = {};
     for (let i = 0; i < cols.length; i++) obj[cols[i]] = row[i];
+    obj.name = repairName(obj.name);
+    obj.fullname = repairName(obj.fullname);
     return obj;
   });
 
+  const countyById = new Map(counties.map((c) => [c.id, c]));
   const munisByCounty = new Map();
   const munisById = new Map();
   const munisByStateName = new Map();
@@ -21,10 +30,11 @@ function createMunicipalIndex({ counties, byFips, systemsData, systemsByCounty, 
     if (!munisByStateName.has(baseKey)) munisByStateName.set(baseKey, []);
     munisByStateName.get(baseKey).push(m);
 
-    const cClean = countyKey(m.county);
-    const key = `${m.state}:${cClean}`;
-    if (!munisByCounty.has(key)) munisByCounty.set(key, []);
-    munisByCounty.get(key).push(m);
+    const destinations = munisData.routes[m.id] || [];
+    for (const code of destinations) {
+      if (!munisByCounty.has(code)) munisByCounty.set(code, []);
+      munisByCounty.get(code).push(m);
+    }
   }
 
   function getMuniBaseName(name) {
@@ -42,6 +52,8 @@ function createMunicipalIndex({ counties, byFips, systemsData, systemsByCounty, 
   function normalize(value) {
     return String(value || '')
       .toLowerCase()
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '')
       .replace(/[^\p{L}\p{N}]+/gu, ' ')
       .trim();
   }
@@ -54,6 +66,9 @@ function createMunicipalIndex({ counties, byFips, systemsData, systemsByCounty, 
     const query = normalize(target.fullname || target.name);
     const full = places.filter((f) => normalize(f.properties.NAME) === query);
     if (full.length === 1) return full[0];
+    // When a Census place differs from the local subdivision (city vs. town),
+    // locate its gazetteer point instead of relabeling the other polygon.
+    if (target.fullname && target.coordinates) return null;
     const base = normalize(target.name)
       .replace(/^(?:city|town|village|borough) of /, '')
       .replace(
@@ -84,29 +99,26 @@ function createMunicipalIndex({ counties, byFips, systemsData, systemsByCounty, 
     return cities.length === 1 ? cities[0] : null;
   }
 
-  const countyIdsByName = new Map(
-    counties.map((c) => {
-      // Independent cities have their own county-equivalent FIPS, even when
-      // a neighboring county has the same name (e.g. Fairfax or St. Louis).
-      const independent = Number(c.id.slice(2)) >= 500 && ['24', '29', '32', '51'].includes(c.state);
-      const key = countyKey(c.properties.name) + (independent ? ' city' : '');
-      return [byFips.get(c.state)?.state + ':' + key, c.id];
-    }),
-  );
-  const searchablePlaces = allMunicipalities
-    .map((m) => ({
-      id: m.id,
-      name: m.name,
-      fullname: m.fullname || m.name,
-      state: m.state,
-      county: m.county,
-      type: m.type,
-      coordinates: Number.isFinite(m.lon) && Number.isFinite(m.lat) ? [m.lon, m.lat] : null,
-      county_fips: countyIdsByName.get(m.state + ':' + countyKey(m.county)),
-      searchName: normalize(m.fullname || m.name),
-      baseName: normalize(m.name),
-    }))
-    .filter((m) => m.county_fips);
+  // Routing follows the same Census boundaries that are drawn on the map.
+  // The gazetteer's first county can be a different part of a multi-county city.
+  const searchablePlaces = allMunicipalities.flatMap((m) => {
+    const destinations = munisData.routes[m.id];
+    if (!destinations) return [];
+    const county = countyById.get(destinations[0]);
+    if (!county || byFips.get(county.state)?.state !== m.state) return [];
+    return [
+      {
+        ...m,
+        fullname: m.fullname || m.name,
+        county: BTT.countyLabel(county),
+        county_fips: county.id,
+        destinations,
+        coordinates: Number.isFinite(m.lon) && Number.isFinite(m.lat) ? [m.lon, m.lat] : null,
+        searchName: normalize(m.fullname || m.name),
+        baseName: normalize(m.name),
+      },
+    ];
+  });
   const placesByName = d3.group(
     searchablePlaces,
     (m) => m.state,
@@ -114,22 +126,31 @@ function createMunicipalIndex({ counties, byFips, systemsData, systemsByCounty, 
   );
   function servedPlace(system) {
     const candidates = placesByName.get(system.state)?.get(normalize(system.city_served)) || [];
-    if (candidates.length === 1) return candidates[0];
-    const local = candidates.filter(
-      (place) =>
-        place.county_fips === system.county_fips ||
-        system.additionalCounties?.includes(place.county_fips),
+    const countiesServed = [system.county_fips, ...(system.additionalCounties || [])].filter(Boolean);
+    if (!countiesServed.length) return candidates.length === 1 ? candidates[0] : null;
+    const local = candidates.filter((place) =>
+      place.destinations.some((code) => countiesServed.includes(code)),
     );
-    return local.length === 1 ? local[0] : null;
+    if (local.length !== 1) return null;
+    const place = local[0];
+    return { ...place, county_fips: place.destinations.find((code) => countiesServed.includes(code)) };
   }
   const systemsByReportedPlace = new Map();
   for (const system of systemsData) {
     if (!system.city_served) continue;
     const place = servedPlace(system);
     if (!place) continue;
-    const key = place.county_fips + ':' + normalize(place.fullname);
-    if (!systemsByReportedPlace.has(key)) systemsByReportedPlace.set(key, []);
-    systemsByReportedPlace.get(key).push(system);
+    for (const code of place.destinations) {
+      if (
+        system.county_fips &&
+        code !== system.county_fips &&
+        !system.additionalCounties?.includes(code)
+      )
+        continue;
+      const key = code + ':' + normalize(place.fullname);
+      if (!systemsByReportedPlace.has(key)) systemsByReportedPlace.set(key, []);
+      systemsByReportedPlace.get(key).push(system);
+    }
   }
 
   function findPlaces(query, states) {
@@ -230,11 +251,10 @@ function createMunicipalIndex({ counties, byFips, systemsData, systemsByCounty, 
       geometry: { type: 'Point', coordinates: place.coordinates || [place.lon, place.lat] },
     };
   }
-  async function loadMunicipalities(fips, county) {
+  async function loadMunicipalities(fips) {
     const pack = await loadStateMuniPack(fips.slice(0, 2));
     if (pack.has(fips)) return pack.get(fips);
-    const state = byFips.get(county.state)?.state;
-    const places = munisByCounty.get(state + ':' + countyKey(county.properties.name)) || [];
+    const places = munisByCounty.get(fips) || [];
     return places
       .filter((place) => Number.isFinite(place.lon) && Number.isFinite(place.lat))
       .map(placePoint);
