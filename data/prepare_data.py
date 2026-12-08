@@ -24,7 +24,6 @@ import os
 import sys
 
 import pandas as pd
-
 from service_geography import resolve_service_areas
 
 # Square tile-grid layout (column, row) for the 50 states and DC.

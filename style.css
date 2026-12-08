@@ -2246,3 +2246,79 @@ article code {
     break-before: page;
   }
 }
+
+/* Keep the geographic scope next to each chart when panels stack on phones. */
+.chart-scope {
+  color: var(--sea);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.065em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  margin: 0 0 5px;
+}
+.context-note {
+  margin: 10px 0 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.context-note summary {
+  color: var(--sea);
+  font-weight: 650;
+  cursor: pointer;
+}
+.context-note summary:hover {
+  text-decoration: underline;
+}
+.context-note p {
+  margin: 6px 0 0;
+  max-width: 78ch;
+}
+.context-note blockquote {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--sea);
+  background: var(--paper);
+  max-width: 72ch;
+  user-select: all;
+}
+@media print {
+  .chart-scope {
+    font-size: 8pt;
+    margin: 0 0 2pt;
+  }
+  .print-map-guide {
+    margin-top: 12pt;
+    line-height: 1.42;
+  }
+  .print-map-guide h3 {
+    margin: 0 0 4pt;
+  }
+  .print-map-guide p {
+    max-width: 76ch;
+    margin: 5pt 0;
+  }
+  .metric-panel,
+  .panel:has(#quarter-chart) {
+    padding: 4pt 6pt;
+    margin-bottom: 5pt;
+  }
+  .metric-panel .status,
+  #quarter-summary,
+  #quarter-summary + .status,
+  .quarter-legend {
+    margin: 3pt 0 0;
+    line-height: 1.25;
+  }
+  #size-chart,
+  #type-chart {
+    margin-block: 0;
+  }
+  #size-chart svg {
+    max-height: 1.9in;
+  }
+  #quarter-chart svg {
+    max-height: 2.25in;
+  }
+}

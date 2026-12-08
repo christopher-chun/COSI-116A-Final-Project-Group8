@@ -6,6 +6,7 @@ The entry point is `visualization.js`. It loads the EPA summaries, system index 
 | --- | --- |
 | `visualization.js` | Owns the shared filters, reset control and removable filter chips. Adapts state selections from the map. |
 | `dashboardCore.js` | Defines categories and color scales, aggregates size and quarter totals, measures chart containers, and positions chart tooltips. |
+| `viewScope.js` | Labels the geography and time period of each chart. Counts county coverage by distinct system ID before any size or time filters. |
 | `stateMap.js` | Draws the map layers and synchronizes the state menu, geographic selections, zoom, breadcrumbs and the county directory. |
 | `municipalIndex.js` | Matches EPA and Census place names, loads boundary packs and indexes features by county. |
 | `mapDetails.js` | Builds map tooltips and the municipal panel. The copy action uses the displayed totals. |

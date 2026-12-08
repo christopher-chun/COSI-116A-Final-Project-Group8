@@ -2,8 +2,8 @@
 
 import argparse
 import json
-from pathlib import Path
 import tempfile
+from pathlib import Path
 
 import shapefile
 from shapely import STRtree, make_valid

@@ -505,12 +505,16 @@ function stateMap() {
           .data(rows, (row) => row.pwsid)
           .join('button')
           .attr('type', 'button')
-          .text((row) => row.name + ' · ' + row.pwsid)
+          .text((row) => {
+            if (!row.additionalCounties?.length) return row.name + ' · ' + row.pwsid;
+            const otherCounties = [row.county_fips, ...row.additionalCounties]
+              .filter((id) => id !== selectedCounty.id)
+              .map((id) => BTT.countyLabel(countiesById.get(id)));
+            return row.name + ' · ' + row.pwsid + ' · Also serves ' + otherCounties.join(', ');
+          })
           .on('click', (event, row) => {
             filterDispatcher.call('filterChanged', chart, { states: [row.state], pwsid: row.pwsid });
-            // Retain the county the reader chose, even for multi-county systems.
-            const place = row.city_served ? servedPlace(row) : null;
-            selectCounty(selectedCounty, place?.destinations.includes(selectedCounty.id) ? place : row);
+            chart.locateResult(row, true);
             document.querySelector('#history').scrollIntoView();
           });
       } else {
@@ -794,11 +798,19 @@ function stateMap() {
     d3.select('#map-breadcrumbs .crumb-state').on('click', () => clearCounty());
     d3.select('#map-breadcrumbs .crumb-county').on('click', () => clearMunicipality());
 
-    chart.locateResult = (target) => {
+    chart.hasLocation = (system) =>
+      Boolean(system.county_fips || (system.city_served && servedPlace(system)));
+    chart.locateResult = (target, keepServiceCounty = false) => {
       const place = target.pwsid && target.city_served ? servedPlace(target) : null;
-      const county = countiesById.get(place?.county_fips || target.county_fips);
+      // Keep the current directory when a utility has several verified service counties.
+      const local =
+        keepServiceCounty &&
+        selectedCounty &&
+        (target.county_fips === selectedCounty.id ||
+          target.additionalCounties?.includes(selectedCounty.id));
+      const county = local ? selectedCounty : countiesById.get(place?.county_fips || target.county_fips);
       if (county && byFips.get(county.state)?.state === target.state) {
-        selectCounty(county, place || target);
+        selectCounty(county, place?.destinations.includes(county.id) ? place : target);
       } else {
         clearCounty();
         d3.select('#map-progress').text(

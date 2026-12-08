@@ -31,6 +31,21 @@ function createSystemHistory() {
     }
     return stateFiles.get(state);
   }
+  function addServiceQuestion(host, system) {
+    const details = host.append('details').attr('class', 'context-note service-question');
+    details.append('summary').text('Does this system serve my address?');
+    details
+      .append('p')
+      .text(
+        'A town can have several providers. Call the number on your water bill and ask the utility this question.',
+      );
+    details
+      .append('blockquote')
+      .text(
+        `“Does ${system.name} (public water system ID ${system.pwsid}) supply my address? Are there any current advisories for my street?”`,
+      );
+  }
+
   async function showDetails(system, filters) {
     clearTimeline();
     const version = ++detailVersion,
@@ -42,6 +57,7 @@ function createSystemHistory() {
       .text(
         `${Number(system.population_served).toLocaleString()} people reported served · ${system.primary_source} · ${Number(system.violations).toLocaleString()} violations beginning 2021–2025`,
       );
+    addServiceQuestion(host, system);
     const status = host.append('p').attr('role', 'status').text('Loading recorded violations…');
     // Zero-count systems need no download. A jurisdiction can have no detail file at all.
     if (system.violations === '0') {

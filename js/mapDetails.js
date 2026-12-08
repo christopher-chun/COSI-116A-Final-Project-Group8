@@ -199,7 +199,7 @@ function createMunicipalPanel({ svg, byFips, findCensusMuni, getSystemsForMuni, 
       .select('.lookup-note')
       .text(
         systems.length
-          ? `Matched ${evidence}. Confirm service at your address with the utility.`
+          ? `Matched ${evidence}. Check the ID with the utility on your bill. The charts cover ${stData?.state_name || 'the selected state'}.`
           : 'No system could be linked to this municipality. The county directory below the map lists other possible utilities.',
       );
     renderSystemChoices(sidebar, systems);
@@ -209,6 +209,8 @@ function createMunicipalPanel({ svg, byFips, findCensusMuni, getSystemsForMuni, 
       ? [
           location,
           `Matched systems: ${systems.length}`,
+          `Lookup evidence: ${evidence}. Confirm address coverage with your utility.`,
+          ...systems.map((system) => system.name + ' · ' + system.pwsid),
           `Health-based records: ${healthViolations}`,
           `Total records: ${totalViolations} (2021–2025)`,
           `Population reported served by matched systems: ${fmtInt(totalPop)}`,

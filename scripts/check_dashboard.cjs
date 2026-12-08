@@ -64,7 +64,14 @@ async function checkCountyDirectory(page) {
   await arkansas.press('Enter');
   await page.locator('.counties path[data-fips="05089"]').press('Enter');
   await page.locator('#county-directory summary').click();
-  assert.equal(await page.locator('.county-systems button').filter({ hasText: 'AR0000065' }).count(), 1);
+  const shared = page.locator('.county-systems button').filter({ hasText: 'AR0000065' });
+  assert.equal(await shared.count(), 1);
+  assert.match(await shared.textContent(), /Also serves Boone County/);
+  assert.match(await page.locator('#coverage-detail').textContent(), /57 systems appear/);
+  await shared.click();
+  await page.locator('#system-map-link').click();
+  assert.equal(await page.locator('.crumb-county').innerText(), 'Marion County');
+  assert.match(await page.locator('#size-scope').textContent(), /Arkansas statewide/);
   await page.locator('#map-reset').click();
 }
 
@@ -155,6 +162,19 @@ async function checkMunicipalRoutes(page) {
   await page.locator('#map-reset').click();
 }
 
+async function checkUnmappedSystem(page) {
+  // Systems with no verified state are part of the inventory, but have no map destination.
+  const input = page.locator('#system-query');
+  await input.fill('020000001');
+  await input.press('Enter');
+  assert.ok(await page.locator('#unmapped-system').isVisible());
+  assert.ok(await page.locator('#system-map-link').isHidden());
+  assert.match(await page.locator('#size-scope').textContent(), /unverified state/);
+  assert.match(await page.locator('#coverage-summary').textContent(), /0 of 410/);
+  assert.match(await page.locator('#system-records h3').textContent(), /020000001/);
+  await page.locator('#map-reset').click();
+}
+
 async function checkGuidedComparison(page, summary) {
   const picker = page.locator('#state-picker');
   assert.equal(await picker.locator('option').count(), 52);
@@ -168,6 +188,8 @@ async function checkGuidedComparison(page, summary) {
   await page.locator('#show-example').click();
   assert.equal(await picker.inputValue(), '');
   assert.match(await summary.innerText(), /6,738/);
+  assert.equal(await page.locator('#size-scope').textContent(), 'National · 2021–2025');
+  assert.equal(await page.locator('#type-scope').textContent(), 'National · 2021-Q1 to 2021-Q4');
   await page.locator('#clear-charts').click();
   assert.match(await summary.innerText(), /348,448/);
   assert.match(await page.locator('#size-finding').innerText(), /5,928 of 26,269 .*73 of 487/);
@@ -284,6 +306,16 @@ async function checkSystemHistory(page, summary) {
   assert.equal(await page.locator('.counties path:not([data-fips^="27"])').count(), 0);
   assert.equal(await page.locator('.crumb-muni').innerText(), 'Brook Park city');
   assert.equal(await page.locator('.muni-system-item').count(), 1);
+  for (const label of await page.locator('.chart-scope').allTextContents()) {
+    assert.match(label, /Minnesota statewide/);
+  }
+  await page.locator('.service-question summary').click();
+  assert.match(await page.locator('.service-question blockquote').innerText(), /Brook Park .*MN1580017/);
+  await page.locator('.val-zoom-state').click();
+  assert.equal(await page.locator('.muni-sidebar.visible').count(), 0);
+  await page.locator('#system-map-link').click();
+  await page.locator('.muni-sidebar.visible').waitFor({ timeout: 5000 });
+  assert.equal(await page.locator('.crumb-muni').innerText(), 'Brook Park city');
   await page.getByRole('button', { name: /^Health-based,/ }).press('Enter');
   await page.getByRole('button', { name: 'Remove Health-based', exact: true }).click();
   await page.waitForFunction(() => document.querySelectorAll('.records-table tbody tr').length === 7);
@@ -331,9 +363,15 @@ async function check() {
     assert.match(await summary.innerText(), /348,448/);
     assert.equal(await page.locator('.counties path').count(), 0);
 
+    assert.match(await page.locator('#coverage-summary').textContent(), /47,981 of 49,342/);
+    assert.match(
+      await page.locator('#coverage-detail').textContent(),
+      /146 systems appear.*1,361 systems/,
+    );
     await checkCountyDirectory(page);
     await checkServiceGeography(page);
     await checkMunicipalRoutes(page);
+    await checkUnmappedSystem(page);
     await checkGuidedComparison(page, summary);
     await checkLinkedCharts(page, summary);
     await checkSystemHistory(page, summary);

@@ -24,6 +24,12 @@ From the repository root, run `python3 -m http.server 8000` and open [localhost:
 
 The map and size chart measure the share of systems with at least one health-based violation over the full five years. The category and quarter charts count individual records. Use **Jump to a state** to explore a location without targeting a small region on the map. The notes beneath the bars update with the counts behind each percentage. **Show U.S. health-based records for 2021** clears earlier selections and shows 6,738 national starts. To repeat it by hand, reset all filters, select Health-based and set Through to 2021-Q4. Reset and search for Brook Park (MN1580017) to examine seven individual records. The site includes a walkthrough, design sketches, limitations, credits and the embedded demo.
 
+### Reading a local result
+
+Selecting a county or municipality narrows the map and the list of possible providers. The chart headings still name the state or group of states being compared. A quarter selection changes the record counts and history while the map and size chart retain the 2021–2025 comparison.
+
+Open **County coverage** to check how many systems have a mapped county. A utility can serve more than one county. For example, Valley Springs Waterworks (AR0000065) appears in both Boone and Marion counties but counts once statewide. To check service at a specific address, open **Does this system serve my address?** under the selected utility. The suggested question includes its name and ID. The site does not collect addresses.
+
 ## Report and evidence
 
 The [project report](https://raw.githack.com/christopher-chun/COSI-116A-Final-Project-Group8/main/index.html#report) has six sections. Motivation and Task Analysis connect the interview to the questions a resident or reporter can answer. Visualization Explanation walks through the county and municipal views, the quarter brush and seven linked system records. Data Analysis explains the extract and aggregation. Design Process compares the original Tableau sketch with the D3 interface. Conclusion summarizes the findings and limits. The acknowledgments identify the data, libraries, visual assets and AI assistance.
@@ -34,7 +40,7 @@ COSI 116A, Fall 2026, Brandeis University. Project Team 8: Adam Gould, Chris Chu
 
 Run `node scripts/build_place_routes.cjs --check` to validate the published municipal destinations against the Census index and boundary files. See the [geography rebuild steps](data/README.md#counties-and-municipalities) for the matching rules.
 
-Run `python3 scripts/check_release.py` from the repository root. It checks the required 200 words of prose in each of the six report sections, verifies local page links and assets, reconciles every county’s directory and health-based system count, loads each state boundary pack, checks county names against the map, and reconciles all 348,448 individual rows with their state history files and state-by-size-by-quarter-by-category counts. To check the interface in Chrome or Firefox, choose **Explore Brook Park** for the seven-record example, reset the filters, then select **Health-based** and the four quarters of 2021. Both the drag brush and the quarter menus update the selection.
+Run `python3 scripts/check_release.py` from the repository root. It checks the required 200 words of prose in each of the six report sections, verifies local page links and assets, reconciles each county directory and every size group’s numerator and denominator against the system inventory, loads each state boundary pack, checks county names against the map, and reconciles all 348,448 individual rows with their state history files and state-by-size-by-quarter-by-category counts. To check the interface in Chrome or Firefox, choose **Explore Brook Park** for the seven-record example, reset the filters, then select **Health-based** and the four quarters of 2021. Both the drag brush and the quarter menus update the selection.
 
 ### Code conventions
 

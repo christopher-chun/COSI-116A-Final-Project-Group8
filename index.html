@@ -254,10 +254,31 @@
                 <li class="muni-unmatched">No system match</li>
               </ul>
             </div>
+            <details id="county-coverage" class="context-note">
+              <summary id="coverage-summary">How county totals work</summary>
+              <p id="coverage-detail"></p>
+            </details>
             <details id="county-directory" hidden>
               <summary></summary>
               <div class="county-systems"></div>
             </details>
+            <div class="print-only print-map-guide">
+              <h3>Reading the county map</h3>
+              <p>
+                A darker blue means a larger share of systems had at least one health-based violation
+                begin in 2021–2025. Gray means there was no verified match. A single system can change
+                the percentage substantially in counties with few systems.
+              </p>
+              <p>
+                Use the interactive map to choose a county and open its directory. A system can appear in
+                more than one directory. The statewide charts count each system once when comparing size
+                groups and count individual records when comparing violations.
+              </p>
+              <p>
+                Orange triangles refer to separate news reports from 2026. The dates and geographic
+                detail do not support attributing an earlier violation to an attack.
+              </p>
+            </div>
             <div class="map-footer">
               <p id="selection-status" class="status" aria-live="polite">
                 Showing all states. Click a state to zoom in and view counties, then click a county for
@@ -276,7 +297,11 @@
               </p>
               <div id="system-search"></div>
               <p class="search-tip" hidden>
-                <a href="#history">View system history</a> · <a href="#explore">View on map</a>
+                <a href="#history">View system history</a>
+                <span id="system-map-action">
+                  · <a id="system-map-link" href="#explore">View on map</a></span
+                >
+                <span id="unmapped-system" hidden> · No verified map location</span>
               </p>
             </div>
             <div class="lookup-example">
@@ -301,16 +326,18 @@
           </section>
 
           <section id="compare" class="panel metric-panel">
+            <p id="size-scope" class="chart-scope"></p>
             <h2>Which systems had a health-based violation?</h2>
             <div id="size-chart"></div>
             <p class="status">
-              Each bar shows the share of systems in a population band, 2021–2025. Select a bar to filter
-              counts and search results. Unknown includes missing or zero population.
+              The map and these bars keep the full five years when you select quarters. Choose a size to
+              filter counts and search results. Unknown means missing or zero population.
             </p>
             <p class="chart-finding" id="size-finding"></p>
           </section>
 
           <section class="panel metric-panel">
+            <p id="type-scope" class="chart-scope"></p>
             <h2>Violations by category</h2>
             <div id="type-chart"></div>
             <p class="status">
@@ -321,6 +348,7 @@
           </section>
 
           <section class="panel panel-wide">
+            <p id="time-scope" class="chart-scope"></p>
             <div class="chart-heading">
               <h2>When did violations begin?</h2>
               <div class="chart-actions">
@@ -457,10 +485,10 @@
           water system IDs. Click a county to open its directory and draw municipal boundaries, then
           select a place to inspect the sidebar. The municipal key distinguishes health-based records,
           other records, zero recorded violations and places without a matching utility. The county
-          directory remains available for a broader lookup. Use the breadcrumbs to return to a wider
-          view. Counties use the same color thresholds. A utility can serve several counties. Adding the
-          counts across counties can therefore count a system twice. Gray means we could not verify a
-          county match. The lightest blue includes verified systems with zero health-based records.
+          directory remains available for a broader lookup. The charts still cover Minnesota when you
+          open Pine County or Brook Park. Only the history follows an individual utility. Use the
+          breadcrumbs to return to a wider view. Gray counties lack a verified match. The lightest blue
+          includes verified systems with zero health-based records.
         </p>
         <p>
           Clear the state selection to compare population groups nationwide. A size bar measures a
@@ -477,11 +505,12 @@
         <p>
           Reset the controls and search for Brook Park, Minnesota, using MN1580017. The lookup stays in
           place and the map zooms to the match. Choose View system history to read all seven records, or
-          View on map to inspect the municipality. Lines show intervals with usable endpoints. Dots
-          preserve known start dates when the duration is indeterminate or the recorded interval is a
-          single day. Select a violation ID in the table to highlight its timeline row, or select the
-          timeline row to highlight its dates in the table. This makes it possible to check why a
-          particular record appears as a dot.
+          View on map to inspect the municipality. Open the service question under the system ID to check
+          the match with your provider. Lines show intervals with usable endpoints. Dots preserve known
+          start dates when the duration is indeterminate or the recorded interval is a single day. Select
+          a violation ID in the table to highlight its timeline row, or select the timeline row to
+          highlight its dates in the table. This makes it possible to check why a particular record
+          appears as a dot.
         </p>
         <div class="walkthrough-figures">
           <figure>
@@ -607,6 +636,13 @@
             >data dictionary and reproduction instructions</a
           >
           describe how to regenerate the summaries and compare their totals with the published files.
+        </p>
+        <p>
+          The county directories contain 48,248 listings for 47,981 distinct systems. Of those systems,
+          146 serve more than one county. Valley Springs Waterworks (AR0000065), for example, appears in
+          both Boone and Marion counties but counts once in Arkansas. Another 1,361 systems have no
+          verified county on this map. Adding county counts would both repeat some utilities and omit
+          others.
         </p>
         <div class="report-callout">
           <strong>Key data scope:</strong> 49,342 active community water systems · 348,448 distinct
@@ -866,6 +902,7 @@
     <script src="js/municipalIndex.js"></script>
     <script src="js/mapDetails.js"></script>
     <script src="js/stateMap.js"></script>
+    <script src="js/viewScope.js"></script>
     <script src="js/sizeChart.js"></script>
     <script src="js/typeChart.js"></script>
     <script src="js/quarterChart.js"></script>

@@ -1,11 +1,11 @@
 """Check dashboard links, packaged geography and consistency between EPA tables."""
 
 import csv
+import json
+import re
 from collections import Counter
 from html.parser import HTMLParser
-import json
 from pathlib import Path
-import re
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -99,9 +99,7 @@ def check_dashboard_assets(references):
     print(f"Verified {len(modules)} dashboard modules and their stylesheet references.")
 
 
-def check_county_directory():
-    with (DATA / "systems.csv").open() as source:
-        systems = {r["pwsid"]: r for r in csv.DictReader(source)}
+def check_county_directory(systems):
     memberships = {(s["pwsid"], s["county_fips"]) for s in systems.values() if s["county_fips"]}
     with (DATA / "additional_counties.csv").open() as source:
         for row in csv.DictReader(source):
@@ -130,12 +128,39 @@ def check_county_directory():
     for system, code in memberships:
         if states.get(code[:2]) != systems[system]["state"]:
             raise ValueError(f"System in the wrong state directory: {system}, {code}")
-    print(f"Reconciled {len(memberships):,} unique county memberships and atlas labels.")
+    per_system = Counter(system for system, _ in memberships)
+    shared = sum(count > 1 for count in per_system.values())
+    missing = len(systems) - len(per_system)
+    print(
+        f"Verified {len(memberships):,} county listings for {len(per_system):,} distinct systems. "
+        f"{shared:,} span multiple counties and {missing:,} have no county match."
+    )
+
+
+def check_size_groups(systems):
+    """Count each system once in its size band, including utilities with no records."""
+    totals, affected = Counter(), Counter()
+    for system in systems.values():
+        group = system["state"], system["size_class"]
+        totals[group] += 1
+        if int(system["health_based_violations"]):
+            affected[group] += 1
+    with (DATA / "state_size.csv").open() as source:
+        remaining = set(totals)
+        for row in csv.DictReader(source):
+            group = row["state"], row["size_class"]
+            reported = int(row["systems"]), int(row["systems_health_based"])
+            if group not in remaining or reported != (totals[group], affected[group]):
+                raise ValueError(f"Incorrect or repeated size band: {group}")
+            remaining.remove(group)
+    if remaining:
+        raise ValueError(f"Missing size bands: {sorted(remaining)}")
+    print(f"Reconciled numerators and denominators for {len(totals)} size groups.")
 
 
 def check_histories(systems):
     """Rebuild every quarterly cell from individual records, including unmapped jurisdictions."""
-    counts, quarterly = Counter(), Counter()
+    counts, health, quarterly = Counter(), Counter(), Counter()
     for file in sorted((DATA / "violations").glob("*.csv")):
         keys = set()
         with file.open() as source:
@@ -148,10 +173,14 @@ def check_histories(systems):
                 if file.stem != system["state"]:
                     raise ValueError(f"Wrong history file for {key}: {file.name}")
                 counts[key[0]] += 1
+                if row["violation_type"] == "Health-based":
+                    health[key[0]] += 1
                 quarter = row["begin"][:4] + "-Q" + str((int(row["begin"][5:7]) - 1) // 3 + 1)
                 quarterly[file.stem, system["size_class"], quarter, row["violation_type"]] += 1
     if any(counts[key] != int(row["violations"]) for key, row in systems.items()):
         raise ValueError("System totals disagree with individual records")
+    if any(health[key] != int(row["health_based_violations"]) for key, row in systems.items()):
+        raise ValueError("Health-based totals disagree with individual records")
     with (DATA / "state_quarter_type.csv").open() as source:
         published = {
             (r["state"], r["size_class"], r["quarter"], r["violation_type"]): int(r["violations"])
@@ -164,8 +193,14 @@ def check_histories(systems):
 
 def check_data():
     with (DATA / "systems.csv").open() as source:
-        systems = {row["pwsid"]: row for row in csv.DictReader(source)}
+        systems = {}
+        for row in csv.DictReader(source):
+            if not row["pwsid"] or row["pwsid"] in systems:
+                raise ValueError(f"Missing or repeated system ID: {row['pwsid']}")
+            systems[row["pwsid"]] = row
     records = check_histories(systems)
+    check_county_directory(systems)
+    check_size_groups(systems)
     totals = Counter(r["state"] for r in systems.values())
     health = Counter(r["state"] for r in systems.values() if int(r["health_based_violations"]) > 0)
     with (DATA / "states.csv").open() as source:
@@ -192,5 +227,4 @@ def check_data():
 
 if __name__ == "__main__":
     check_page()
-    check_county_directory()
     check_data()

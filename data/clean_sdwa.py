@@ -5,7 +5,6 @@ from pathlib import Path
 from shutil import copyfile
 
 import pandas as pd
-
 from prepare_data import SIZE_LABELS
 
 QUARTER = "SUBMISSIONYEARQUARTER"

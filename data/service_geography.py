@@ -1,9 +1,9 @@
 """Resolve service areas from EPA geographic rows, independently of the inventory address."""
 
 import json
-from pathlib import Path
 import re
 import unicodedata
+from pathlib import Path
 
 import pandas as pd
 

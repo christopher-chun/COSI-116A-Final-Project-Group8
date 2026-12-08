@@ -193,6 +193,10 @@ function systemSearch(map, dispatcher, stateRows) {
           results.select('button').node().focus();
         }
       });
+    d3.select('#system-map-link').on('click', () => {
+      const system = systemsById.get(filters.pwsid);
+      if (system) map.locateResult(system, true);
+    });
     d3.select('#brook-park-example').on('click', () => {
       dispatcher.call('filterChanged', chart, { sizes: [], types: [], quarters: null });
       choose(systemsById.get('MN1580017'));
@@ -205,6 +209,9 @@ function systemSearch(map, dispatcher, stateRows) {
       d3.select('.search-tip').property('hidden', !selection.pwsid);
       const system = systemsById.get(selection.pwsid);
       if (system) {
+        const mapped = map.hasLocation(system);
+        d3.select('#system-map-action').property('hidden', !mapped);
+        d3.select('#unmapped-system').property('hidden', mapped);
         if (previous.pwsid !== selection.pwsid || previous.states !== selection.states)
           showSystem(system);
         systemHistory.showDetails(system, selection);

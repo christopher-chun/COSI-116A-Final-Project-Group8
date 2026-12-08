@@ -1,4 +1,4 @@
-/* global d3, BTT, stateMap, sizeChart, quarterChart, typeChart, systemSearch */
+/* global d3, BTT, bindViewScope, stateMap, sizeChart, quarterChart, typeChart, systemSearch */
 (() => {
   const dispatcher = d3.dispatch('selectionUpdated', 'filterChanged', 'placeDismissed');
   const emptyFilters = () => ({ states: [], sizes: [], types: [], quarters: null, pwsid: null });
@@ -34,6 +34,7 @@
         .municipalitiesData({ ...munisData, routes });
       map('#state-map', states, us);
 
+      bindViewScope(dispatcher, states, systems);
       sizeChart(dispatcher)('#size-chart', sizes);
       const summarize = BTT.createQuarterSummary(quarters);
       quarterChart(dispatcher)('#quarter-chart', summarize);
